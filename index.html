@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Carrom Apex: YOU Down • AI Up</title>
+  <title>Carrom Apex</title>
   <style>
     :root {
       --bg: #0f0403;
@@ -40,8 +40,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 44px 6px 6px;
+      padding: 44px 8px 10px;
       background: radial-gradient(circle at 50% 25%, #5c1a0d 0%, #1c0704 68%, #080201 100%);
     }
 
@@ -133,49 +132,6 @@
       box-shadow:
         0 28px 80px rgba(0, 0, 0, 0.94),
         0 0 0 2px rgba(251, 191, 36, 0.28);
-    }
-
-    .slider-dock {
-      width: min(96vw, 640px);
-      background: rgba(26, 10, 6, 0.95);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      border-radius: 999px;
-      padding: 6px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
-      z-index: 12;
-    }
-
-    .slider-lbl {
-      font-size: 11px;
-      font-weight: 900;
-      color: #fde68a;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    #striker-slider {
-      flex: 1;
-      -webkit-appearance: none;
-      appearance: none;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #78350f, #d97706, #78350f);
-      outline: none;
-    }
-
-    #striker-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffffff, #38bdf8 55%, #0369a1 100%);
-      border: 2px solid #fff;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
 
     .overlay {
@@ -403,8 +359,8 @@
       <div class="hud-group">
         <div class="pill">SCORE <span id="hud-score">0</span></div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
-        <div class="pill">TURN: <span id="hud-turn">YOU (DOWN)</span></div>
-        <div class="pill"><span id="hud-extra">YOU DOWN • AI UP</span></div>
+        <div class="pill">TURN: <span id="hud-turn">YOU</span></div>
+        <div class="pill"><span id="hud-extra">DOT PATTI • 1→2</span></div>
       </div>
       <div class="hud-group">
         <button class="btn-circle" id="btn-home" title="Profile & Modes">☰</button>
@@ -413,20 +369,15 @@
       </div>
     </div>
 
-    <div id="toast">YOU (NEECHE PATTI) • AI (SAMNE/UPAR PATTI)</div>
+    <div id="toast">DOT PATTI STRIKER • 1ST YOU → 2ND AI</div>
 
     <canvas id="board"></canvas>
 
-    <div class="slider-dock">
-      <span class="slider-lbl">◀ STRIKER ▶</span>
-      <input id="striker-slider" type="range" min="0" max="100" value="50" />
-    </div>
-
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Carrom Apex • Down YOU &amp; Up AI</div>
+        <div class="chip">🏆 Carrom Apex • Dot Patti Striker</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Tum neeche wali patti se chaloge aur AI samne/upar wali patti se chalega • 1st YOU → 2nd AI.</p>
+        <p>Dot (.) wali patti par striker rahega • AI apni dot patti se chalega • 1st YOU → 2nd AI.</p>
 
         <div class="profile-box">
           <div class="profile-head">
@@ -452,7 +403,7 @@
         </div>
 
         <div class="mode-desc" id="mode-desc">
-          Classic: Tum neeche patti se, AI samne upar patti se • Striker hidden!
+          Classic: Dot patti par striker • AI apni dot patti se chalega • 1st YOU → 2nd AI!
         </div>
 
         <div class="err-txt" id="err-txt"></div>
@@ -460,7 +411,7 @@
         <div class="stats">
           <div class="stat"><div class="k">Best</div><div class="v" id="start-best">0</div></div>
           <div class="stat"><div class="k">Player</div><div class="v" id="start-player">Player</div></div>
-          <div class="stat"><div class="k">Sides</div><div class="v">YOU / AI</div></div>
+          <div class="stat"><div class="k">Order</div><div class="v">1→2</div></div>
         </div>
 
         <button class="btn-play" id="btn-start">SAVE &amp; PLAY</button>
@@ -492,17 +443,23 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_down_you_up_ai_v2";
+      const SAVE_KEY = "carrom_dot_patti_ai_v3";
       const SIZE = 960;
       const FRAME = 68;
       const INNER_MIN = FRAME;
       const INNER_MAX = SIZE - FRAME;
 
-      // YOU plays from bottom marked patti; AI plays from top (samne) marked patti
-      const BOTTOM_PATTI_Y = SIZE - 190;
-      const TOP_PATTI_Y = 190;
-      const BASELINE_MIN_X = 200;
-      const BASELINE_MAX_X = SIZE - 200;
+      // Dot patti coordinates:
+      // Bottom dot patti: y = SIZE - 190, dot x = SIZE / 2
+      // Top dot patti (AI): y = 190, dot x = SIZE / 2
+      const YOU_DOT_X = SIZE / 2;
+      const YOU_DOT_Y = SIZE - 190;
+      const AI_DOT_X = SIZE / 2;
+      const AI_DOT_Y = 190;
+
+      const PATTI_Y = SIZE - 190;
+      const PATTI_MIN_X = 200;
+      const PATTI_MAX_X = SIZE - 200;
 
       const canvas = document.getElementById("board");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -512,7 +469,6 @@
       const hudTurn = document.getElementById("hud-turn");
       const hudExtra = document.getElementById("hud-extra");
       const toastEl = document.getElementById("toast");
-      const strikerSlider = document.getElementById("striker-slider");
 
       const startScreen = document.getElementById("start-screen");
       const endScreen = document.getElementById("end-screen");
@@ -613,7 +569,7 @@
         mode: "classic",
         profile: { uid: "USER101", name: "PlayerOne", pass: "" },
         friendRef: "FRIEND07",
-        turn: "YOU", // 1st YOU (BOTTOM_PATTI_Y) -> 2nd AI (TOP_PATTI_Y)
+        turn: "YOU", // 1st YOU -> 2nd AI
         timeLeft: 120,
         score: 0,
         best: 0,
@@ -623,16 +579,18 @@
         coinCoveredThisTurn: false,
         pottedAnim: [],
         coins: [],
-        striker: { x: SIZE / 2, y: BOTTOM_PATTI_Y, vx: 0, vy: 0, r: 28, mass: 2.35 },
+        striker: { x: YOU_DOT_X, y: YOU_DOT_Y, vx: 0, vy: 0, r: 28, mass: 2.35 },
         dragging: false,
-        dragX: SIZE / 2,
-        dragY: BOTTOM_PATTI_Y,
+        dragX: YOU_DOT_X,
+        dragY: YOU_DOT_Y,
         waitingReset: false,
         aiTimer: 0.75
       };
 
-      function getTurnPattiY() {
-        return state.turn === "YOU" ? BOTTOM_PATTI_Y : TOP_PATTI_Y;
+      function getDotAnchor() {
+        return state.turn === "YOU"
+          ? { x: YOU_DOT_X, y: YOU_DOT_Y }
+          : { x: AI_DOT_X, y: AI_DOT_Y };
       }
 
       function showToast(msg) {
@@ -686,14 +644,14 @@
       function syncUI() {
         hudScore.textContent = state.score;
         hudBest.textContent = state.best;
-        hudTurn.textContent = state.turn === "YOU" ? "YOU (DOWN)" : "AI (UP)";
+        hudTurn.textContent = state.turn;
 
         if (state.mode === "pro") {
-          hudExtra.textContent = `⏱️ ${fmtClock(state.timeLeft)} • YOU↓ AI↑`;
+          hudExtra.textContent = `⏱️ ${fmtClock(state.timeLeft)} • 1→2`;
         } else if (state.mode === "extreme") {
-          hudExtra.textContent = `🔥 ${state.friendRef || "FRIEND"} • YOU↓ AI↑`;
+          hudExtra.textContent = `🔥 ${state.friendRef || "FRIEND"} • 1→2`;
         } else {
-          hudExtra.textContent = "CLASSIC • YOU↓ AI↑";
+          hudExtra.textContent = "DOT PATTI • 1→2";
         }
 
         startBest.textContent = state.best;
@@ -712,11 +670,11 @@
         friendBox.classList.toggle("show", state.mode === "extreme");
 
         if (state.mode === "pro") {
-          modeDesc.textContent = "Pro (2 Min): YOU neeche patti, AI samne upar patti • 02:00 timer!";
+          modeDesc.textContent = "Pro (2 Min): Dot patti par striker • AI apni dot patti se chalega • 02:00 timer!";
         } else if (state.mode === "extreme") {
-          modeDesc.textContent = "Extreme: YOU neeche patti, AI samne upar patti • Friend ID + Queen Cover!";
+          modeDesc.textContent = "Extreme: Dot patti par striker • AI apni dot patti se chalega • Friend ID + Queen Cover!";
         } else {
-          modeDesc.textContent = "Classic: YOU neeche patti, AI samne upar patti • Striker hidden!";
+          modeDesc.textContent = "Classic: Dot patti par striker • AI apni dot patti se chalega • 1st YOU → 2nd AI!";
         }
       }
 
@@ -773,34 +731,19 @@
         resetStriker();
       }
 
-      function placeStrikerFromSlider() {
-        if (state.waitingReset || state.dragging) return;
-        const pattiY = getTurnPattiY();
-        const pct = Number(strikerSlider.value) / 100;
-        let x = BASELINE_MIN_X + pct * (BASELINE_MAX_X - BASELINE_MIN_X);
-        for (const c of state.coins) {
-          if (!c.active) continue;
-          const d = Math.hypot(c.x - x, c.y - pattiY);
-          if (d < c.r + state.striker.r + 4) {
-            x = Math.min(BASELINE_MAX_X, Math.max(BASELINE_MIN_X, c.x + (x >= c.x ? 56 : -56)));
-          }
-        }
-        state.striker.x = x;
-        state.striker.y = pattiY;
-        state.dragX = x;
-        state.dragY = pattiY;
-      }
-
       function resetStriker() {
-        strikerSlider.value = 50;
+        const dot = getDotAnchor();
+        state.striker.x = dot.x;
+        state.striker.y = dot.y;
         state.striker.vx = 0;
         state.striker.vy = 0;
         state.dragging = false;
+        state.dragX = dot.x;
+        state.dragY = dot.y;
         state.waitingReset = false;
         state.queenPottedThisTurn = false;
         state.coinCoveredThisTurn = false;
         state.aiTimer = 0.75;
-        placeStrikerFromSlider();
         syncUI();
       }
 
@@ -834,7 +777,7 @@
         endScreen.classList.add("hidden");
         syncUI();
         CG.start();
-        showToast("1ST YOU (NEECHE) • 2ND AI (SAMNE UPAR)");
+        showToast("1ST YOU → 2ND AI (DOT PATTI)");
       }
 
       function addScore(pts) {
@@ -975,15 +918,14 @@
         }
       }
 
-      // AI shoots from TOP (samne) patti downwards toward coins
+      // AI shoots directly from its top dot patti (AI_DOT_X, AI_DOT_Y)
       function takeAIShot() {
         const active = state.coins.filter((c) => c.active);
         const target = active.length ? active[Math.floor(Math.random() * active.length)] : { x: SIZE / 2, y: SIZE / 2 };
-        const sx = BASELINE_MIN_X + Math.random() * (BASELINE_MAX_X - BASELINE_MIN_X);
-        state.striker.x = sx;
-        state.striker.y = TOP_PATTI_Y;
-        const dx = target.x - sx + (Math.random() - 0.5) * 38;
-        const dy = Math.max(80, target.y - TOP_PATTI_Y);
+        state.striker.x = AI_DOT_X;
+        state.striker.y = AI_DOT_Y;
+        const dx = target.x - AI_DOT_X + (Math.random() - 0.5) * 34;
+        const dy = Math.max(70, target.y - AI_DOT_Y);
         const ang = Math.atan2(dy, dx);
         const spd = 22 + Math.random() * 8;
         state.striker.vx = Math.cos(ang) * spd;
@@ -1055,7 +997,7 @@
             return;
           }
 
-          // Strict 1st YOU (neeche patti) -> 2nd AI (samne/upar patti)
+          // Strict 1st YOU -> 2nd AI
           state.turn = state.turn === "YOU" ? "AI" : "YOU";
           resetStriker();
         }
@@ -1068,11 +1010,6 @@
           y: ((cy - rect.top) / rect.height) * SIZE
         };
       }
-
-      strikerSlider.addEventListener("input", () => {
-        if (state.phase !== "playing" || state.turn !== "YOU" || state.waitingReset || !allStopped()) return;
-        placeStrikerFromSlider();
-      });
 
       canvas.addEventListener("pointerdown", (e) => {
         if (state.phase !== "playing" || state.turn !== "YOU" || state.waitingReset || !allStopped()) return;
@@ -1232,9 +1169,9 @@
         ctx.stroke();
         ctx.restore();
 
-        const drawBaseline = (x1, y1, x2, y2, nx, ny, highlight) => {
-          ctx.strokeStyle = highlight ? "rgba(220, 38, 38, 0.9)" : "rgba(28, 25, 23, 0.78)";
-          ctx.lineWidth = highlight ? 3.2 : 2.4;
+        const drawBaseline = (x1, y1, x2, y2, nx, ny, dotX, dotY) => {
+          ctx.strokeStyle = "rgba(28, 25, 23, 0.78)";
+          ctx.lineWidth = 2.4;
           ctx.beginPath();
           ctx.moveTo(x1 - nx * 15, y1 - ny * 15);
           ctx.lineTo(x2 - nx * 15, y2 - ny * 15);
@@ -1251,13 +1188,20 @@
             ctx.lineWidth = 2.4;
             ctx.stroke();
           }
+
+          if (dotX !== null && dotY !== null) {
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(dotX, dotY, 7.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
         };
 
-        // Bottom patti (YOU) & Top samne patti (AI)
-        drawBaseline(BASELINE_MIN_X, BOTTOM_PATTI_Y, BASELINE_MAX_X, BOTTOM_PATTI_Y, 0, 1, true);
-        drawBaseline(BASELINE_MIN_X, TOP_PATTI_Y, BASELINE_MAX_X, TOP_PATTI_Y, 0, 1, true);
-        drawBaseline(SIZE - BOTTOM_PATTI_Y, BASELINE_MIN_X, SIZE - BOTTOM_PATTI_Y, BASELINE_MAX_X, 1, 0, false);
-        drawBaseline(BOTTOM_PATTI_Y, BASELINE_MIN_X, BOTTOM_PATTI_Y, BASELINE_MAX_X, 1, 0, false);
+        // Bottom dot patti (YOU) & Top dot patti (AI)
+        drawBaseline(PATTI_MIN_X, PATTI_Y, PATTI_MAX_X, PATTI_Y, 0, 1, YOU_DOT_X, YOU_DOT_Y);
+        drawBaseline(PATTI_MIN_X, SIZE - PATTI_Y, PATTI_MAX_X, SIZE - PATTI_Y, 0, 1, AI_DOT_X, AI_DOT_Y);
+        drawBaseline(SIZE - PATTI_Y, PATTI_MIN_X, SIZE - PATTI_Y, PATTI_MAX_X, 1, 0, null, null);
+        drawBaseline(PATTI_Y, PATTI_MIN_X, PATTI_Y, PATTI_MAX_X, 1, 0, null, null);
 
         ctx.strokeStyle = "rgba(28, 25, 23, 0.72)";
         ctx.lineWidth = 2.6;
@@ -1296,7 +1240,7 @@
           drawCoin(c.x, c.y, c.r, c.kind, 1);
         }
 
-        if (state.dragging && state.phase === "playing" && state.mode !== "classic") {
+        if (state.dragging && state.phase === "playing" && state.turn === "YOU" && state.mode !== "classic") {
           const dx = state.striker.x - state.dragX;
           const dy = state.striker.y - state.dragY;
           const dist = Math.hypot(dx, dy);
@@ -1318,9 +1262,10 @@
           }
         }
 
-        const hideStrikerInClassic = state.mode === "classic" && !state.waitingReset;
-        if (state.striker.x > 0 && state.striker.y > 0 && !hideStrikerInClassic) {
+        // Show striker on its dot patti for BOTH YOU and AI turns
+        if (state.striker.x > 0 && state.striker.y > 0) {
           const s = state.striker;
+          const isAi = state.turn === "AI";
           ctx.save();
           ctx.translate(s.x, s.y);
 
@@ -1330,15 +1275,21 @@
           ctx.fill();
 
           const sg = ctx.createRadialGradient(-s.r * 0.34, -s.r * 0.34, 2, 0, 0, s.r);
-          sg.addColorStop(0, "#ffffff");
-          sg.addColorStop(0.55, "#e0f2fe");
-          sg.addColorStop(1, "#0284c7");
+          if (isAi) {
+            sg.addColorStop(0, "#fff1f2");
+            sg.addColorStop(0.55, "#fda4af");
+            sg.addColorStop(1, "#e11d48");
+          } else {
+            sg.addColorStop(0, "#ffffff");
+            sg.addColorStop(0.55, "#e0f2fe");
+            sg.addColorStop(1, "#0284c7");
+          }
           ctx.fillStyle = sg;
           ctx.beginPath();
           ctx.arc(0, 0, s.r, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.strokeStyle = "#0369a1";
+          ctx.strokeStyle = isAi ? "#9f1239" : "#0369a1";
           ctx.lineWidth = 2.8;
           ctx.stroke();
 
@@ -1354,9 +1305,9 @@
 
       function fitBoard() {
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
-        const availW = window.innerWidth - 10;
-        const availH = window.innerHeight - 92;
-        const side = Math.max(290, Math.min(availW, availH, 820));
+        const availW = window.innerWidth - 12;
+        const availH = window.innerHeight - 54;
+        const side = Math.max(290, Math.min(availW, availH, 860));
         canvas.style.width = side + "px";
         canvas.style.height = side + "px";
         canvas.width = Math.round(side * dpr);
