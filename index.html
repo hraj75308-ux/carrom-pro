@@ -3,17 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Carrom Apex: Royal Tournament Edition</title>
+  <title>Carrom Apex: Double Real Board</title>
   <style>
     :root {
-      --bg: #110503;
+      --bg: #0f0403;
       --panel: rgba(24, 9, 6, 0.92);
-      --border: rgba(251, 191, 36, 0.42);
+      --border: rgba(251, 191, 36, 0.45);
       --gold: #fbbf24;
       --cream: #fff8eb;
       --muted: #dec0a2;
-      --cyan: #38bdf8;
-      --rose: #fb7185;
     }
 
     * {
@@ -42,17 +40,17 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 46px 8px 8px;
-      background: radial-gradient(circle at 50% 25%, #56180c 0%, #1d0804 66%, #090201 100%);
+      gap: 6px;
+      padding: 44px 6px 6px;
+      background: radial-gradient(circle at 50% 25%, #5c1a0d 0%, #1c0704 68%, #080201 100%);
     }
 
     .hud {
       position: absolute;
-      top: 8px;
+      top: 6px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(97vw, 780px);
+      width: min(98vw, 860px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -73,7 +71,7 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(8px);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       font-size: 11px;
       font-weight: 800;
       display: inline-flex;
@@ -87,20 +85,10 @@
       font-size: 12.5px;
     }
 
-    .pill.turn-pill {
-      border-color: rgba(56, 189, 248, 0.65);
-      color: #bae6fd;
-    }
-
-    .pill.timer-pill {
-      border-color: rgba(251, 113, 133, 0.65);
-      color: #fecdd3;
-    }
-
     .btn-circle {
       pointer-events: auto;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--panel);
@@ -117,7 +105,7 @@
 
     #toast {
       position: absolute;
-      top: 48px;
+      top: 44px;
       left: 50%;
       transform: translateX(-50%) scale(0.92);
       background: linear-gradient(90deg, #b91c1c, #f59e0b);
@@ -143,16 +131,16 @@
       display: block;
       border-radius: 22px;
       box-shadow:
-        0 26px 70px rgba(0, 0, 0, 0.92),
-        0 0 0 2px rgba(251, 191, 36, 0.25);
+        0 28px 80px rgba(0, 0, 0, 0.94),
+        0 0 0 2px rgba(251, 191, 36, 0.28);
     }
 
     .slider-dock {
-      width: min(94vw, 540px);
+      width: min(96vw, 640px);
       background: rgba(26, 10, 6, 0.95);
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      border: 1px solid rgba(251, 191, 36, 0.4);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -247,7 +235,7 @@
       background: rgba(10, 3, 2, 0.65);
       border: 1px solid rgba(251, 191, 36, 0.25);
       border-radius: 16px;
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 12px;
       text-align: left;
     }
@@ -415,8 +403,8 @@
       <div class="hud-group">
         <div class="pill">SCORE <span id="hud-score">0</span></div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
-        <div class="pill turn-pill" id="hud-turn">TURN: YOU</div>
-        <div class="pill timer-pill" id="hud-timer">MODE: CLASSIC</div>
+        <div class="pill">TURN: <span id="hud-turn">YOU</span></div>
+        <div class="pill"><span id="hud-extra">CLASSIC • 1vAI</span></div>
       </div>
       <div class="hud-group">
         <button class="btn-circle" id="btn-home" title="Profile & Modes">☰</button>
@@ -425,7 +413,7 @@
       </div>
     </div>
 
-    <div id="toast">CLASSIC: NO STRIKER AIM LINE!</div>
+    <div id="toast">1ST TURN YOU • 2ND TURN AI</div>
 
     <canvas id="board"></canvas>
 
@@ -434,16 +422,15 @@
       <input id="striker-slider" type="range" min="0" max="100" value="50" />
     </div>
 
-    <!-- Home / Profile / Mode Selector -->
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Royal Wood Tournament Board</div>
+        <div class="chip">🏆 Double-Size Real Tournament Board</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Create your player profile, pick a mode, and play on a crisp high-DPI tournament board.</p>
+        <p>Alternate turns (`1st YOU -> 2nd AI`) across Classic, Pro 2-Min, and Extreme Friend modes.</p>
 
         <div class="profile-box">
           <div class="profile-head">
-            <span>👤 PLAYER PROFILE</span>
+            <span>👤 USER PROFILE</span>
             <span id="profile-status">READY</span>
           </div>
           <div class="form-grid">
@@ -456,16 +443,16 @@
         <div class="mode-bar">
           <button class="m-btn active" id="mode-classic">CLASSIC</button>
           <button class="m-btn" id="mode-pro">⏱️ PRO (2M)</button>
-          <button class="m-btn" id="mode-extreme">👥 EXTREME</button>
+          <button class="m-btn" id="mode-extreme">🔥 EXTREME</button>
         </div>
 
         <div class="friend-box" id="friend-box">
-          <label for="inp-friend">👥 Friend Number or User ID (Extreme Match)</label>
-          <input class="inp" id="inp-friend" type="text" maxlength="20" placeholder="e.g. 9876543210 or FRIEND_07" />
+          <label for="inp-friend">👥 Friend Number or User ID</label>
+          <input class="inp" id="inp-friend" type="text" maxlength="20" placeholder="Enter Friend Number or ID" />
         </div>
 
         <div class="mode-desc" id="mode-desc">
-          Classic: You vs AI • Striker aim line hidden • Pure feel shot!
+          Classic: 1st YOU, 2nd AI • Striker hidden • Pure feel shot!
         </div>
 
         <div class="err-txt" id="err-txt"></div>
@@ -473,23 +460,22 @@
         <div class="stats">
           <div class="stat"><div class="k">Best</div><div class="v" id="start-best">0</div></div>
           <div class="stat"><div class="k">Player</div><div class="v" id="start-player">Player</div></div>
-          <div class="stat"><div class="k">Board</div><div class="v">HD 3D</div></div>
+          <div class="stat"><div class="k">Board</div><div class="v">2X HD</div></div>
         </div>
 
-        <button class="btn-play" id="btn-start">SAVE PROFILE &amp; PLAY</button>
+        <button class="btn-play" id="btn-start">SAVE &amp; PLAY</button>
         <div class="btn-row">
           <button class="btn-sub" id="btn-toggle-snd">🔊 Sound: ON</button>
-          <button class="btn-sub" id="btn-demo-id">⚡ Fill Demo ID</button>
+          <button class="btn-sub" id="btn-demo-id">⚡ Quick Fill</button>
         </div>
       </div>
     </div>
 
-    <!-- Match End Screen -->
     <div class="overlay hidden" id="end-screen">
       <div class="card">
         <div class="chip" id="end-chip">MATCH RESULT</div>
         <h1 id="end-title">MATCH COMPLETE</h1>
-        <p id="end-sub">Great game on the tournament board!</p>
+        <p id="end-sub">Great game on the double carrom board!</p>
         <div class="stats">
           <div class="stat"><div class="k">Score</div><div class="v" id="end-score">0</div></div>
           <div class="stat"><div class="k">Best</div><div class="v" id="end-best">0</div></div>
@@ -506,14 +492,14 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_apex_profile_modes_v1";
-      const SIZE = 800;
-      const FRAME = 58;
+      const SAVE_KEY = "carrom_double_real_v2000";
+      const SIZE = 960;
+      const FRAME = 68;
       const INNER_MIN = FRAME;
       const INNER_MAX = SIZE - FRAME;
-      const BASELINE_Y = SIZE - 160;
-      const BASELINE_MIN_X = 168;
-      const BASELINE_MAX_X = SIZE - 168;
+      const BASELINE_Y = SIZE - 190;
+      const BASELINE_MIN_X = 200;
+      const BASELINE_MAX_X = SIZE - 200;
 
       const canvas = document.getElementById("board");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -521,7 +507,7 @@
       const hudScore = document.getElementById("hud-score");
       const hudBest = document.getElementById("hud-best");
       const hudTurn = document.getElementById("hud-turn");
-      const hudTimer = document.getElementById("hud-timer");
+      const hudExtra = document.getElementById("hud-extra");
       const toastEl = document.getElementById("toast");
       const strikerSlider = document.getElementById("striker-slider");
 
@@ -559,7 +545,6 @@
       const btnDemoId = document.getElementById("btn-demo-id");
       const btnEndHome = document.getElementById("btn-end-home");
 
-      // CrazyGames SDK wrapper
       const CG = {
         ready: false,
         active: false,
@@ -587,7 +572,7 @@
       };
       CG.init();
 
-      // High-res Wood Grain Pattern
+      // High-detail natural plywood texture
       const woodCanvas = document.createElement("canvas");
       woodCanvas.width = 512;
       woodCanvas.height = 512;
@@ -602,7 +587,6 @@
         wctx.fillRect((y * 5 + wave + 512) % 512, y, 72, 1);
       }
 
-      // Web Audio sound effects
       let actx = null;
       function sfx(freq, type = "triangle", dur = 0.065, vol = 0.08) {
         if (!state.sound) return;
@@ -623,11 +607,11 @@
       }
 
       const state = {
-        phase: "menu", // menu | playing | ended
+        phase: "menu",
         mode: "classic", // classic | pro | extreme
         profile: { uid: "USER101", name: "PlayerOne", pass: "" },
         friendRef: "FRIEND07",
-        turn: "YOU", // YOU | AI | FRIEND
+        turn: "YOU", // Alternate strictly: YOU <-> AI in all 3 modes
         timeLeft: 120,
         score: 0,
         best: 0,
@@ -637,19 +621,19 @@
         coinCoveredThisTurn: false,
         pottedAnim: [],
         coins: [],
-        striker: { x: SIZE / 2, y: BASELINE_Y, vx: 0, vy: 0, r: 23.5, mass: 2.35 },
+        striker: { x: SIZE / 2, y: BASELINE_Y, vx: 0, vy: 0, r: 28, mass: 2.35 },
         dragging: false,
         dragX: SIZE / 2,
         dragY: BASELINE_Y,
         waitingReset: false,
-        aiTimer: 0
+        aiTimer: 0.75
       };
 
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(showToast._id);
-        showToast._id = setTimeout(() => toastEl.classList.remove("show"), 1500);
+        showToast._id = setTimeout(() => toastEl.classList.remove("show"), 1450);
       }
 
       function loadSave() {
@@ -688,24 +672,22 @@
         } catch (_) {}
       }
 
-      function formatClock(sec) {
+      function fmtClock(sec) {
         const s = Math.max(0, Math.ceil(sec));
-        const mm = String(Math.floor(s / 60)).padStart(2, "0");
-        const ss = String(s % 60).padStart(2, "0");
-        return `${mm}:${ss}`;
+        return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
       }
 
       function syncUI() {
         hudScore.textContent = state.score;
         hudBest.textContent = state.best;
-        hudTurn.textContent = `TURN: ${state.turn}`;
+        hudTurn.textContent = state.turn;
 
         if (state.mode === "pro") {
-          hudTimer.textContent = `⏱️ ${formatClock(state.timeLeft)}`;
+          hudExtra.textContent = `⏱️ ${fmtClock(state.timeLeft)} • YOU vs AI`;
         } else if (state.mode === "extreme") {
-          hudTimer.textContent = `👥 ${state.friendRef || "FRIEND"}`;
+          hudExtra.textContent = `🔥 ${state.friendRef || "FRIEND"} • YOU vs AI`;
         } else {
-          hudTimer.textContent = "CLASSIC • NO AIM";
+          hudExtra.textContent = "CLASSIC • YOU vs AI";
         }
 
         startBest.textContent = state.best;
@@ -721,24 +703,23 @@
         modeClassic.classList.toggle("active", state.mode === "classic");
         modePro.classList.toggle("active", state.mode === "pro");
         modeExtreme.classList.toggle("active", state.mode === "extreme");
-
         friendBox.classList.toggle("show", state.mode === "extreme");
 
         if (state.mode === "pro") {
-          modeDesc.textContent = "Pro (2 Min): 02:00 countdown + AI opponent! Score highest before time ends.";
+          modeDesc.textContent = "Pro (2 Min): 1st YOU, 2nd AI • 02:00 countdown!";
         } else if (state.mode === "extreme") {
-          modeDesc.textContent = "Extreme: Friend Number/ID match with User + Friend + AI & Queen Cover!";
+          modeDesc.textContent = "Extreme: 1st YOU, 2nd AI • Friend ID/Number + Queen Cover!";
         } else {
-          modeDesc.textContent = "Classic: You vs AI • Striker aim line hidden • Pure feel shot!";
+          modeDesc.textContent = "Classic: 1st YOU, 2nd AI • Striker hidden • Feel shot!";
         }
       }
 
       function getPocketRadius() {
-        return state.mode === "extreme" ? 28.5 : state.mode === "pro" ? 30 : 32;
+        return state.mode === "extreme" ? 34 : state.mode === "pro" ? 36 : 38;
       }
 
       function getPockets() {
-        const offset = INNER_MIN + 27;
+        const offset = INNER_MIN + 32;
         return [
           { x: offset, y: offset },
           { x: SIZE - offset, y: offset },
@@ -754,7 +735,7 @@
 
         const cx = SIZE / 2;
         const cy = SIZE / 2;
-        const r = 18;
+        const r = 21.5;
         const step = r * 2.06;
 
         state.coins.push({ x: cx, y: cy, vx: 0, vy: 0, r, mass: 1, kind: "queen", pts: 50, active: true });
@@ -793,8 +774,8 @@
         for (const c of state.coins) {
           if (!c.active) continue;
           const d = Math.hypot(c.x - x, c.y - BASELINE_Y);
-          if (d < c.r + state.striker.r + 3) {
-            x = Math.min(BASELINE_MAX_X, Math.max(BASELINE_MIN_X, c.x + (x >= c.x ? 48 : -48)));
+          if (d < c.r + state.striker.r + 4) {
+            x = Math.min(BASELINE_MAX_X, Math.max(BASELINE_MIN_X, c.x + (x >= c.x ? 56 : -56)));
           }
         }
         state.striker.x = x;
@@ -811,7 +792,7 @@
         state.waitingReset = false;
         state.queenPottedThisTurn = false;
         state.coinCoveredThisTurn = false;
-        state.aiTimer = 0.75;
+        state.aiTimer = 0.7;
         placeStrikerFromSlider();
         syncUI();
       }
@@ -823,7 +804,7 @@
         const friend = inpFriend.value.trim();
 
         if (!uid || !name || !pass) {
-          errTxt.textContent = "User ID, Name, aur Password teeno bharo bhai!";
+          errTxt.textContent = "User ID, Name, aur Password teeno daalo bhai!";
           return;
         }
         if (state.mode === "extreme" && !friend) {
@@ -846,14 +827,7 @@
         endScreen.classList.add("hidden");
         syncUI();
         CG.start();
-
-        if (state.mode === "classic") {
-          showToast("CLASSIC: STRIKER AIM HIDDEN! YOU VS AI");
-        } else if (state.mode === "pro") {
-          showToast("PRO MODE: 2:00 TIMER VS AI!");
-        } else {
-          showToast(`EXTREME: ${state.profile.name} + ${state.friendRef} + AI!`);
-        }
+        showToast("1ST TURN: YOU • 2ND TURN: AI");
       }
 
       function addScore(pts) {
@@ -936,7 +910,7 @@
         q.vx = 0;
         q.vy = 0;
         state.queenPendingCover = false;
-        showToast("⚠️ QUEEN NOT COVERED -> BACK TO CENTER");
+        showToast("⚠️ QUEEN NOT COVERED -> CENTER");
       }
 
       function checkPockets() {
@@ -952,20 +926,20 @@
               c.vy = 0;
               state.pottedAnim.push({ x: c.x, y: c.y, px: p.x, py: p.y, r: c.r, kind: c.kind, t: 1 });
 
-              const ptsGain = state.turn === "YOU" ? c.pts : Math.round(c.pts * 0.5);
+              const gain = state.turn === "YOU" ? c.pts : Math.round(c.pts * 0.5);
               if (c.kind === "queen") {
                 state.queenPottedThisTurn = true;
                 if (state.mode === "extreme") {
                   state.queenPendingCover = true;
                   showToast("👑 QUEEN POTTED! COVER IT!");
                 } else {
-                  addScore(ptsGain);
-                  showToast(`👑 QUEEN +${ptsGain} (${state.turn})`);
+                  addScore(gain);
+                  showToast(`👑 QUEEN +${gain} (${state.turn})`);
                 }
                 sfx(900, "triangle", 0.15, 0.09);
               } else {
                 state.coinCoveredThisTurn = true;
-                addScore(ptsGain);
+                addScore(gain);
                 if (state.queenPendingCover) {
                   state.queenPendingCover = false;
                   addScore(50);
@@ -983,8 +957,8 @@
           if (Math.hypot(s.x - p.x, s.y - p.y) < pocketR - 2) {
             s.vx = 0;
             s.vy = 0;
-            s.x = -300;
-            s.y = -300;
+            s.x = -400;
+            s.y = -400;
             addScore(-10);
             if (state.queenPendingCover || state.queenPottedThisTurn) returnQueenToCenter();
             showToast("❌ STRIKER FOUL! -10");
@@ -994,29 +968,20 @@
         }
       }
 
-      function advanceTurn() {
-        if (state.mode === "extreme") {
-          state.turn = state.turn === "YOU" ? "FRIEND" : state.turn === "FRIEND" ? "AI" : "YOU";
-        } else {
-          state.turn = state.turn === "YOU" ? "AI" : "YOU";
-        }
-      }
-
-      function takeAutoShot(actor) {
+      function takeAIShot() {
         const active = state.coins.filter((c) => c.active);
         const target = active.length ? active[Math.floor(Math.random() * active.length)] : { x: SIZE / 2, y: SIZE / 2 };
         const sx = BASELINE_MIN_X + Math.random() * (BASELINE_MAX_X - BASELINE_MIN_X);
         state.striker.x = sx;
         state.striker.y = BASELINE_Y;
-        const dx = target.x - sx + (Math.random() - 0.5) * 32;
+        const dx = target.x - sx + (Math.random() - 0.5) * 38;
         const dy = target.y - BASELINE_Y;
         const ang = Math.atan2(dy, dx);
-        const spd = 19 + Math.random() * 7;
+        const spd = 22 + Math.random() * 8;
         state.striker.vx = Math.cos(ang) * spd;
         state.striker.vy = Math.sin(ang) * spd;
         state.waitingReset = true;
         sfx(360, "triangle", 0.08, 0.07);
-        if (actor === "FRIEND") showToast(`👥 ${state.friendRef} shot!`);
       }
 
       function stepPhysics(dt) {
@@ -1036,15 +1001,15 @@
           if (state.timeLeft <= 0) {
             state.timeLeft = 0;
             syncUI();
-            endMatch("2:00 Pro match time up!");
+            endMatch("2:00 Pro match time completed!");
             return;
           }
         }
 
-        if (!state.waitingReset && allStopped() && state.turn !== "YOU") {
+        if (!state.waitingReset && allStopped() && state.turn === "AI") {
           state.aiTimer -= dt;
           if (state.aiTimer <= 0) {
-            takeAutoShot(state.turn);
+            takeAIShot();
           }
         }
 
@@ -1082,12 +1047,12 @@
             return;
           }
 
-          advanceTurn();
+          // Strict 1st YOU -> 2nd AI turn alternation
+          state.turn = state.turn === "YOU" ? "AI" : "YOU";
           resetStriker();
         }
       }
 
-      // Pointer Controls (Only when it's YOU turn)
       function toBoard(cx, cy) {
         const rect = canvas.getBoundingClientRect();
         return {
@@ -1104,7 +1069,7 @@
       canvas.addEventListener("pointerdown", (e) => {
         if (state.phase !== "playing" || state.turn !== "YOU" || state.waitingReset || !allStopped()) return;
         const pt = toBoard(e.clientX, e.clientY);
-        if (Math.hypot(pt.x - state.striker.x, pt.y - state.striker.y) <= state.striker.r * 2.5) {
+        if (Math.hypot(pt.x - state.striker.x, pt.y - state.striker.y) <= state.striker.r * 2.6) {
           state.dragging = true;
           state.dragX = pt.x;
           state.dragY = pt.y;
@@ -1124,11 +1089,11 @@
 
         const dx = state.striker.x - state.dragX;
         const dy = state.striker.y - state.dragY;
-        const pull = Math.min(150, Math.hypot(dx, dy));
+        const pull = Math.min(170, Math.hypot(dx, dy));
         if (pull > 12) {
           const ang = Math.atan2(dy, dx);
-          const ratio = pull / 150;
-          const spd = ratio * (ratio > 0.85 ? 29 : 25);
+          const ratio = pull / 170;
+          const spd = ratio * (ratio > 0.85 ? 33 : 28);
           state.striker.vx = Math.cos(ang) * spd;
           state.striker.vy = Math.sin(ang) * spd;
           state.waitingReset = true;
@@ -1136,7 +1101,6 @@
         }
       });
 
-      // Crisp 3D Goti Renderer
       function drawCoin(x, y, r, kind, scale = 1) {
         ctx.save();
         ctx.translate(x, y);
@@ -1144,7 +1108,7 @@
 
         ctx.fillStyle = "rgba(24, 9, 3, 0.38)";
         ctx.beginPath();
-        ctx.arc(3, 4.5, r * 1.02, 0, Math.PI * 2);
+        ctx.arc(3.5, 5, r * 1.02, 0, Math.PI * 2);
         ctx.fill();
 
         const rimGrad = ctx.createLinearGradient(-r, -r, r, r);
@@ -1175,8 +1139,8 @@
         ctx.arc(0, 0, faceR, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = kind === "white" ? "rgba(120, 53, 15, 0.52)" : "rgba(251, 191, 36, 0.65)";
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = kind === "white" ? "rgba(120, 53, 15, 0.55)" : "rgba(251, 191, 36, 0.68)";
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.arc(0, 0, faceR * 0.66, 0, Math.PI * 2);
         ctx.stroke();
@@ -1185,7 +1149,7 @@
         ctx.arc(0, 0, faceR * 0.32, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.48)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
         ctx.beginPath();
         ctx.arc(-faceR * 0.34, -faceR * 0.34, faceR * 0.15, 0, Math.PI * 2);
         ctx.fill();
@@ -1203,41 +1167,40 @@
         ctx.fillStyle = frameGrad;
         ctx.fillRect(0, 0, SIZE, SIZE);
 
-        const brassGrad = ctx.createLinearGradient(0, 0, 52, 52);
+        const brassGrad = ctx.createLinearGradient(0, 0, 62, 62);
         brassGrad.addColorStop(0, "#fbbf24");
         brassGrad.addColorStop(0.5, "#d97706");
         brassGrad.addColorStop(1, "#92400e");
         ctx.fillStyle = brassGrad;
-        ctx.fillRect(0, 0, 52, 52);
-        ctx.fillRect(SIZE - 52, 0, 52, 52);
-        ctx.fillRect(0, SIZE - 52, 52, 52);
-        ctx.fillRect(SIZE - 52, SIZE - 52, 52, 52);
+        ctx.fillRect(0, 0, 62, 62);
+        ctx.fillRect(SIZE - 62, 0, 62, 62);
+        ctx.fillRect(0, SIZE - 62, 62, 62);
+        ctx.fillRect(SIZE - 62, SIZE - 62, 62, 62);
 
         ctx.fillStyle = "#190804";
-        ctx.fillRect(FRAME - 7, FRAME - 7, SIZE - (FRAME - 7) * 2, SIZE - (FRAME - 7) * 2);
+        ctx.fillRect(FRAME - 8, FRAME - 8, SIZE - (FRAME - 8) * 2, SIZE - (FRAME - 8) * 2);
 
         const pat = ctx.createPattern(woodCanvas, "repeat");
         ctx.fillStyle = pat || "#ebd0a3";
         ctx.fillRect(INNER_MIN, INNER_MIN, INNER_MAX - INNER_MIN, INNER_MAX - INNER_MIN);
 
-        ctx.strokeStyle = "rgba(69, 26, 3, 0.46)";
-        ctx.lineWidth = 5;
-        ctx.strokeRect(INNER_MIN + 2.5, INNER_MIN + 2.5, INNER_MAX - INNER_MIN - 5, INNER_MAX - INNER_MIN - 5);
+        ctx.strokeStyle = "rgba(69, 26, 3, 0.48)";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(INNER_MIN + 3, INNER_MIN + 3, INNER_MAX - INNER_MIN - 6, INNER_MAX - INNER_MIN - 6);
 
         const cx = SIZE / 2;
         const cy = SIZE / 2;
 
-        // Center mandala
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.strokeStyle = "rgba(124, 45, 18, 0.62)";
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = "rgba(124, 45, 18, 0.64)";
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.arc(0, 0, 108, 0, Math.PI * 2);
+        ctx.arc(0, 0, 128, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(0, 0, 99, 0, Math.PI * 2);
+        ctx.arc(0, 0, 118, 0, Math.PI * 2);
         ctx.stroke();
 
         for (let i = 0; i < 12; i++) {
@@ -1245,40 +1208,39 @@
           ctx.fillStyle = i % 2 === 0 ? "rgba(185, 28, 28, 0.38)" : "rgba(28, 25, 23, 0.28)";
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(Math.cos(a - 0.14) * 65, Math.sin(a - 0.14) * 65);
-          ctx.lineTo(Math.cos(a) * 97, Math.sin(a) * 97);
-          ctx.lineTo(Math.cos(a + 0.14) * 65, Math.sin(a + 0.14) * 65);
+          ctx.lineTo(Math.cos(a - 0.14) * 78, Math.sin(a - 0.14) * 78);
+          ctx.lineTo(Math.cos(a) * 115, Math.sin(a) * 115);
+          ctx.lineTo(Math.cos(a + 0.14) * 78, Math.sin(a + 0.14) * 78);
           ctx.closePath();
           ctx.fill();
         }
 
         ctx.fillStyle = "#b91c1c";
         ctx.beginPath();
-        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.arc(0, 0, 24, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#fde68a";
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2.4;
         ctx.stroke();
         ctx.restore();
 
-        // Double baselines
         const drawBaseline = (x1, y1, x2, y2, nx, ny) => {
           ctx.strokeStyle = "rgba(28, 25, 23, 0.78)";
-          ctx.lineWidth = 2.2;
+          ctx.lineWidth = 2.4;
           ctx.beginPath();
-          ctx.moveTo(x1 - nx * 13, y1 - ny * 13);
-          ctx.lineTo(x2 - nx * 13, y2 - ny * 13);
-          ctx.moveTo(x1 + nx * 13, y1 + ny * 13);
-          ctx.lineTo(x2 + nx * 13, y2 + ny * 13);
+          ctx.moveTo(x1 - nx * 15, y1 - ny * 15);
+          ctx.lineTo(x2 - nx * 15, y2 - ny * 15);
+          ctx.moveTo(x1 + nx * 15, y1 + ny * 15);
+          ctx.lineTo(x2 + nx * 15, y2 + ny * 15);
           ctx.stroke();
 
           for (const [ex, ey] of [[x1, y1], [x2, y2]]) {
             ctx.fillStyle = "#dc2626";
             ctx.beginPath();
-            ctx.arc(ex, ey, 14.5, 0, Math.PI * 2);
+            ctx.arc(ex, ey, 17, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = "#1c1917";
-            ctx.lineWidth = 2.2;
+            ctx.lineWidth = 2.4;
             ctx.stroke();
           }
         };
@@ -1288,14 +1250,13 @@
         drawBaseline(SIZE - BASELINE_Y, BASELINE_MIN_X, SIZE - BASELINE_Y, BASELINE_MAX_X, 1, 0);
         drawBaseline(BASELINE_Y, BASELINE_MIN_X, BASELINE_Y, BASELINE_MAX_X, 1, 0);
 
-        // Foul arrows
-        ctx.strokeStyle = "rgba(28, 25, 23, 0.7)";
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = "rgba(28, 25, 23, 0.72)";
+        ctx.lineWidth = 2.6;
         const arrows = [
-          [238, 238, 120, 120],
-          [SIZE - 238, 238, SIZE - 120, 120],
-          [238, SIZE - 238, 120, SIZE - 120],
-          [SIZE - 238, SIZE - 238, SIZE - 120, SIZE - 120]
+          [285, 285, 145, 145],
+          [SIZE - 285, 285, SIZE - 145, 145],
+          [285, SIZE - 285, 145, SIZE - 145],
+          [SIZE - 285, SIZE - 285, SIZE - 145, SIZE - 145]
         ];
         for (const [sx, sy, ex, ey] of arrows) {
           ctx.beginPath();
@@ -1304,12 +1265,11 @@
           ctx.stroke();
         }
 
-        // Pockets
         const pocketR = getPocketRadius();
         for (const p of getPockets()) {
           ctx.fillStyle = "#5c2412";
           ctx.beginPath();
-          ctx.arc(p.x, p.y, pocketR + 4.5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, pocketR + 5, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = "#080302";
@@ -1327,21 +1287,21 @@
           drawCoin(c.x, c.y, c.r, c.kind, 1);
         }
 
-        // Aim line: HIDDEN in Classic mode! Shown in Pro & Extreme when dragging
+        // Aim line hidden in Classic mode
         if (state.dragging && state.phase === "playing" && state.mode !== "classic") {
           const dx = state.striker.x - state.dragX;
           const dy = state.striker.y - state.dragY;
           const dist = Math.hypot(dx, dy);
           if (dist > 10) {
-            const pull = Math.min(150, dist);
-            const ratio = pull / 150;
+            const pull = Math.min(170, dist);
+            const ratio = pull / 170;
             const ang = Math.atan2(dy, dx);
-            const len = 80 + ratio * 210;
+            const len = 90 + ratio * 240;
 
             ctx.save();
-            ctx.setLineDash([8, 8]);
+            ctx.setLineDash([9, 9]);
             ctx.strokeStyle = ratio > 0.85 ? "#dc2626" : "#0369a1";
-            ctx.lineWidth = 3.5;
+            ctx.lineWidth = 4;
             ctx.beginPath();
             ctx.moveTo(state.striker.x, state.striker.y);
             ctx.lineTo(state.striker.x + Math.cos(ang) * len, state.striker.y + Math.sin(ang) * len);
@@ -1350,7 +1310,7 @@
           }
         }
 
-        // Striker: in Classic mode, striker itself is hidden until struck so player plays purely by feel!
+        // Striker hidden before shot in Classic mode
         const hideStrikerInClassic = state.mode === "classic" && !state.waitingReset;
         if (state.striker.x > 0 && state.striker.y > 0 && !hideStrikerInClassic) {
           const s = state.striker;
@@ -1359,7 +1319,7 @@
 
           ctx.fillStyle = "rgba(24, 9, 3, 0.42)";
           ctx.beginPath();
-          ctx.arc(3.5, 5, s.r * 1.02, 0, Math.PI * 2);
+          ctx.arc(4, 5.5, s.r * 1.02, 0, Math.PI * 2);
           ctx.fill();
 
           const sg = ctx.createRadialGradient(-s.r * 0.34, -s.r * 0.34, 2, 0, 0, s.r);
@@ -1372,11 +1332,11 @@
           ctx.fill();
 
           ctx.strokeStyle = "#0369a1";
-          ctx.lineWidth = 2.6;
+          ctx.lineWidth = 2.8;
           ctx.stroke();
 
           ctx.strokeStyle = "#f59e0b";
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(0, 0, s.r * 0.54, 0, Math.PI * 2);
           ctx.stroke();
@@ -1387,9 +1347,9 @@
 
       function fitBoard() {
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
-        const availW = window.innerWidth - 16;
-        const availH = window.innerHeight - 104;
-        const side = Math.max(280, Math.min(availW, availH, 660));
+        const availW = window.innerWidth - 10;
+        const availH = window.innerHeight - 92;
+        const side = Math.max(290, Math.min(availW, availH, 820));
         canvas.style.width = side + "px";
         canvas.style.height = side + "px";
         canvas.width = Math.round(side * dpr);
@@ -1402,10 +1362,10 @@
       modeExtreme.addEventListener("click", () => { state.mode = "extreme"; syncUI(); saveData(); });
 
       btnDemoId.addEventListener("click", () => {
-        inpUid.value = "APEX_77";
+        inpUid.value = "APEX_2000";
         inpName.value = "Aryan";
-        inpPass.value = "1234";
-        inpFriend.value = "9988776655";
+        inpPass.value = "2000";
+        inpFriend.value = "9876543210";
         errTxt.textContent = "";
       });
 
