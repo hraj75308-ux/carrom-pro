@@ -176,12 +176,12 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      background: radial-gradient(circle at 50% 25%, rgba(254, 240, 138, 0.4), rgba(120, 53, 15, 0.68));
+      gap: 5px;
+      background: rgba(24, 9, 3, 0.55);
       border: 1.5px solid #fef08a;
-      border-radius: 14px;
-      padding: 7px 16px;
-      box-shadow: 0 0 22px rgba(253, 224, 71, 0.42);
+      border-radius: 16px;
+      padding: 8px 14px;
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.45);
     }
 
     .delhi-plaque-title {
@@ -352,7 +352,7 @@
     .overlay.hidden { display: none; }
 
     .card {
-      width: min(98vw, 820px);
+      width: min(98vw, 840px);
       margin: auto;
       background: linear-gradient(168deg, #743114 0%, #371406 100%);
       border: 1.5px solid rgba(253, 224, 71, 0.68);
@@ -558,7 +558,7 @@
       font-size: 13px;
       font-weight: 900;
       color: #fef08a;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -566,18 +566,18 @@
 
     .arena-row {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
-      padding: 26px 6px 10px;
+      padding: 36px 8px 12px;
       touch-action: pan-x;
     }
 
     .arena-card {
       position: relative;
-      min-width: 196px;
-      flex: 1 0 196px;
+      min-width: 198px;
+      flex: 1 0 198px;
       border-radius: 16px;
-      padding: 26px 11px 12px;
+      padding: 30px 11px 12px;
       border: 2px solid #eab308;
       color: #fffbeb;
       cursor: pointer;
@@ -604,19 +604,26 @@
 
     .city-top-art {
       position: absolute;
-      top: -25px;
+      top: -34px;
       left: 50%;
       transform: translateX(-50%);
-      width: 116px;
-      height: 44px;
-      border-radius: 12px;
-      background: radial-gradient(circle at 50% 35%, rgba(254, 240, 138, 0.72), rgba(120, 53, 15, 0.88));
-      border: 1.5px solid #fef08a;
-      box-shadow: 0 0 18px rgba(253, 224, 71, 0.55), 0 5px 12px rgba(0, 0, 0, 0.5);
+      width: 128px;
+      height: 56px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #fef08a;
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.65), 0 6px 14px rgba(0, 0, 0, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      background: #1e293b;
+    }
+
+    .city-top-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .arena-city-name {
@@ -836,7 +843,7 @@
 
       <div class="vs-banner hidden" id="vs-banner">
         <div class="delhi-plaque">
-          <div id="vs-city-art"></div>
+          <div class="city-top-art" style="position:static;transform:none;width:128px;height:56px;" id="vs-city-art"></div>
           <div class="delhi-plaque-title" id="vs-arena-tag">DELHI CROWN</div>
         </div>
         <div class="vs-fighters">
@@ -877,7 +884,7 @@
       <div class="card">
         <div class="chip">🏆 Carrom Apex • City Arenas</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Har card ke upar uske naam ke hissab se city landmark graphic ke saath arena chuno, Local mein VS Player2 ya VS Robot khelo.</p>
+        <p>Har card ke upar uske naam ke hissab se detailed landmark illustration ke saath arena chuno, Local mein VS Player2 ya VS Robot khelo.</p>
 
         <div class="profile-box">
           <div class="profile-head">
@@ -992,7 +999,7 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_big_home_pro_extreme_v20";
+      const SAVE_KEY = "carrom_big_home_pro_extreme_v21";
       const TARGET_SCORE = 60;
       const SIZE = 960;
       const FRAME = 66;
@@ -1038,65 +1045,135 @@
       };
 
       const CITY_SVGS = {
-        delhi: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
-          <rect x="6" y="28" width="100" height="7" rx="2" fill="#fde047"/>
-          <rect x="16" y="15" width="80" height="13" rx="2" fill="#f59e0b"/>
-          <path d="M40 15 L40 7 Q56 1 72 7 L72 15 Z" fill="#fef08a"/>
-          <rect x="50" y="18" width="12" height="17" rx="6" fill="#451a03"/>
-          <line x1="56" y1="1" x2="56" y2="35" stroke="#78350f" stroke-width="2"/>
+        delhi: `<svg viewBox="0 0 128 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+            <linearGradient id="dStone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <rect width="128" height="56" fill="url(#dSky)"/>
+          <circle cx="98" cy="14" r="7" fill="#fde047"/>
+          <rect x="8" y="45" width="112" height="11" fill="#22c55e"/>
+          <rect x="20" y="25" width="88" height="21" rx="2" fill="url(#dStone)" stroke="#78350f" stroke-width="1.2"/>
+          <rect x="26" y="19" width="76" height="6" rx="1" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
+          <path d="M46 19 L46 12 Q64 5 82 12 L82 19 Z" fill="#fef08a" stroke="#78350f" stroke-width="1.1"/>
+          <path d="M55 46 L55 34 Q64 25 73 34 L73 46 Z" fill="#451a03"/>
+          <circle cx="14" cy="41" r="6" fill="#16a34a"/>
+          <circle cx="114" cy="41" r="6" fill="#16a34a"/>
         </svg>`,
-        london: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
-          <rect x="20" y="10" width="14" height="25" rx="1" fill="#fde047"/>
-          <polygon points="20,10 27,2 34,10" fill="#fef08a"/>
-          <circle cx="27" cy="17" r="4.5" fill="#451a03"/>
-          <path d="M48 35 L48 21 Q66 13 84 21 L84 35 Z" fill="#f59e0b"/>
-          <rect x="58" y="25" width="16" height="10" rx="2" fill="#fef08a"/>
+        london: `<svg viewBox="0 0 128 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#7dd3fc"/>
+            </linearGradient>
+          </defs>
+          <rect width="128" height="56" fill="url(#lSky)"/>
+          <rect x="0" y="46" width="128" height="10" fill="#0369a1"/>
+          <rect x="20" y="14" width="18" height="33" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+          <polygon points="19,14 29,4 39,14" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+          <circle cx="29" cy="22" r="5.5" fill="#fef08a" stroke="#334155" stroke-width="1.2"/>
+          <path d="M52 47 L52 31 Q74 20 96 31 L96 47 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+          <rect x="66" y="35" width="16" height="12" rx="2" fill="#64748b"/>
+          <circle cx="108" cy="41" r="5.5" fill="#16a34a"/>
         </svg>`,
-        singapore: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
-          <rect x="22" y="14" width="10" height="21" rx="2" fill="#fef08a"/>
-          <rect x="38" y="14" width="10" height="21" rx="2" fill="#fde047"/>
-          <rect x="54" y="14" width="10" height="21" rx="2" fill="#fef08a"/>
-          <path d="M16 14 Q56 5 96 14 L92 17 Q56 9 20 17 Z" fill="#f59e0b"/>
-          <circle cx="80" cy="25" r="7" fill="#fef08a"/>
+        singapore: `<svg viewBox="0 0 128 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+          <rect width="128" height="56" fill="url(#sSky)"/>
+          <rect x="0" y="45" width="128" height="11" fill="#0284c7"/>
+          <rect x="28" y="22" width="11" height="24" rx="2" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+          <rect x="46" y="22" width="11" height="24" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+          <rect x="64" y="22" width="11" height="24" rx="2" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+          <path d="M20 22 Q64 9 108 22 L103 26 Q64 15 25 26 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+          <circle cx="96" cy="36" r="8" fill="#fef08a"/>
         </svg>`,
-        barcelona: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
-          <rect x="26" y="8" width="8" height="27" rx="3" fill="#fef08a"/>
-          <rect x="42" y="4" width="10" height="31" rx="4" fill="#fde047"/>
-          <rect x="60" y="6" width="10" height="29" rx="4" fill="#fef08a"/>
-          <rect x="78" y="10" width="8" height="25" rx="3" fill="#f59e0b"/>
-          <line x1="47" y1="0" x2="47" y2="5" stroke="#fffbeb" stroke-width="2"/>
-          <line x1="65" y1="2" x2="65" y2="7" stroke="#fffbeb" stroke-width="2"/>
+        barcelona: `<svg viewBox="0 0 128 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#fde047"/>
+            </linearGradient>
+          </defs>
+          <rect width="128" height="56" fill="url(#bSky)"/>
+          <rect x="0" y="46" width="128" height="10" fill="#4d7c0f"/>
+          <rect x="28" y="18" width="9" height="29" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1"/>
+          <rect x="45" y="10" width="12" height="37" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+          <rect x="65" y="8" width="13" height="39" rx="4" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
+          <rect x="86" y="16" width="10" height="31" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1"/>
+          <circle cx="51" cy="7" r="2.5" fill="#ef4444"/>
+          <circle cx="71.5" cy="5" r="3" fill="#ef4444"/>
         </svg>`,
-        istanbul: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
-          <rect x="18" y="7" width="7" height="28" fill="#fde047"/>
-          <polygon points="18,7 21.5,1 25,7" fill="#fef08a"/>
-          <path d="M32 35 L32 20 Q56 6 80 20 L80 35 Z" fill="#f59e0b"/>
-          <path d="M42 20 Q56 10 70 20 Z" fill="#fef08a"/>
-          <rect x="87" y="7" width="7" height="28" fill="#fde047"/>
-          <polygon points="87,7 90.5,1 94,7" fill="#fef08a"/>
+        istanbul: `<svg viewBox="0 0 128 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="iSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#f472b6"/>
+            </linearGradient>
+          </defs>
+          <rect width="128" height="56" fill="url(#iSky)"/>
+          <rect x="0" y="46" width="128" height="10" fill="#15803d"/>
+          <rect x="22" y="12" width="7" height="35" fill="#fef3c7"/>
+          <polygon points="22,12 25.5,4 29,12" fill="#f59e0b"/>
+          <path d="M36 47 L36 29 Q64 11 92 29 L92 47 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
+          <path d="M48 29 Q64 17 80 29 Z" fill="#fbbf24"/>
+          <rect x="99" y="12" width="7" height="35" fill="#fef3c7"/>
+          <polygon points="99,12 102.5,4 106,12" fill="#f59e0b"/>
         </svg>`,
-        sydney: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
-          <path d="M14 33 Q28 11 46 33 Z" fill="#fffbeb"/>
-          <path d="M32 33 Q52 6 74 33 Z" fill="#fef08a"/>
-          <path d="M56 33 Q76 13 96 33 Z" fill="#fde047"/>
-          <rect x="10" y="33" width="92" height="3" rx="1.5" fill="#f59e0b"/>
+        sydney: `<svg viewBox="0 0 128 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sySky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+          </defs>
+          <rect width="128" height="56" fill="url(#sySky)"/>
+          <rect x="0" y="43" width="128" height="13" fill="#0284c7"/>
+          <path d="M16 43 Q34 16 54 43 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+          <path d="M38 43 Q62 10 88 43 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+          <path d="M66 43 Q90 19 112 43 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
         </svg>`,
-        newyork: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
-          <rect x="20" y="13" width="11" height="22" fill="#fde047"/>
-          <polygon points="25.5,4 22,13 29,13" fill="#fef08a"/>
-          <rect x="38" y="9" width="14" height="26" fill="#fef08a"/>
-          <rect x="58" y="15" width="12" height="20" fill="#f59e0b"/>
-          <rect x="76" y="11" width="15" height="24" fill="#fde047"/>
+        newyork: `<svg viewBox="0 0 128 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="nSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <rect width="128" height="56" fill="url(#nSky)"/>
+          <rect x="0" y="46" width="128" height="10" fill="#0369a1"/>
+          <rect x="20" y="20" width="13" height="27" fill="#cbd5e1"/>
+          <polygon points="26.5,7 22,20 31,20" fill="#fef08a"/>
+          <rect x="40" y="13" width="16" height="34" fill="#f8fafc"/>
+          <rect x="63" y="23" width="14" height="24" fill="#94a3b8"/>
+          <rect x="84" y="17" width="17" height="30" fill="#e2e8f0"/>
+          <circle cx="111" cy="36" r="5" fill="#22c55e"/>
         </svg>`,
-        athens: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
-          <polygon points="16,13 56,4 96,13" fill="#fef08a"/>
-          <rect x="20" y="13" width="72" height="3" fill="#f59e0b"/>
-          <rect x="26" y="16" width="5" height="17" fill="#fffbeb"/>
-          <rect x="41" y="16" width="5" height="17" fill="#fffbeb"/>
-          <rect x="54" y="16" width="5" height="17" fill="#fffbeb"/>
-          <rect x="67" y="16" width="5" height="17" fill="#fffbeb"/>
-          <rect x="81" y="16" width="5" height="17" fill="#fffbeb"/>
-          <rect x="16" y="33" width="80" height="3" fill="#fde047"/>
+        athens: `<svg viewBox="0 0 128 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="aSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#93c5fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="128" height="56" fill="url(#aSky)"/>
+          <rect x="0" y="46" width="128" height="10" fill="#16a34a"/>
+          <polygon points="18,19 64,7 110,19" fill="#fef3c7" stroke="#92400e" stroke-width="1.1"/>
+          <rect x="22" y="19" width="84" height="4" fill="#fde68a" stroke="#92400e" stroke-width="0.9"/>
+          <rect x="29" y="23" width="6" height="23" fill="#fffbeb" stroke="#a16207" stroke-width="0.8"/>
+          <rect x="46" y="23" width="6" height="23" fill="#fffbeb" stroke="#a16207" stroke-width="0.8"/>
+          <rect x="61" y="23" width="6" height="23" fill="#fffbeb" stroke="#a16207" stroke-width="0.8"/>
+          <rect x="76" y="23" width="6" height="23" fill="#fffbeb" stroke="#a16207" stroke-width="0.8"/>
+          <rect x="93" y="23" width="6" height="23" fill="#fffbeb" stroke="#a16207" stroke-width="0.8"/>
         </svg>`
       };
 
@@ -1706,6 +1783,9 @@
         endChip.textContent = state.mode.toUpperCase();
         endTitle.textContent = "MATCH COMPLETE";
         endSub.textContent = reasonText;
+        endScore.textContent = state.score;
+        endBest.textContent = state.best;
+        endUid.textContent = state.profile.uid || "ID";
         endScreen.classList.remove("hidden");
       }
 
