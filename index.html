@@ -6,8 +6,8 @@
   <title>Carrom Apex</title>
   <style>
     :root {
-      --bg: #0b0302;
-      --panel: rgba(24, 9, 6, 0.92);
+      --bg: #230f07;
+      --panel: rgba(28, 11, 6, 0.92);
       --border: rgba(251, 191, 36, 0.45);
       --gold: #fbbf24;
       --cream: #fff8eb;
@@ -40,13 +40,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 38px 4px 4px;
-      background: radial-gradient(circle at 50% 35%, #5c1a0d 0%, #1c0704 70%, #070201 100%);
+      gap: 6px;
+      padding: 40px 6px 8px;
+      background: radial-gradient(circle at 50% 42%, #8e4920 0%, #4e220c 58%, #210c04 100%);
     }
 
     .hud {
       position: absolute;
-      top: 4px;
+      top: 5px;
       left: 50%;
       transform: translateX(-50%);
       width: min(99vw, 1020px);
@@ -126,12 +127,80 @@
       transform: translateX(-50%) scale(1);
     }
 
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+    }
+
+    /* Engraved wood/leather pill rail matching screenshot */
+    .scroll-track {
+      position: relative;
+      height: 36px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #5d290e 0%, #854218 46%, #451c08 100%);
+      border: 1.5px solid rgba(255, 226, 182, 0.24);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 235, 200, 0.18),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.65),
+        0 8px 18px rgba(0, 0, 0, 0.52);
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      touch-action: none;
+    }
+
+    .scroll-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scroll-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 30px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #d49663 0%, #9b5826 58%, #5e2f0e 100%);
+      border: 1.5px solid rgba(255, 224, 178, 0.34);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 240, 210, 0.35),
+        0 3px 7px rgba(0, 0, 0, 0.6);
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scroll-knob::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 228, 190, 0.45);
+    }
+
+    .scroll-knob::after {
+      content: "✦";
+      position: absolute;
+      font-size: 11px;
+      color: rgba(255, 232, 198, 0.65);
+    }
+
+    .scroll-knob:active { cursor: grabbing; }
+
     canvas {
       display: block;
       border-radius: 22px;
       box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.96),
-        0 0 0 2px rgba(251, 191, 36, 0.3);
+        0 26px 80px rgba(0, 0, 0, 0.9),
+        0 0 0 2px rgba(251, 191, 36, 0.25);
     }
 
     .overlay {
@@ -360,7 +429,7 @@
         <div class="pill">SCORE <span id="hud-score">0</span></div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
         <div class="pill">TURN: <span id="hud-turn">YOU</span></div>
-        <div class="pill"><span id="hud-extra">DOUBLE BOARD • 1→2</span></div>
+        <div class="pill"><span id="hud-extra">SCROLL AIM • 1→2</span></div>
       </div>
       <div class="hud-group">
         <button class="btn-circle" id="btn-home" title="Profile & Modes">☰</button>
@@ -369,15 +438,29 @@
       </div>
     </div>
 
-    <div id="toast">STRIKER PATTI SLIDE + AIM • 1ST YOU → 2ND AI</div>
+    <div id="toast">SCROLL STRIKER SE IDHAR-UDHAR SET KARO • PULL AIM</div>
 
-    <canvas id="board"></canvas>
+    <div class="stage">
+      <div class="scroll-track" id="top-track">
+        <div class="scroll-slot" id="top-slot">
+          <div class="scroll-knob" id="top-knob"></div>
+        </div>
+      </div>
+
+      <canvas id="board"></canvas>
+
+      <div class="scroll-track" id="bottom-track">
+        <div class="scroll-slot" id="bottom-slot">
+          <div class="scroll-knob" id="bottom-knob"></div>
+        </div>
+      </div>
+    </div>
 
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Carrom Apex • Double Board</div>
+        <div class="chip">🏆 Carrom Apex • Scroll &amp; Aim</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Patti mein left-right set karo, neeche kheench kar goti par nishana lagao • 1st YOU → 2nd AI.</p>
+        <p>Neeche scroll track ka striker coin idhar-udhar kheench kar set karo, board par pull karke nishana lagao • 1st YOU → 2nd AI.</p>
 
         <div class="profile-box">
           <div class="profile-head">
@@ -403,7 +486,7 @@
         </div>
 
         <div class="mode-desc" id="mode-desc">
-          Classic: Patti mein left-right slide + pull-back aim • 1st YOU → 2nd AI!
+          Classic: Scroll striker coin idhar-udhar + pull aim arrow • 1st YOU → 2nd AI!
         </div>
 
         <div class="err-txt" id="err-txt"></div>
@@ -443,7 +526,7 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_double_real_aim_v6";
+      const SAVE_KEY = "carrom_scroll_aim_v8";
       const SIZE = 960;
       const FRAME = 66;
       const INNER_MIN = FRAME;
@@ -453,11 +536,17 @@
       const AI_PATTI_Y = 190;
       const PATTI_MIN_X = 217;
       const PATTI_MAX_X = SIZE - 217;
-      const PATTI_HALF_BAND = 13;
       const MAX_PULL = 175;
 
       const canvas = document.getElementById("board");
       const ctx = canvas.getContext("2d", { alpha: false });
+
+      const topTrack = document.getElementById("top-track");
+      const bottomTrack = document.getElementById("bottom-track");
+      const topSlot = document.getElementById("top-slot");
+      const bottomSlot = document.getElementById("bottom-slot");
+      const topKnob = document.getElementById("top-knob");
+      const bottomKnob = document.getElementById("bottom-knob");
 
       const hudScore = document.getElementById("hud-score");
       const hudBest = document.getElementById("hud-best");
@@ -575,31 +664,64 @@
         pottedAnim: [],
         coins: [],
         striker: { x: SIZE / 2, y: YOU_PATTI_Y, vx: 0, vy: 0, r: 28, mass: 2.35 },
-        interactMode: null, // "slide" | "pull"
+        youX: SIZE / 2,
+        aiX: SIZE / 2,
+        scrollDragging: false,
+        pulling: false,
         pullX: SIZE / 2,
         pullY: YOU_PATTI_Y,
         waitingReset: false,
         aiTimer: 0.75
       };
 
-      function getTurnPattiY() {
-        return state.turn === "YOU" ? YOU_PATTI_Y : AI_PATTI_Y;
-      }
-
-      function clampStrikerToPatti(x, y) {
-        const pattiY = getTurnPattiY();
+      function clampX(x) {
         let nx = Math.max(PATTI_MIN_X, Math.min(PATTI_MAX_X, x));
-        let ny = Math.max(pattiY - PATTI_HALF_BAND, Math.min(pattiY + PATTI_HALF_BAND, y));
+        const py = state.turn === "YOU" ? YOU_PATTI_Y : AI_PATTI_Y;
         for (const c of state.coins) {
           if (!c.active) continue;
-          const d = Math.hypot(c.x - nx, c.y - ny);
+          const d = Math.hypot(c.x - nx, c.y - py);
           if (d < c.r + state.striker.r + 3) {
-            const shift = nx <= c.x ? -52 : 52;
+            const shift = nx <= c.x ? -50 : 50;
             nx = Math.max(PATTI_MIN_X, Math.min(PATTI_MAX_X, c.x + shift));
           }
         }
-        return { x: nx, y: ny };
+        return nx;
       }
+
+      function updateScrollKnobs() {
+        const youPct = (state.youX - PATTI_MIN_X) / (PATTI_MAX_X - PATTI_MIN_X);
+        const aiPct = (state.aiX - PATTI_MIN_X) / (PATTI_MAX_X - PATTI_MIN_X);
+        bottomKnob.style.left = `${Math.max(0, Math.min(100, youPct * 100))}%`;
+        topKnob.style.left = `${Math.max(0, Math.min(100, aiPct * 100))}%`;
+      }
+
+      function setStrikerXFromClientX(clientX, slotEl) {
+        if (state.phase !== "playing" || state.turn !== "YOU" || state.waitingReset || !allStopped()) return;
+        const rect = slotEl.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const targetX = PATTI_MIN_X + pct * (PATTI_MAX_X - PATTI_MIN_X);
+        const nx = clampX(targetX);
+        state.youX = nx;
+        state.striker.x = nx;
+        state.striker.y = YOU_PATTI_Y;
+        updateScrollKnobs();
+      }
+
+      bottomTrack.addEventListener("pointerdown", (e) => {
+        if (state.phase !== "playing" || state.turn !== "YOU" || state.waitingReset || !allStopped()) return;
+        state.scrollDragging = true;
+        setStrikerXFromClientX(e.clientX, bottomSlot);
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!state.scrollDragging) return;
+        setStrikerXFromClientX(e.clientX, bottomSlot);
+      });
+
+      window.addEventListener("pointerup", () => {
+        state.scrollDragging = false;
+      });
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -659,7 +781,7 @@
         } else if (state.mode === "extreme") {
           hudExtra.textContent = `🔥 ${state.friendRef || "FRIEND"} • 1→2`;
         } else {
-          hudExtra.textContent = "DOUBLE BOARD • 1→2";
+          hudExtra.textContent = "SCROLL AIM • 1→2";
         }
 
         startBest.textContent = state.best;
@@ -678,11 +800,11 @@
         friendBox.classList.toggle("show", state.mode === "extreme");
 
         if (state.mode === "pro") {
-          modeDesc.textContent = "Pro (2 Min): Patti mein left-right set + pull-back aim • 02:00 timer!";
+          modeDesc.textContent = "Pro (2 Min): Scroll striker coin idhar-udhar + pull aim • 02:00 timer!";
         } else if (state.mode === "extreme") {
-          modeDesc.textContent = "Extreme: Patti mein left-right set + pull-back aim • Friend ID + Queen Cover!";
+          modeDesc.textContent = "Extreme: Scroll striker coin idhar-udhar + pull aim • Friend ID + Queen Cover!";
         } else {
-          modeDesc.textContent = "Classic: Patti mein left-right slide + pull-back aim • 1st YOU → 2nd AI!";
+          modeDesc.textContent = "Classic: Scroll striker coin idhar-udhar + pull aim arrow • 1st YOU → 2nd AI!";
         }
       }
 
@@ -704,6 +826,8 @@
         state.coins = [];
         state.pottedAnim = [];
         state.queenPendingCover = false;
+        state.youX = SIZE / 2;
+        state.aiX = SIZE / 2;
 
         const cx = SIZE / 2;
         const cy = SIZE / 2;
@@ -740,18 +864,22 @@
       }
 
       function resetStriker() {
-        const pos = clampStrikerToPatti(SIZE / 2, getTurnPattiY());
-        state.striker.x = pos.x;
-        state.striker.y = pos.y;
+        const isYou = state.turn === "YOU";
+        const anchorX = isYou ? state.youX : state.aiX;
+        const py = isYou ? YOU_PATTI_Y : AI_PATTI_Y;
+        const nx = clampX(anchorX);
+        state.striker.x = nx;
+        state.striker.y = py;
         state.striker.vx = 0;
         state.striker.vy = 0;
-        state.interactMode = null;
-        state.pullX = pos.x;
-        state.pullY = pos.y;
+        state.pulling = false;
+        state.pullX = nx;
+        state.pullY = py;
         state.waitingReset = false;
         state.queenPottedThisTurn = false;
         state.coinCoveredThisTurn = false;
         state.aiTimer = 0.75;
+        updateScrollKnobs();
         syncUI();
       }
 
@@ -785,7 +913,7 @@
         endScreen.classList.add("hidden");
         syncUI();
         CG.start();
-        showToast("PATTI MEIN SLIDE + PULL AIM • 1ST YOU → 2ND AI");
+        showToast("SCROLL STRIKER SE IDHAR-UDHAR SET KARO • PULL AIM");
       }
 
       function addScore(pts) {
@@ -926,14 +1054,15 @@
         }
       }
 
-      // Smart AI aims toward a coin and shoots from top patti
       function takeAIShot() {
         const active = state.coins.filter((c) => c.active);
         const target = active.length ? active[Math.floor(Math.random() * active.length)] : { x: SIZE / 2, y: SIZE / 2 };
         const desiredX = SIZE / 2 + (target.x - SIZE / 2) * 0.55 + (Math.random() - 0.5) * 90;
-        const pos = clampStrikerToPatti(desiredX, AI_PATTI_Y);
-        state.striker.x = pos.x;
-        state.striker.y = pos.y;
+        const nx = clampX(desiredX);
+        state.aiX = nx;
+        state.striker.x = nx;
+        state.striker.y = AI_PATTI_Y;
+        updateScrollKnobs();
 
         const dx = target.x - state.striker.x + (Math.random() - 0.5) * 18;
         const dy = Math.max(70, target.y - state.striker.y);
@@ -1024,48 +1153,33 @@
       canvas.addEventListener("pointerdown", (e) => {
         if (state.phase !== "playing" || state.turn !== "YOU" || state.waitingReset || !allStopped()) return;
         const pt = toBoard(e.clientX, e.clientY);
-        const distToStriker = Math.hypot(pt.x - state.striker.x, pt.y - state.striker.y);
-
-        if (distToStriker <= state.striker.r * 1.4) {
-          state.interactMode = "slide";
-        } else {
-          state.interactMode = "pull";
-          state.pullX = pt.x;
-          state.pullY = pt.y;
-        }
+        state.pulling = true;
+        state.pullX = pt.x;
+        state.pullY = pt.y;
       });
 
       window.addEventListener("pointermove", (e) => {
-        if (!state.interactMode) return;
+        if (!state.pulling) return;
         const pt = toBoard(e.clientX, e.clientY);
-        if (state.interactMode === "slide") {
-          const pos = clampStrikerToPatti(pt.x, pt.y);
-          state.striker.x = pos.x;
-          state.striker.y = pos.y;
-        } else if (state.interactMode === "pull") {
-          state.pullX = pt.x;
-          state.pullY = pt.y;
-        }
+        state.pullX = pt.x;
+        state.pullY = pt.y;
       });
 
       window.addEventListener("pointerup", () => {
-        if (!state.interactMode) return;
-        const mode = state.interactMode;
-        state.interactMode = null;
+        if (!state.pulling) return;
+        state.pulling = false;
 
-        if (mode === "pull") {
-          const dx = state.striker.x - state.pullX;
-          const dy = state.striker.y - state.pullY;
-          const pull = Math.min(MAX_PULL, Math.hypot(dx, dy));
-          if (pull > 12) {
-            const ang = Math.atan2(dy, dx);
-            const ratio = pull / MAX_PULL;
-            const spd = ratio * (ratio > 0.85 ? 34 : 28.5);
-            state.striker.vx = Math.cos(ang) * spd;
-            state.striker.vy = Math.sin(ang) * spd;
-            state.waitingReset = true;
-            sfx(420, "triangle", 0.08, 0.08);
-          }
+        const dx = state.striker.x - state.pullX;
+        const dy = state.striker.y - state.pullY;
+        const pull = Math.min(MAX_PULL, Math.hypot(dx, dy));
+        if (pull > 12) {
+          const ang = Math.atan2(dy, dx);
+          const ratio = pull / MAX_PULL;
+          const spd = ratio * (ratio > 0.85 ? 34 : 28.5);
+          state.striker.vx = Math.cos(ang) * spd;
+          state.striker.vy = Math.sin(ang) * spd;
+          state.waitingReset = true;
+          sfx(420, "triangle", 0.08, 0.08);
         }
       });
 
@@ -1121,6 +1235,105 @@
         ctx.beginPath();
         ctx.arc(-faceR * 0.34, -faceR * 0.34, faceR * 0.15, 0, Math.PI * 2);
         ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawAimOverlay() {
+        if (!state.pulling || state.phase !== "playing" || state.turn !== "YOU") return;
+        const dx = state.striker.x - state.pullX;
+        const dy = state.striker.y - state.pullY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 10) return;
+
+        const pull = Math.min(MAX_PULL, dist);
+        const ratio = pull / MAX_PULL;
+        const ang = Math.atan2(dy, dx);
+        const dirX = Math.cos(ang);
+        const dirY = Math.sin(ang);
+
+        ctx.save();
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.38)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(state.striker.x, state.striker.y, state.striker.r + pull * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        let bestT = 460;
+        let hitCoin = null;
+        for (const c of state.coins) {
+          if (!c.active) continue;
+          const ox = c.x - state.striker.x;
+          const oy = c.y - state.striker.y;
+          const proj = ox * dirX + oy * dirY;
+          if (proj <= 0 || proj >= bestT) continue;
+          const perpSq = ox * ox + oy * oy - proj * proj;
+          const hitR = c.r + state.striker.r;
+          if (perpSq < hitR * hitR) {
+            const thc = Math.sqrt(hitR * hitR - perpSq);
+            const tHit = proj - thc;
+            if (tHit > 0 && tHit < bestT) {
+              bestT = tHit;
+              hitCoin = c;
+            }
+          }
+        }
+
+        const impactX = state.striker.x + dirX * bestT;
+        const impactY = state.striker.y + dirY * bestT;
+
+        ctx.setLineDash([4, 9]);
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(state.striker.x, state.striker.y);
+        ctx.lineTo(impactX, impactY);
+        ctx.stroke();
+
+        const arrowLen = 65 + ratio * 95;
+        const ax = state.striker.x + dirX * arrowLen;
+        const ay = state.striker.y + dirY * arrowLen;
+        ctx.setLineDash([]);
+        const grad = ctx.createLinearGradient(state.striker.x, state.striker.y, ax, ay);
+        grad.addColorStop(0, "#fbbf24");
+        grad.addColorStop(1, "#ea580c");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(state.striker.x + dirX * 28, state.striker.y + dirY * 28);
+        ctx.lineTo(ax, ay);
+        ctx.stroke();
+
+        const headSize = 14;
+        ctx.fillStyle = "#f97316";
+        ctx.beginPath();
+        ctx.moveTo(ax + dirX * 10, ay + dirY * 10);
+        ctx.lineTo(ax - dirX * headSize - dirY * headSize * 0.7, ay - dirY * headSize + dirX * headSize * 0.7);
+        ctx.lineTo(ax - dirX * headSize + dirY * headSize * 0.7, ay - dirY * headSize - dirX * headSize * 0.7);
+        ctx.closePath();
+        ctx.fill();
+
+        if (hitCoin) {
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(impactX, impactY, state.striker.r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const cnx = (hitCoin.x - impactX) / (hitCoin.r + state.striker.r);
+          const cny = (hitCoin.y - impactY) / (hitCoin.r + state.striker.r);
+          ctx.setLineDash([3, 8]);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(hitCoin.x, hitCoin.y);
+          ctx.lineTo(hitCoin.x + cnx * 150, hitCoin.y + cny * 150);
+          ctx.stroke();
+        }
 
         ctx.restore();
       }
@@ -1192,7 +1405,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Clean patti lines without dot bundas
         const drawBaseline = (x1, y1, x2, y2, nx, ny) => {
           ctx.strokeStyle = "rgba(28, 25, 23, 0.78)";
           ctx.lineWidth = 2.4;
@@ -1256,43 +1468,7 @@
           drawCoin(c.x, c.y, c.r, c.kind, 1);
         }
 
-        // Nishana / Aim line when pulling striker back
-        if (state.interactMode === "pull" && state.phase === "playing" && state.turn === "YOU") {
-          const dx = state.striker.x - state.pullX;
-          const dy = state.striker.y - state.pullY;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 10) {
-            const pull = Math.min(MAX_PULL, dist);
-            const ratio = pull / MAX_PULL;
-            const ang = Math.atan2(dy, dx);
-            const aimLen = 140 + ratio * 320;
-            const tipX = state.striker.x + Math.cos(ang) * aimLen;
-            const tipY = state.striker.y + Math.sin(ang) * aimLen;
-
-            ctx.save();
-            ctx.setLineDash([10, 8]);
-            ctx.strokeStyle = ratio > 0.85 ? "#dc2626" : "#0284c7";
-            ctx.lineWidth = 4.5;
-            ctx.beginPath();
-            ctx.moveTo(state.striker.x, state.striker.y);
-            ctx.lineTo(tipX, tipY);
-            ctx.stroke();
-
-            ctx.setLineDash([]);
-            ctx.fillStyle = ratio > 0.85 ? "#dc2626" : "#0284c7";
-            ctx.beginPath();
-            ctx.arc(tipX, tipY, 7, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = "rgba(251, 191, 36, 0.9)";
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(state.striker.x, state.striker.y);
-            ctx.lineTo(state.striker.x - Math.cos(ang) * pull, state.striker.y - Math.sin(ang) * pull);
-            ctx.stroke();
-            ctx.restore();
-          }
-        }
+        drawAimOverlay();
 
         if (state.striker.x > 0 && state.striker.y > 0) {
           const s = state.striker;
@@ -1334,17 +1510,20 @@
         }
       }
 
-      // Large double-scale tournament board sizing
       function fitBoard() {
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
-        const availW = window.innerWidth - 6;
-        const availH = window.innerHeight - 44;
-        const side = Math.max(300, Math.min(availW, availH, 980));
+        const availW = window.innerWidth - 10;
+        const availH = window.innerHeight - 134;
+        const side = Math.max(290, Math.min(availW, availH, 920));
         canvas.style.width = side + "px";
         canvas.style.height = side + "px";
         canvas.width = Math.round(side * dpr);
         canvas.height = Math.round(side * dpr);
         ctx.setTransform((side * dpr) / SIZE, 0, 0, (side * dpr) / SIZE, 0, 0);
+
+        const trackW = Math.round(side * 0.62);
+        topTrack.style.width = trackW + "px";
+        bottomTrack.style.width = trackW + "px";
       }
 
       modeClassic.addEventListener("click", () => { state.mode = "classic"; syncUI(); saveData(); });
