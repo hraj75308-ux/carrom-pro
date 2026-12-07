@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Carrom Apex: Striker Royale</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #120604;
+      color: #fff8eb;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      touch-action: none;
+    }
+
+    #stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 25%, #4a150b 0%, #1a0704 68%, #090201 100%);
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 18px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8);
+    }
+
+    .hud {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(96vw, 620px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(24, 9, 6, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill span {
+      color: #fbbf24;
+      font-size: 13px;
+    }
+
+    .btn-round {
+      pointer-events: auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: rgba(28, 10, 7, 0.92);
+      color: #fff8eb;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-round:active {
+      transform: scale(0.93);
+    }
+
+    #streak-badge {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #fff;
+      font-weight: 900;
+      font-size: 12.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 22px rgba(239, 68, 68, 0.45);
+    }
+
+    #streak-badge.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 3, 2, 0.8);
+      backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 20;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .card {
+      width: min(93vw, 420px);
+      background: linear-gradient(170deg, #3f140b 0%, #1b0704 100%);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.8);
+    }
+
+    .chip {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .card h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #f3d5b5;
+      line-height: 1.46;
+      margin-bottom: 14px;
+    }
+
+    .mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(10, 3, 2, 0.65);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .m-btn {
+      border: none;
+      background: transparent;
+      color: #d6b89c;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .m-btn.active {
+      background: linear-gradient(90deg, #f59e0b, #eab308);
+      color: #1f0a03;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .stat .k {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #d6b89c;
+      font-weight: 700;
+    }
+
+    .stat .v {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fbbf24;
+      margin-top: 2px;
+    }
+
+    .btn-play {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      background: linear-gradient(90deg, #f59e0b, #eab308);
+      color: #1f0a03;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.38);
+    }
+
+    .btn-play:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage-wrap">
+    <div class="hud">
+      <div class="hud-group">
+        <div class="pill">SCORE <span id="hud-score">0</span></div>
+        <div class="pill">BEST <span id="hud-best">0</span></div>
+        <div class="pill">SHOTS <span id="hud-shots">18</span></div>
+        <div class="pill" id="hud-mode">CLASSIC</div>
+      </div>
+      <div class="hud-group">
+        <button class="btn-round" id="btn-home" title="Modes">☰</button>
+        <button class="btn-round" id="btn-restart" title="Restart">↻</button>
+        <button class="btn-round" id="btn-sound" title="Sound">🔊</button>
+      </div>
+    </div>
+
+    <div id="streak-badge">🔥 STREAK x2!</div>
+
+    <canvas id="board"></canvas>
+
+    <div class="overlay" id="start-screen">
+      <div class="card">
+        <div class="chip">3 Modes • Power Strike • Combo</div>
+        <h1>CARROM APEX</h1>
+        <p>Pull back on the striker to aim &amp; charge power. Pot Queen (+50), White (+30), and Black (+20) coins!</p>
+
+        <div class="mode-bar">
+          <button class="m-btn active" id="mode-classic">CLASSIC</button>
+          <button class="m-btn" id="mode-rush">SHOT RUSH</button>
+          <button class="m-btn" id="mode-blockers">BLOCKERS</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">Best</div><div class="v" id="start-best">0</div></div>
+          <div class="stat"><div class="k">Queen</div><div class="v">+50</div></div>
+          <div class="stat"><div class="k">Streak</div><div class="v">x2–x5</div></div>
+        </div>
+
+        <button class="btn-play" id="btn-start">PLAY NOW</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="end-screen">
+      <div class="card">
+        <div class="chip" id="end-chip">MATCH RESULT</div>
+        <h1 id="end-title">ROUND COMPLETE</h1>
+        <p id="end-sub">Great strikes! Ready for another rack?</p>
+        <div class="stats">
+          <div class="stat"><div class="k">Score</div><div class="v" id="end-score">0</div></div>
+          <div class="stat"><div class="k">Best</div><div class="v" id="end-best">0</div></div>
+          <div class="stat"><div class="k">Left</div><div class="v" id="end-left">0</div></div>
+        </div>
+        <button class="btn-play" id="btn-again">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
+  <script>
+    (() => {
+      const SAVE_KEY = "carrom_apex_royale_v1";
+      const BASE_SIZE = 600;
+      const POCKET_R = 27;
+      const COIN_R = 14.5;
+      const STRIKER_R = 19;
+      const FRICTION = 0.985;
+      const RESTITUTION = 0.89;
+      const BASE_SHOTS = 18;
+
+      const canvas = document.getElementById("board");
+      const ctx = canvas.getContext("2d");
+
+      const hudScore = document.getElementById("hud-score");
+      const hudBest = document.getElementById("hud-best");
+      const hudShots = document.getElementById("hud-shots");
+      const hudMode = document.getElementById("hud-mode");
+      const streakBadge = document.getElementById("streak-badge");
+
+      const startBest = document.getElementById("start-best");
+      const endChip = document.getElementById("end-chip");
+      const endTitle = document.getElementById("end-title");
+      const endSub = document.getElementById("end-sub");
+      const endScore = document.getElementById("end-score");
+      const endBest = document.getElementById("end-best");
+      const endLeft = document.getElementById("end-left");
+
+      const modeClassic = document.getElementById("mode-classic");
+      const modeRush = document.getElementById("mode-rush");
+      const modeBlockers = document.getElementById("mode-blockers");
+
+      const startScreen = document.getElementById("start-screen");
+      const endScreen = document.getElementById("end-screen");
+      const btnStart = document.getElementById("btn-start");
+      const btnAgain = document.getElementById("btn-again");
+      const btnRestart = document.getElementById("btn-restart");
+      const btnHome = document.getElementById("btn-home");
+      const btnSound = document.getElementById("btn-sound");
+
+      // CrazyGames SDK safe wrapper
+      const CG = {
+        ready: false,
+        active: false,
+        init() {
+          try {
+            if (window.CrazyGames && window.CrazyGames.SDK) {
+              window.CrazyGames.SDK.init().then(() => { this.ready = true; }).catch(() => {});
+            }
+          } catch (_) {}
+        },
+        start() {
+          if (!this.ready || this.active) return;
+          this.active = true;
+          try { window.CrazyGames.SDK.game.gameplayStart(); } catch (_) {}
+        },
+        stop() {
+          if (!this.ready || !this.active) return;
+          this.active = false;
+          try { window.CrazyGames.SDK.game.gameplayStop(); } catch (_) {}
+        },
+        happy() {
+          if (!this.ready) return;
+          try { window.CrazyGames.SDK.game.happyTime(); } catch (_) {}
+        },
+        midgame(cb) {
+          if (!this.ready) { if (cb) cb(); return; }
+          try {
+            window.CrazyGames.SDK.ad.requestAd("midgame", {
+              adFinished: () => { if (cb) cb(); },
+              adError: () => { if (cb) cb(); },
+              adStarted: () => {}
+            });
+          } catch (_) {
+            if (cb) cb();
+          }
+        }
+      };
+      CG.init();
+
+      // Web Audio sound effects
+      let actx = null;
+      function playSfx(freq, type = "triangle", dur = 0.07, vol = 0.08) {
+        if (!state.sound) return;
+        try {
+          if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === "suspended") actx.resume();
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, actx.currentTime);
+          gain.gain.setValueAtTime(vol, actx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          osc.start();
+          osc.stop(actx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      const pockets = [
+        { x: 56, y: 56 },
+        { x: BASE_SIZE - 56, y: 56 },
+        { x: 56, y: BASE_SIZE - 56 },
+        { x: BASE_SIZE - 56, y: BASE_SIZE - 56 }
+      ];
+
+      const state = {
+        phase: "menu", // menu | playing | ended
+        mode: "classic", // classic | rush | blockers
+        score: 0,
+        best: 0,
+        shots: BASE_SHOTS,
+        streak: 0,
+        pottedThisTurn: 0,
+        sound: true,
+        coins: [],
+        blockers: [],
+        striker: { x: BASE_SIZE / 2, y: BASE_SIZE - 122, vx: 0, vy: 0, r: STRIKER_R, mass: 2.25 },
+        dragging: false,
+        dragX: BASE_SIZE / 2,
+        dragY: BASE_SIZE - 122,
+        waitingTurnReset: false
+      };
+
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) {
+            const d = JSON.parse(raw);
+            state.best = Number(d.best) || 0;
+            state.sound = d.sound !== false;
+            if (["classic", "rush", "blockers"].includes(d.mode)) state.mode = d.mode;
+          }
+        } catch (_) {}
+        syncUI();
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify({
+            best: state.best,
+            sound: state.sound,
+            mode: state.mode
+          }));
+        } catch (_) {}
+      }
+
+      function showStreak(mult) {
+        if (mult < 2) return;
+        streakBadge.textContent = `🔥 STREAK x${mult}!`;
+        streakBadge.classList.add("show");
+        clearTimeout(showStreak._t);
+        showStreak._t = setTimeout(() => streakBadge.classList.remove("show"), 1000);
+      }
+
+      function syncUI() {
+        hudScore.textContent = state.score;
+        hudBest.textContent = state.best;
+        hudShots.textContent = state.shots;
+        hudMode.textContent = state.mode === "rush" ? "SHOT RUSH" : state.mode === "blockers" ? "BLOCKERS" : "CLASSIC";
+        startBest.textContent = state.best;
+        endScore.textContent = state.score;
+        endBest.textContent = state.best;
+        endLeft.textContent = state.shots;
+        btnSound.textContent = state.sound ? "🔊" : "🔇";
+
+        modeClassic.classList.toggle("active", state.mode === "classic");
+        modeRush.classList.toggle("active", state.mode === "rush");
+        modeBlockers.classList.toggle("active", state.mode === "blockers");
+      }
+
+      function setupRack() {
+        state.coins = [];
+        state.blockers = [];
+        const cx = BASE_SIZE / 2;
+        const cy = BASE_SIZE / 2 - 15;
+        const step = COIN_R * 2.08;
+
+        state.coins.push({ x: cx, y: cy, vx: 0, vy: 0, r: COIN_R, mass: 1, kind: "queen", pts: 50, active: true });
+
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI / 3) * i;
+          state.coins.push({
+            x: cx + Math.cos(ang) * step,
+            y: cy + Math.sin(ang) * step,
+            vx: 0, vy: 0, r: COIN_R, mass: 1,
+            kind: i % 2 === 0 ? "white" : "black",
+            pts: i % 2 === 0 ? 30 : 20,
+            active: true
+          });
+        }
+
+        for (let i = 0; i < 12; i++) {
+          const ang = (Math.PI / 6) * i;
+          state.coins.push({
+            x: cx + Math.cos(ang) * step * 2,
+            y: cy + Math.sin(ang) * step * 2,
+            vx: 0, vy: 0, r: COIN_R, mass: 1,
+            kind: i % 2 === 0 ? "black" : "white",
+            pts: i % 2 === 0 ? 20 : 30,
+            active: true
+          });
+        }
+
+        if (state.mode === "blockers") {
+          state.blockers = [
+            { x: cx - 125, y: cy - 35, r: 16, vx: 0, vy: 0, mass: 999, staticBody: true },
+            { x: cx + 125, y: cy - 35, r: 16, vx: 0, vy: 0, mass: 999, staticBody: true },
+            { x: cx, y: cy - 135, r: 15, vx: 0, vy: 0, mass: 999, staticBody: true }
+          ];
+        }
+
+        resetStriker();
+      }
+
+      function resetStriker() {
+        state.striker.x = BASE_SIZE / 2;
+        state.striker.y = BASE_SIZE - 122;
+        state.striker.vx = 0;
+        state.striker.vy = 0;
+        state.dragging = false;
+        state.dragX = state.striker.x;
+        state.dragY = state.striker.y;
+        state.waitingTurnReset = false;
+        state.pottedThisTurn = 0;
+      }
+
+      function startGame() {
+        state.phase = "playing";
+        state.score = 0;
+        state.shots = state.mode === "rush" ? 14 : BASE_SHOTS;
+        state.streak = 0;
+        setupRack();
+        startScreen.classList.add("hidden");
+        endScreen.classList.add("hidden");
+        syncUI();
+        CG.start();
+      }
+
+      function addPts(val) {
+        state.score += val;
+        if (state.score > state.best) {
+          state.best = state.score;
+          saveData();
+        }
+        syncUI();
+      }
+
+      function allBodiesStopped() {
+        if (Math.hypot(state.striker.vx, state.striker.vy) > 0.14) return false;
+        for (const c of state.coins) {
+          if (c.active && Math.hypot(c.vx, c.vy) > 0.14) return false;
+        }
+        return true;
+      }
+
+      function finishMatch(cleared) {
+        if (state.phase === "ended") return;
+        state.phase = "ended";
+        saveData();
+        syncUI();
+        CG.stop();
+        CG.midgame(() => {
+          endChip.textContent = hudMode.textContent;
+          endTitle.textContent = cleared ? "BOARD CLEARED!" : "OUT OF SHOTS";
+          endSub.textContent = cleared
+            ? "Clean sweep! Every coin potted."
+            : "Nice strikes! Play again to beat your best.";
+          endScreen.classList.remove("hidden");
+        });
+      }
+
+      function resolveCirclePair(a, b) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy);
+        const minDist = a.r + b.r;
+        if (dist <= 0.0001 || dist >= minDist) return;
+
+        const nx = dx / dist;
+        const ny = dy / dist;
+        const overlap = minDist - dist;
+
+        if (b.staticBody) {
+          a.x -= nx * overlap;
+          a.y -= ny * overlap;
+          const vn = a.vx * nx + a.vy * ny;
+          if (vn > 0) {
+            a.vx -= (1 + RESTITUTION) * vn * nx;
+            a.vy -= (1 + RESTITUTION) * vn * ny;
+            if (vn > 1.2) playSfx(420, "square", 0.04, 0.04);
+          }
+          return;
+        }
+
+        const totalMass = a.mass + b.mass;
+        a.x -= nx * overlap * (b.mass / totalMass);
+        a.y -= ny * overlap * (b.mass / totalMass);
+        b.x += nx * overlap * (a.mass / totalMass);
+        b.y += ny * overlap * (a.mass / totalMass);
+
+        const rvx = b.vx - a.vx;
+        const rvy = b.vy - a.vy;
+        const velAlongNormal = rvx * nx + rvy * ny;
+        if (velAlongNormal > 0) return;
+
+        const impulse = (-(1 + RESTITUTION) * velAlongNormal) / (1 / a.mass + 1 / b.mass);
+        a.vx -= (impulse * nx) / a.mass;
+        a.vy -= (impulse * ny) / a.mass;
+        b.vx += (impulse * nx) / b.mass;
+        b.vy += (impulse * ny) / b.mass;
+
+        const speedHit = Math.abs(velAlongNormal);
+        if (speedHit > 1.2) {
+          playSfx(Math.min(740, 230 + speedHit * 22), "sine", 0.045, 0.05);
+        }
+      }
+
+      function bounceWalls(body) {
+        const minC = 36 + body.r;
+        const maxC = BASE_SIZE - 36 - body.r;
+        if (body.x < minC) {
+          body.x = minC;
+          body.vx = Math.abs(body.vx) * RESTITUTION;
+        } else if (body.x > maxC) {
+          body.x = maxC;
+          body.vx = -Math.abs(body.vx) * RESTITUTION;
+        }
+        if (body.y < minC) {
+          body.y = minC;
+          body.vy = Math.abs(body.vy) * RESTITUTION;
+        } else if (body.y > maxC) {
+          body.y = maxC;
+          body.vy = -Math.abs(body.vy) * RESTITUTION;
+        }
+      }
+
+      function checkPockets() {
+        for (const c of state.coins) {
+          if (!c.active) continue;
+          for (const p of pockets) {
+            if (Math.hypot(c.x - p.x, c.y - p.y) < POCKET_R - 2) {
+              c.active = false;
+              c.vx = 0;
+              c.vy = 0;
+              state.pottedThisTurn += 1;
+              state.streak += 1;
+              const mult = Math.min(5, Math.max(1, Math.floor((state.streak + 1) / 2)));
+              addPts(c.pts * mult);
+              if (state.mode === "rush") {
+                state.shots += 2;
+                syncUI();
+              }
+              if (mult >= 2) showStreak(mult);
+              playSfx(c.kind === "queen" ? 880 : 630, "triangle", 0.14, 0.09);
+              break;
+            }
+          }
+        }
+
+        const s = state.striker;
+        for (const p of pockets) {
+          if (Math.hypot(s.x - p.x, s.y - p.y) < POCKET_R - 2) {
+            s.vx = 0;
+            s.vy = 0;
+            s.x = -200;
+            s.y = -200;
+            state.streak = 0;
+            addPts(-10);
+            playSfx(160, "sawtooth", 0.15, 0.07);
+            break;
+          }
+        }
+      }
+
+      function stepPhysics() {
+        if (state.phase !== "playing") return;
+
+        const movers = [state.striker, ...state.coins.filter((c) => c.active)];
+        for (const b of movers) {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vx *= FRICTION;
+          b.vy *= FRICTION;
+          if (Math.hypot(b.vx, b.vy) < 0.14) {
+            b.vx = 0;
+            b.vy = 0;
+          }
+          bounceWalls(b);
+        }
+
+        for (let i = 0; i < movers.length; i++) {
+          for (let j = i + 1; j < movers.length; j++) {
+            resolveCirclePair(movers[i], movers[j]);
+          }
+          for (const blk of state.blockers) {
+            resolveCirclePair(movers[i], blk);
+          }
+        }
+
+        checkPockets();
+
+        const remaining = state.coins.filter((c) => c.active).length;
+        if (remaining === 0) {
+          CG.happy();
+          finishMatch(true);
+          return;
+        }
+
+        if (state.waitingTurnReset && allBodiesStopped()) {
+          if (state.pottedThisTurn === 0) {
+            state.streak = 0;
+          }
+          if (state.shots <= 0) {
+            finishMatch(false);
+          } else {
+            resetStriker();
+          }
+        }
+      }
+
+      function toBoardCoords(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * BASE_SIZE,
+          y: ((clientY - rect.top) / rect.height) * BASE_SIZE
+        };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (state.phase !== "playing" || state.waitingTurnReset || !allBodiesStopped()) return;
+        const pt = toBoardCoords(e.clientX, e.clientY);
+        if (Math.hypot(pt.x - state.striker.x, pt.y - state.striker.y) <= STRIKER_R * 2.3) {
+          state.dragging = true;
+          state.dragX = pt.x;
+          state.dragY = pt.y;
+        }
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!state.dragging) return;
+        const pt = toBoardCoords(e.clientX, e.clientY);
+        state.dragX = pt.x;
+        state.dragY = pt.y;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!state.dragging) return;
+        state.dragging = false;
+
+        const dx = state.striker.x - state.dragX;
+        const dy = state.striker.y - state.dragY;
+        const pull = Math.min(120, Math.hypot(dx, dy));
+        if (pull > 10) {
+          const ang = Math.atan2(dy, dx);
+          const ratio = pull / 120;
+          const power = ratio * (ratio > 0.82 ? 24.5 : 21);
+          state.striker.vx = Math.cos(ang) * power;
+          state.striker.vy = Math.sin(ang) * power;
+          state.shots = Math.max(0, state.shots - 1);
+          state.waitingTurnReset = true;
+          syncUI();
+          playSfx(ratio > 0.82 ? 520 : 340, "triangle", 0.09, 0.09);
+        }
+      });
+
+      function drawBoard() {
+        ctx.clearRect(0, 0, BASE_SIZE, BASE_SIZE);
+
+        ctx.fillStyle = "#5c2412";
+        ctx.fillRect(0, 0, BASE_SIZE, BASE_SIZE);
+
+        ctx.fillStyle = "#ebd1a7";
+        ctx.fillRect(36, 36, BASE_SIZE - 72, BASE_SIZE - 72);
+
+        ctx.strokeStyle = "#5c2412";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, BASE_SIZE - 72, BASE_SIZE - 72);
+
+        const cx = BASE_SIZE / 2;
+        const cy = BASE_SIZE / 2 - 15;
+        ctx.strokeStyle = "rgba(120, 45, 20, 0.45)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 86, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(185, 28, 28, 0.55)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(110, BASE_SIZE - 122);
+        ctx.lineTo(BASE_SIZE - 110, BASE_SIZE - 122);
+        ctx.stroke();
+
+        for (const p of pockets) {
+          ctx.fillStyle = "#1a0b07";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, POCKET_R, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Blockers
+        for (const blk of state.blockers) {
+          ctx.fillStyle = "#7c2d12";
+          ctx.beginPath();
+          ctx.arc(blk.x, blk.y, blk.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        // Aim & power line + 1 wall bounce preview
+        if (state.dragging && state.phase === "playing") {
+          const dx = state.striker.x - state.dragX;
+          const dy = state.striker.y - state.dragY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 8) {
+            const pull = Math.min(120, dist);
+            const ang = Math.atan2(dy, dx);
+            const totalLen = 60 + (pull / 120) * 160;
+            const minC = 36 + state.striker.r;
+            const maxC = BASE_SIZE - 36 - state.striker.r;
+
+            let x1 = state.striker.x;
+            let y1 = state.striker.y;
+            let vx = Math.cos(ang);
+            let vy = Math.sin(ang);
+            let x2 = x1 + vx * totalLen;
+            let y2 = y1 + vy * totalLen;
+
+            ctx.save();
+            ctx.setLineDash([6, 6]);
+            ctx.strokeStyle = pull / 120 > 0.82 ? "#f97316" : "#dc2626";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            if (x2 < minC) {
+              const t = (minC - x1) / (vx || -0.0001);
+              const hitY = y1 + vy * t;
+              ctx.moveTo(x1, y1);
+              ctx.lineTo(minC, hitY);
+              ctx.lineTo(minC + (totalLen - t), hitY + vy * (totalLen - t));
+            } else if (x2 > maxC) {
+              const t = (maxC - x1) / (vx || 0.0001);
+              const hitY = y1 + vy * t;
+              ctx.moveTo(x1, y1);
+              ctx.lineTo(maxC, hitY);
+              ctx.lineTo(maxC - (totalLen - t), hitY + vy * (totalLen - t));
+            } else {
+              ctx.moveTo(x1, y1);
+              ctx.lineTo(x2, y2);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Coins
+        for (const c of state.coins) {
+          if (!c.active) continue;
+          ctx.fillStyle = c.kind === "queen" ? "#e11d48" : c.kind === "white" ? "#fffbeb" : "#27272a";
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = c.kind === "white" ? "#b45309" : "#f59e0b";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r * 0.45, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Striker
+        if (state.striker.x > 0 && state.striker.y > 0) {
+          ctx.fillStyle = "#06b6d4";
+          ctx.beginPath();
+          ctx.arc(state.striker.x, state.striker.y, state.striker.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#f8fafc";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+      }
+
+      function fitCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const side = Math.min(window.innerWidth - 16, window.innerHeight - 74, BASE_SIZE);
+        const px = Math.max(280, side);
+        canvas.style.width = px + "px";
+        canvas.style.height = px + "px";
+        canvas.width = Math.round(px * dpr);
+        canvas.height = Math.round(px * dpr);
+        ctx.setTransform((px * dpr) / BASE_SIZE, 0, 0, (px * dpr) / BASE_SIZE, 0, 0);
+      }
+
+      modeClassic.addEventListener("click", () => { state.mode = "classic"; syncUI(); saveData(); });
+      modeRush.addEventListener("click", () => { state.mode = "rush"; syncUI(); saveData(); });
+      modeBlockers.addEventListener("click", () => { state.mode = "blockers"; syncUI(); saveData(); });
+
+      btnStart.addEventListener("click", startGame);
+      btnAgain.addEventListener("click", startGame);
+      btnRestart.addEventListener("click", startGame);
+      btnHome.addEventListener("click", () => {
+        state.phase = "menu";
+        CG.stop();
+        endScreen.classList.add("hidden");
+        startScreen.classList.remove("hidden");
+        syncUI();
+      });
+
+      btnSound.addEventListener("click", () => {
+        state.sound = !state.sound;
+        saveData();
+        syncUI();
+      });
+
+      window.addEventListener("resize", fitCanvas);
+      fitCanvas();
+      loadSave();
+      setupRack();
+
+      function loop() {
+        stepPhysics();
+        drawBoard();
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+</body>
+</html>
