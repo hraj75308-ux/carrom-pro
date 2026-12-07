@@ -136,7 +136,6 @@
       width: 100%;
     }
 
-    /* Engraved wood/leather pill rail matching screenshot */
     .scroll-track {
       position: relative;
       height: 36px;
@@ -219,11 +218,11 @@
     .overlay.hidden { display: none; }
 
     .card {
-      width: min(95vw, 460px);
+      width: min(95vw, 480px);
       background: linear-gradient(168deg, #43160c 0%, #1b0704 100%);
       border: 1px solid rgba(251, 191, 36, 0.44);
       border-radius: 26px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       text-align: center;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
     }
@@ -243,25 +242,25 @@
     }
 
     .card h1 {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 900;
       color: #fde68a;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .card p {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #f3d5b5;
-      line-height: 1.44;
-      margin-bottom: 12px;
+      line-height: 1.4;
+      margin-bottom: 10px;
     }
 
     .profile-box {
       background: rgba(10, 3, 2, 0.65);
       border: 1px solid rgba(251, 191, 36, 0.25);
       border-radius: 16px;
-      padding: 11px;
-      margin-bottom: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
       text-align: left;
     }
 
@@ -272,7 +271,7 @@
       font-size: 11px;
       font-weight: 900;
       color: #fde68a;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .form-grid {
@@ -287,7 +286,7 @@
       border: 1px solid rgba(251, 191, 36, 0.32);
       color: #fff8eb;
       border-radius: 10px;
-      padding: 8px 9px;
+      padding: 7px 8px;
       font-size: 12px;
       font-weight: 700;
       outline: none;
@@ -297,11 +296,11 @@
 
     .friend-box {
       display: none;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 14px;
-      padding: 10px;
+      padding: 9px;
       text-align: left;
     }
 
@@ -312,7 +311,7 @@
       font-size: 11px;
       font-weight: 800;
       color: #bae6fd;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .mode-bar {
@@ -323,7 +322,7 @@
       padding: 5px;
       border-radius: 14px;
       border: 1px solid rgba(251, 191, 36, 0.25);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .m-btn {
@@ -332,7 +331,7 @@
       color: var(--muted);
       font-size: 11px;
       font-weight: 900;
-      padding: 9px 5px;
+      padding: 8px 5px;
       border-radius: 10px;
       cursor: pointer;
     }
@@ -342,13 +341,79 @@
       color: #1f0a03;
     }
 
+    /* Classic sub-modes: Original Classic + 4 new cards */
+    .classic-sub-wrap {
+      display: none;
+      background: rgba(10, 3, 2, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 16px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .classic-sub-wrap.show { display: block; }
+
+    .sub-original-row {
+      margin-bottom: 7px;
+    }
+
+    .classic-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .sub-card-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #fff8eb;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .sub-card-btn[data-sub="classic_orig"] {
+      background: linear-gradient(90deg, #92400e 0%, #b45309 100%);
+    }
+    .sub-card-btn[data-sub="freestyle"] {
+      background: linear-gradient(90deg, #0d6e4e 0%, #16a34a 100%);
+    }
+    .sub-card-btn[data-sub="discpool"] {
+      background: linear-gradient(90deg, #4c1d95 0%, #6d28d9 100%);
+    }
+    .sub-card-btn[data-sub="carrom"] {
+      background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 100%);
+    }
+    .sub-card-btn[data-sub="local"] {
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+    }
+
+    .sub-card-btn.active {
+      border-color: #fde047;
+      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.35), 0 6px 14px rgba(0, 0, 0, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .sub-badge {
+      font-size: 13px;
+      line-height: 1;
+    }
+
     .mode-desc {
       font-size: 11.5px;
       color: #fde68a;
       background: rgba(255, 255, 255, 0.05);
       border-radius: 12px;
       padding: 8px 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 700;
     }
 
@@ -356,14 +421,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .stat {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(251, 191, 36, 0.22);
       border-radius: 13px;
-      padding: 9px 6px;
+      padding: 8px 6px;
     }
 
     .stat .k {
@@ -374,7 +439,7 @@
     }
 
     .stat .v {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
       color: var(--gold);
       margin-top: 2px;
@@ -384,7 +449,7 @@
       width: 100%;
       border: none;
       border-radius: 15px;
-      padding: 13px 16px;
+      padding: 12px 16px;
       font-size: 15px;
       font-weight: 900;
       cursor: pointer;
@@ -398,7 +463,7 @@
     .btn-row {
       display: flex;
       gap: 8px;
-      margin-top: 9px;
+      margin-top: 8px;
     }
 
     .btn-sub {
@@ -407,7 +472,7 @@
       background: rgba(255, 255, 255, 0.07);
       color: var(--cream);
       border-radius: 12px;
-      padding: 10px 10px;
+      padding: 9px 10px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
@@ -417,8 +482,8 @@
       color: #fda4af;
       font-size: 11.5px;
       font-weight: 800;
-      margin-bottom: 8px;
-      min-height: 16px;
+      margin-bottom: 6px;
+      min-height: 15px;
     }
   </style>
 </head>
@@ -429,7 +494,7 @@
         <div class="pill">SCORE <span id="hud-score">0</span></div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
         <div class="pill">TURN: <span id="hud-turn">YOU</span></div>
-        <div class="pill"><span id="hud-extra">SCROLL AIM • 1→2</span></div>
+        <div class="pill"><span id="hud-extra">CLASSIC • 1→2</span></div>
       </div>
       <div class="hud-group">
         <button class="btn-circle" id="btn-home" title="Profile & Modes">☰</button>
@@ -438,7 +503,7 @@
       </div>
     </div>
 
-    <div id="toast">SCROLL STRIKER SE IDHAR-UDHAR SET KARO • PULL AIM</div>
+    <div id="toast">CLASSIC MODE READY • 1ST YOU → 2ND AI</div>
 
     <div class="stage">
       <div class="scroll-track" id="top-track">
@@ -458,9 +523,9 @@
 
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Carrom Apex • Scroll &amp; Aim</div>
+        <div class="chip">🏆 Carrom Apex • Classic + 4 Modes</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Neeche scroll track ka striker coin idhar-udhar kheench kar set karo, board par pull karke nishana lagao • 1st YOU → 2nd AI.</p>
+        <p>Purana Classic aur charon naye modes yahin chuno, scroll track se set karo aur pull aim se goti pocket karo • 1st YOU → 2nd AI.</p>
 
         <div class="profile-box">
           <div class="profile-head">
@@ -480,20 +545,47 @@
           <button class="m-btn" id="mode-extreme">🔥 EXTREME</button>
         </div>
 
+        <div class="classic-sub-wrap show" id="classic-sub-wrap">
+          <div class="sub-original-row">
+            <button type="button" class="sub-card-btn active" id="sub-classic-orig" data-sub="classic_orig">
+              <span>Classic (Original)</span>
+              <span class="sub-badge">⭐</span>
+            </button>
+          </div>
+          <div class="classic-sub-grid">
+            <button type="button" class="sub-card-btn" id="sub-freestyle" data-sub="freestyle">
+              <span>Play Freestyle</span>
+              <span class="sub-badge">🎯</span>
+            </button>
+            <button type="button" class="sub-card-btn" id="sub-discpool" data-sub="discpool">
+              <span>Disc Pool</span>
+              <span class="sub-badge">🎱</span>
+            </button>
+            <button type="button" class="sub-card-btn" id="sub-carrom" data-sub="carrom">
+              <span>Carrom</span>
+              <span class="sub-badge">👑</span>
+            </button>
+            <button type="button" class="sub-card-btn" id="sub-local" data-sub="local">
+              <span>Play Local</span>
+              <span class="sub-badge">🏠</span>
+            </button>
+          </div>
+        </div>
+
         <div class="friend-box" id="friend-box">
           <label for="inp-friend">👥 Friend Number or User ID</label>
           <input class="inp" id="inp-friend" type="text" maxlength="20" placeholder="Enter Friend Number or ID" />
         </div>
 
         <div class="mode-desc" id="mode-desc">
-          Classic: Scroll striker coin idhar-udhar + pull aim arrow • 1st YOU → 2nd AI!
+          Classic (Original): Purana classic scoring + scroll striker + pull aim • 1st YOU → 2nd AI!
         </div>
 
         <div class="err-txt" id="err-txt"></div>
 
         <div class="stats">
           <div class="stat"><div class="k">Best</div><div class="v" id="start-best">0</div></div>
-          <div class="stat"><div class="k">Player</div><div class="v" id="start-player">Player</div></div>
+          <div class="stat"><div class="k">Style</div><div class="v" id="start-submode">CLASSIC</div></div>
           <div class="stat"><div class="k">Order</div><div class="v">1→2</div></div>
         </div>
 
@@ -526,7 +618,7 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_scroll_aim_v8";
+      const SAVE_KEY = "carrom_classic_orig_plus_4_v10";
       const SIZE = 960;
       const FRAME = 66;
       const INNER_MIN = FRAME;
@@ -537,6 +629,14 @@
       const PATTI_MIN_X = 217;
       const PATTI_MAX_X = SIZE - 217;
       const MAX_PULL = 175;
+
+      const SUBMODE_META = {
+        classic_orig: { label: "CLASSIC", hud: "CLASSIC", desc: "Classic (Original): Purana classic scoring + scroll striker + pull aim • 1st YOU → 2nd AI!" },
+        freestyle: { label: "FREESTYLE", hud: "FREESTYLE", desc: "Play Freestyle: Kisi bhi goti par bonus points + combo • 1st YOU → 2nd AI!" },
+        discpool: { label: "DISC POOL", hud: "DISC POOL", desc: "Disc Pool: Fast pocketing pool points + clean shots • 1st YOU → 2nd AI!" },
+        carrom: { label: "CARROM", hud: "CARROM", desc: "Carrom: Classic tournament goti scoring + Queen • 1st YOU → 2nd AI!" },
+        local: { label: "LOCAL", hud: "PLAY LOCAL", desc: "Play Local: Local table duel (YOU vs AI) • 1st YOU → 2nd AI!" }
+      };
 
       const canvas = document.getElementById("board");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -562,6 +662,7 @@
       const inpPass = document.getElementById("inp-pass");
       const inpFriend = document.getElementById("inp-friend");
       const friendBox = document.getElementById("friend-box");
+      const classicSubWrap = document.getElementById("classic-sub-wrap");
       const modeDesc = document.getElementById("mode-desc");
       const errTxt = document.getElementById("err-txt");
       const profileStatus = document.getElementById("profile-status");
@@ -569,9 +670,10 @@
       const modeClassic = document.getElementById("mode-classic");
       const modePro = document.getElementById("mode-pro");
       const modeExtreme = document.getElementById("mode-extreme");
+      const subBtns = Array.from(document.querySelectorAll(".sub-card-btn"));
 
       const startBest = document.getElementById("start-best");
-      const startPlayer = document.getElementById("start-player");
+      const startSubmode = document.getElementById("start-submode");
       const endChip = document.getElementById("end-chip");
       const endTitle = document.getElementById("end-title");
       const endSub = document.getElementById("end-sub");
@@ -651,6 +753,7 @@
       const state = {
         phase: "menu",
         mode: "classic",
+        classicSub: "classic_orig",
         profile: { uid: "USER101", name: "PlayerOne", pass: "" },
         friendRef: "FRIEND07",
         turn: "YOU",
@@ -658,6 +761,7 @@
         score: 0,
         best: 0,
         sound: true,
+        streak: 0,
         queenPendingCover: false,
         queenPottedThisTurn: false,
         coinCoveredThisTurn: false,
@@ -738,6 +842,7 @@
             state.best = Number(d.best) || 0;
             state.sound = d.sound !== false;
             if (["classic", "pro", "extreme"].includes(d.mode)) state.mode = d.mode;
+            if (SUBMODE_META[d.classicSub]) state.classicSub = d.classicSub;
             if (d.profile) {
               state.profile.uid = d.profile.uid || "USER101";
               state.profile.name = d.profile.name || "PlayerOne";
@@ -760,6 +865,7 @@
             best: state.best,
             sound: state.sound,
             mode: state.mode,
+            classicSub: state.classicSub,
             profile: state.profile,
             friendRef: state.friendRef
           }));
@@ -772,6 +878,7 @@
       }
 
       function syncUI() {
+        const subMeta = SUBMODE_META[state.classicSub] || SUBMODE_META.classic_orig;
         hudScore.textContent = state.score;
         hudBest.textContent = state.best;
         hudTurn.textContent = state.turn;
@@ -781,11 +888,11 @@
         } else if (state.mode === "extreme") {
           hudExtra.textContent = `🔥 ${state.friendRef || "FRIEND"} • 1→2`;
         } else {
-          hudExtra.textContent = "SCROLL AIM • 1→2";
+          hudExtra.textContent = `${subMeta.hud} • 1→2`;
         }
 
         startBest.textContent = state.best;
-        startPlayer.textContent = state.profile.name || "Player";
+        startSubmode.textContent = state.mode === "classic" ? subMeta.label : state.mode.toUpperCase();
         endScore.textContent = state.score;
         endBest.textContent = state.best;
         endUid.textContent = state.profile.uid || "ID";
@@ -797,14 +904,19 @@
         modeClassic.classList.toggle("active", state.mode === "classic");
         modePro.classList.toggle("active", state.mode === "pro");
         modeExtreme.classList.toggle("active", state.mode === "extreme");
+        classicSubWrap.classList.toggle("show", state.mode === "classic");
         friendBox.classList.toggle("show", state.mode === "extreme");
+
+        for (const btn of subBtns) {
+          btn.classList.toggle("active", btn.dataset.sub === state.classicSub);
+        }
 
         if (state.mode === "pro") {
           modeDesc.textContent = "Pro (2 Min): Scroll striker coin idhar-udhar + pull aim • 02:00 timer!";
         } else if (state.mode === "extreme") {
           modeDesc.textContent = "Extreme: Scroll striker coin idhar-udhar + pull aim • Friend ID + Queen Cover!";
         } else {
-          modeDesc.textContent = "Classic: Scroll striker coin idhar-udhar + pull aim arrow • 1st YOU → 2nd AI!";
+          modeDesc.textContent = subMeta.desc;
         }
       }
 
@@ -826,6 +938,7 @@
         state.coins = [];
         state.pottedAnim = [];
         state.queenPendingCover = false;
+        state.streak = 0;
         state.youX = SIZE / 2;
         state.aiX = SIZE / 2;
 
@@ -913,7 +1026,8 @@
         endScreen.classList.add("hidden");
         syncUI();
         CG.start();
-        showToast("SCROLL STRIKER SE IDHAR-UDHAR SET KARO • PULL AIM");
+        const subLabel = SUBMODE_META[state.classicSub]?.label || "CLASSIC";
+        showToast(`${state.mode === "classic" ? subLabel : state.mode.toUpperCase()} • 1ST YOU → 2ND AI`);
       }
 
       function addScore(pts) {
@@ -923,6 +1037,25 @@
           saveData();
         }
         syncUI();
+      }
+
+      function calcCoinPoints(basePts) {
+        if (state.mode === "classic") {
+          if (state.classicSub === "classic_orig") {
+            return state.turn === "YOU" ? basePts : Math.round(basePts * 0.5);
+          }
+          if (state.classicSub === "freestyle") {
+            state.streak += 1;
+            return basePts + Math.min(25, (state.streak - 1) * 5);
+          }
+          if (state.classicSub === "discpool") {
+            return Math.round(basePts * 1.2);
+          }
+          if (state.classicSub === "local") {
+            return state.turn === "YOU" ? basePts : Math.round(basePts * 0.75);
+          }
+        }
+        return state.turn === "YOU" ? basePts : Math.round(basePts * 0.5);
       }
 
       function allStopped() {
@@ -1012,7 +1145,7 @@
               c.vy = 0;
               state.pottedAnim.push({ x: c.x, y: c.y, px: p.x, py: p.y, r: c.r, kind: c.kind, t: 1 });
 
-              const gain = state.turn === "YOU" ? c.pts : Math.round(c.pts * 0.5);
+              const gain = calcCoinPoints(c.pts);
               if (c.kind === "queen") {
                 state.queenPottedThisTurn = true;
                 if (state.mode === "extreme") {
@@ -1045,6 +1178,7 @@
             s.vy = 0;
             s.x = -400;
             s.y = -400;
+            state.streak = 0;
             addScore(-10);
             if (state.queenPendingCover || state.queenPottedThisTurn) returnQueenToCenter();
             showToast("❌ STRIKER FOUL! -10");
@@ -1529,6 +1663,17 @@
       modeClassic.addEventListener("click", () => { state.mode = "classic"; syncUI(); saveData(); });
       modePro.addEventListener("click", () => { state.mode = "pro"; syncUI(); saveData(); });
       modeExtreme.addEventListener("click", () => { state.mode = "extreme"; syncUI(); saveData(); });
+
+      for (const btn of subBtns) {
+        btn.addEventListener("click", () => {
+          const sub = btn.dataset.sub;
+          if (SUBMODE_META[sub]) {
+            state.classicSub = sub;
+            syncUI();
+            saveData();
+          }
+        });
+      }
 
       btnDemoId.addEventListener("click", () => {
         inpUid.value = "APEX_2000";
