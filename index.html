@@ -41,7 +41,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 44px 6px 8px;
+      padding: 46px 6px 8px;
       background: radial-gradient(circle at 50% 42%, #8e4920 0%, #4e220c 58%, #210c04 100%);
     }
 
@@ -116,7 +116,7 @@
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
-      z-index: 16;
+      z-index: 18;
       transition: opacity 0.2s ease, transform 0.2s ease;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
       white-space: nowrap;
@@ -128,12 +128,97 @@
     }
 
     .stage {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 7px;
       width: 100%;
+    }
+
+    .vs-banner {
+      position: absolute;
+      inset: 44px 8px 44px;
+      border-radius: 20px;
+      background: linear-gradient(165deg, rgba(62, 22, 8, 0.95) 0%, rgba(20, 7, 3, 0.96) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+      z-index: 14;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.25s ease;
+    }
+
+    .vs-banner.hidden {
+      display: none;
+    }
+
+    .vs-arena-tag {
+      background: linear-gradient(90deg, #15803d, #16a34a);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border: 1px solid rgba(253, 224, 71, 0.55);
+    }
+
+    .vs-fighters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .vs-player {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      padding: 8px 12px;
+      min-width: 105px;
+    }
+
+    .vs-player .p-name {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fde68a;
+    }
+
+    .vs-player .p-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .vs-mid {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fbbf24;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .vs-reward {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .vs-mode-lbl {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff8eb;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .scroll-track {
@@ -219,51 +304,51 @@
     .overlay.hidden { display: none; }
 
     .card {
-      width: min(97vw, 700px);
+      width: min(98vw, 740px);
       margin: auto;
       background: linear-gradient(168deg, #4b180c 0%, #1b0704 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.58);
-      border-radius: 30px;
-      padding: 24px 20px;
+      border: 1.5px solid rgba(251, 191, 36, 0.62);
+      border-radius: 32px;
+      padding: 26px 22px;
       text-align: center;
       box-shadow: 0 32px 84px rgba(0, 0, 0, 0.92);
     }
 
     .chip {
       display: inline-block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 900;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: #fde68a;
       background: rgba(251, 191, 36, 0.16);
       border: 1px solid rgba(251, 191, 36, 0.42);
-      padding: 5px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .card h1 {
-      font-size: clamp(26px, 5vw, 36px);
+      font-size: clamp(28px, 5.4vw, 40px);
       font-weight: 900;
       color: #fde68a;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       letter-spacing: 0.5px;
     }
 
     .card p {
-      font-size: 13.5px;
+      font-size: 14px;
       color: #f3d5b5;
-      line-height: 1.45;
-      margin-bottom: 13px;
+      line-height: 1.48;
+      margin-bottom: 14px;
     }
 
     .profile-box {
       background: rgba(10, 3, 2, 0.68);
       border: 1px solid rgba(251, 191, 36, 0.3);
       border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+      padding: 13px 15px;
+      margin-bottom: 13px;
       text-align: left;
     }
 
@@ -271,7 +356,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 900;
       color: #fde68a;
       margin-bottom: 8px;
@@ -280,7 +365,7 @@
     .form-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
 
     .inp {
@@ -288,9 +373,9 @@
       background: rgba(28, 10, 6, 0.95);
       border: 1.5px solid rgba(251, 191, 36, 0.36);
       color: #fff8eb;
-      border-radius: 12px;
-      padding: 10px 11px;
-      font-size: 13.5px;
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 14px;
       font-weight: 700;
       outline: none;
     }
@@ -299,11 +384,11 @@
 
     .friend-box {
       display: none;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
       background: rgba(56, 189, 248, 0.12);
       border: 1.5px solid rgba(56, 189, 248, 0.45);
-      border-radius: 15px;
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 11px 13px;
       text-align: left;
     }
 
@@ -311,7 +396,7 @@
 
     .friend-box label {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #bae6fd;
       margin-bottom: 6px;
@@ -322,20 +407,20 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       background: rgba(10, 3, 2, 0.75);
-      padding: 6px;
-      border-radius: 16px;
+      padding: 7px;
+      border-radius: 17px;
       border: 1px solid rgba(251, 191, 36, 0.3);
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .m-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
-      padding: 11px 8px;
-      border-radius: 12px;
+      padding: 12px 8px;
+      border-radius: 13px;
       cursor: pointer;
     }
 
@@ -349,8 +434,8 @@
       background: rgba(10, 3, 2, 0.68);
       border: 1px solid rgba(251, 191, 36, 0.3);
       border-radius: 18px;
-      padding: 10px;
-      margin-bottom: 12px;
+      padding: 11px;
+      margin-bottom: 13px;
     }
 
     .classic-sub-wrap.show { display: block; }
@@ -371,10 +456,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 11px 13px;
-      border-radius: 13px;
+      padding: 12px 14px;
+      border-radius: 14px;
       border: 1.5px solid rgba(255, 255, 255, 0.18);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 900;
       color: #fff8eb;
       cursor: pointer;
@@ -414,15 +499,15 @@
       background: rgba(12, 4, 2, 0.8);
       border: 1.5px solid rgba(251, 191, 36, 0.4);
       border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 12px;
+      padding: 13px;
+      margin-bottom: 13px;
       text-align: left;
     }
 
     .arena-panel.show { display: block; }
 
     .arena-title {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 900;
       color: #fde68a;
       margin-bottom: 8px;
@@ -440,10 +525,10 @@
     }
 
     .arena-card {
-      min-width: 156px;
-      flex: 1 0 156px;
+      min-width: 162px;
+      flex: 1 0 162px;
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 12px 13px;
       border: 1.5px solid rgba(255, 255, 255, 0.24);
       background: linear-gradient(160deg, #581c87 0%, #2e1065 100%);
       color: #fff8eb;
@@ -469,7 +554,7 @@
     }
 
     .arena-city {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 900;
       color: #fde047;
       text-transform: uppercase;
@@ -477,15 +562,15 @@
     }
 
     .arena-reward {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 900;
       color: #fff;
     }
 
     .arena-meta {
-      font-size: 11px;
+      font-size: 11.5px;
       color: #f3e8ff;
-      line-height: 1.3;
+      line-height: 1.32;
       font-weight: 700;
     }
 
@@ -494,14 +579,14 @@
       background: rgba(12, 4, 2, 0.8);
       border: 1.5px solid rgba(251, 191, 36, 0.45);
       border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 12px;
+      padding: 13px;
+      margin-bottom: 13px;
     }
 
     .local-panel.show { display: block; }
 
     .local-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
       color: #fde68a;
       margin-bottom: 8px;
@@ -517,7 +602,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.22);
       border-radius: 13px;
       padding: 12px 14px;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 900;
       color: #fff;
       cursor: pointer;
@@ -539,12 +624,12 @@
     }
 
     .mode-desc {
-      font-size: 12.5px;
+      font-size: 13px;
       color: #fde68a;
       background: rgba(255, 255, 255, 0.06);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
       font-weight: 700;
     }
 
@@ -552,14 +637,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
 
     .stat {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 15px;
-      padding: 10px 8px;
+      border-radius: 16px;
+      padding: 11px 8px;
     }
 
     .stat .k {
@@ -570,7 +655,7 @@
     }
 
     .stat .v {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 900;
       color: var(--gold);
       margin-top: 3px;
@@ -579,9 +664,9 @@
     .btn-play {
       width: 100%;
       border: none;
-      border-radius: 17px;
-      padding: 14px 18px;
-      font-size: 17px;
+      border-radius: 18px;
+      padding: 15px 18px;
+      font-size: 18px;
       font-weight: 900;
       cursor: pointer;
       background: linear-gradient(90deg, #f59e0b, #eab308);
@@ -602,28 +687,28 @@
       border: 1px solid rgba(251, 191, 36, 0.35);
       background: rgba(255, 255, 255, 0.08);
       color: var(--cream);
-      border-radius: 13px;
-      padding: 11px 12px;
-      font-size: 13px;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
     }
 
     .err-txt {
       color: #fda4af;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       margin-bottom: 7px;
       min-height: 16px;
     }
 
     @media (max-width: 520px) {
-      .card { padding: 18px 14px; border-radius: 24px; }
+      .card { padding: 20px 15px; border-radius: 26px; }
       .form-grid { grid-template-columns: 1fr; }
       .classic-sub-grid { grid-template-columns: 1fr; }
       .local-grid { grid-template-columns: 1fr; }
-      .btn-play { padding: 14px 14px; font-size: 16px; }
-      .btn-sub { padding: 11px 10px; }
+      .btn-play { padding: 15px 14px; font-size: 17px; }
+      .btn-sub { padding: 12px 10px; }
     }
   </style>
 </head>
@@ -631,7 +716,7 @@
   <div id="app">
     <div class="hud">
       <div class="hud-group">
-        <div class="pill">SCORE <span id="hud-score">0</span></div>
+        <div class="pill">SCORE <span id="hud-score">0/60</span></div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
         <div class="pill">TURN: <span id="hud-turn">YOU</span></div>
         <div class="pill"><span id="hud-extra">CLASSIC • 1→2</span></div>
@@ -643,7 +728,7 @@
       </div>
     </div>
 
-    <div id="toast">CLASSIC MODE READY • 1ST YOU → 2ND AI</div>
+    <div id="toast">You start! Score at least 60 first to win!</div>
 
     <div class="stage">
       <div class="scroll-track" id="top-track">
@@ -653,6 +738,23 @@
       </div>
 
       <canvas id="board"></canvas>
+
+      <div class="vs-banner hidden" id="vs-banner">
+        <div class="vs-arena-tag" id="vs-arena-tag">ATHENS RUINS</div>
+        <div class="vs-fighters">
+          <div class="vs-player">
+            <div class="p-name" id="vs-p1-name">PlayerOne</div>
+            <div class="p-sub">1st Turn</div>
+          </div>
+          <div class="vs-mid">VS</div>
+          <div class="vs-player">
+            <div class="p-name" id="vs-p2-name">Opponent</div>
+            <div class="p-sub">2nd Turn</div>
+          </div>
+        </div>
+        <div class="vs-reward" id="vs-reward">🪙 400</div>
+        <div class="vs-mode-lbl" id="vs-mode-lbl">Freestyle • Target 60</div>
+      </div>
 
       <div class="scroll-track" id="bottom-track">
         <div class="scroll-slot" id="bottom-slot">
@@ -780,7 +882,8 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_big_home_pro_extreme_v13";
+      const SAVE_KEY = "carrom_big_home_pro_extreme_v14";
+      const TARGET_SCORE = 60;
       const SIZE = 960;
       const FRAME = 66;
       const INNER_MIN = FRAME;
@@ -835,6 +938,13 @@
       const bottomSlot = document.getElementById("bottom-slot");
       const topKnob = document.getElementById("top-knob");
       const bottomKnob = document.getElementById("bottom-knob");
+
+      const vsBanner = document.getElementById("vs-banner");
+      const vsArenaTag = document.getElementById("vs-arena-tag");
+      const vsP1Name = document.getElementById("vs-p1-name");
+      const vsP2Name = document.getElementById("vs-p2-name");
+      const vsReward = document.getElementById("vs-reward");
+      const vsModeLbl = document.getElementById("vs-mode-lbl");
 
       const hudScore = document.getElementById("hud-score");
       const hudBest = document.getElementById("hud-best");
@@ -1099,11 +1209,47 @@
         state.scrollDragging = false;
       });
 
-      function showToast(msg) {
+      function showToast(msg, ms = 1550) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(showToast._id);
-        showToast._id = setTimeout(() => toastEl.classList.remove("show"), 1450);
+        showToast._id = setTimeout(() => toastEl.classList.remove("show"), ms);
+      }
+
+      function showMatchIntro() {
+        const arena = getCurrentArena();
+        vsArenaTag.textContent = arena ? arena.city : state.mode.toUpperCase();
+        vsP1Name.textContent = state.profile.name || "PlayerOne";
+        if (state.mode === "extreme") {
+          vsP2Name.textContent = state.friendRef || "Friend";
+        } else if (state.mode === "classic" && state.classicSub === "local" && state.localMode === "p2") {
+          vsP2Name.textContent = "Player 2";
+        } else {
+          vsP2Name.textContent = "Robot AI";
+        }
+        vsReward.textContent = arena ? `🪙 ${arena.reward}` : "🪙 500";
+        const modeLabel = state.mode === "pro"
+          ? "Pro (2M)"
+          : state.mode === "extreme"
+          ? "Extreme"
+          : state.classicSub === "freestyle"
+          ? "Freestyle"
+          : state.classicSub === "discpool"
+          ? "Disc Pool"
+          : state.classicSub === "carrom"
+          ? "Carrom"
+          : state.classicSub === "local"
+          ? (state.localMode === "p2" ? "Local VS P2" : "Local VS Robot")
+          : "Classic";
+        vsModeLbl.textContent = `${modeLabel} • Goal ${TARGET_SCORE}`;
+        vsBanner.classList.remove("hidden");
+
+        clearTimeout(showMatchIntro._t1);
+        clearTimeout(showMatchIntro._t2);
+        showMatchIntro._t1 = setTimeout(() => {
+          vsBanner.classList.add("hidden");
+          showToast(`You start! Score at least ${TARGET_SCORE} first to win!`, 1800);
+        }, 1450);
       }
 
       function loadSave() {
@@ -1158,7 +1304,7 @@
 
       function syncUI() {
         const arena = getCurrentArena();
-        hudScore.textContent = state.score;
+        hudScore.textContent = `${state.score}/${TARGET_SCORE}`;
         hudBest.textContent = state.best;
         hudTurn.textContent = state.turn === "AI" && state.mode === "classic" && state.classicSub === "local" && state.localMode === "p2" ? "P2" : state.turn;
 
@@ -1207,20 +1353,20 @@
 
         if (state.mode === "pro") {
           modeDesc.textContent = arena
-            ? `Pro (2M) • ${arena.city}: Reward 🪙${arena.reward} • ${arena.rules} • 1st YOU → 2nd AI!`
-            : "Pro (2 Min): Scroll striker + pull aim • 02:00 timer • 1st YOU → 2nd AI!";
+            ? `Pro (2M) • ${arena.city}: Reward 🪙${arena.reward} • ${arena.rules} • Goal ${TARGET_SCORE}!`
+            : `Pro (2 Min): Scroll striker + pull aim • 02:00 timer • Goal ${TARGET_SCORE}!`;
         } else if (state.mode === "extreme") {
           modeDesc.textContent = arena
-            ? `Extreme • ${arena.city}: Reward 🪙${arena.reward} • ${arena.rules} • Friend ID + Queen Cover!`
+            ? `Extreme • ${arena.city}: Reward 🪙${arena.reward} • ${arena.rules} • Queen Cover!`
             : "Extreme: Friend ID + Queen Cover + pull aim • 1st YOU → 2nd AI!";
         } else if (state.classicSub === "local") {
           modeDesc.textContent = state.localMode === "p2"
             ? "Play Local • VS Player2: Dono players apni-apni patti aur scroll track se khelo!"
             : "Play Local • VS Robot: Tum 1st chaloge aur Robot 2nd chalega!";
         } else if (arena) {
-          modeDesc.textContent = `${arena.city}: Reward 🪙${arena.reward} • ${arena.rules} • 1st YOU → 2nd AI!`;
+          modeDesc.textContent = `${arena.city}: Reward 🪙${arena.reward} • ${arena.rules} • Goal ${TARGET_SCORE}!`;
         } else {
-          modeDesc.textContent = "Classic (Original): Purana classic scoring + scroll striker + pull aim • 1st YOU → 2nd AI!";
+          modeDesc.textContent = `Classic (Original): Purana classic scoring + scroll striker + pull aim • Goal ${TARGET_SCORE}!`;
         }
       }
 
@@ -1260,7 +1406,7 @@
             x: cx + Math.cos(ang) * step,
             y: cy + Math.sin(ang) * step,
             kind: i % 2 === 0 ? "white" : "black",
-            pts: i % 2 === 0 ? 30 : 20
+            pts: i % 2 === 0 ? 20 : 10
           });
         }
         for (let i = 0; i < 12; i++) {
@@ -1269,7 +1415,7 @@
             x: cx + Math.cos(ang) * step * 2,
             y: cy + Math.sin(ang) * step * 2,
             kind: i % 2 === 0 ? "black" : "white",
-            pts: i % 2 === 0 ? 20 : 30
+            pts: i % 2 === 0 ? 10 : 20
           });
         }
 
@@ -1334,8 +1480,7 @@
         endScreen.classList.add("hidden");
         syncUI();
         CG.start();
-        const arena = getCurrentArena();
-        showToast(arena ? `${arena.city.toUpperCase()} • 1ST YOU → 2ND` : "GAME START • 1ST YOU → 2ND");
+        showMatchIntro();
       }
 
       function addScore(pts) {
@@ -1345,6 +1490,19 @@
           saveData();
         }
         syncUI();
+        if (state.score >= TARGET_SCORE && state.phase === "playing") {
+          CG.happy();
+          const arena = getCurrentArena();
+          const bonus = arena ? arena.reward : 0;
+          if (bonus > 0) {
+            state.score += bonus;
+            if (state.score > state.best) {
+              state.best = state.score;
+              saveData();
+            }
+          }
+          endMatch(`Target ${TARGET_SCORE} reached! ${arena ? `${arena.city} reward +${bonus} earned!` : "Great victory!"}`);
+        }
       }
 
       function calcCoinPoints(basePts) {
@@ -1364,11 +1522,12 @@
       function endMatch(reasonText) {
         if (state.phase === "ended") return;
         state.phase = "ended";
+        vsBanner.classList.add("hidden");
         saveData();
         syncUI();
         CG.stop();
         endChip.textContent = state.mode.toUpperCase();
-        endTitle.textContent = "MATCH FINISHED";
+        endTitle.textContent = "MATCH COMPLETE";
         endSub.textContent = reasonText;
         endScreen.classList.remove("hidden");
       }
@@ -1447,17 +1606,18 @@
                   state.queenPendingCover = true;
                   showToast("👑 QUEEN POTTED! COVER IT!");
                 } else {
-                  addScore(gain);
                   showToast(`👑 QUEEN +${gain}`);
+                  addScore(gain);
                 }
                 sfx(900, "triangle", 0.15, 0.09);
               } else {
                 state.coinCoveredThisTurn = true;
-                addScore(gain);
                 if (state.queenPendingCover) {
                   state.queenPendingCover = false;
-                  addScore(50);
                   showToast("👑 QUEEN COVERED! +50");
+                  addScore(gain + 50);
+                } else {
+                  addScore(gain);
                 }
                 sfx(640, "triangle", 0.11, 0.08);
               }
@@ -1565,11 +1725,8 @@
 
           const rem = state.coins.filter((c) => c.active).length;
           if (rem === 0 && !state.queenPendingCover) {
-            CG.happy();
-            const arena = getCurrentArena();
-            if (arena) addScore(arena.reward);
             setupRack();
-            showToast(arena ? `🎉 ARENA CLEARED! +${arena.reward}` : "🎉 BOARD CLEARED! NEW RACK!");
+            showToast("🎉 NEW RACK READY!");
             return;
           }
 
@@ -2020,6 +2177,7 @@
 
       btnHome.addEventListener("click", () => {
         state.phase = "menu";
+        vsBanner.classList.add("hidden");
         CG.stop();
         endScreen.classList.add("hidden");
         startScreen.classList.remove("hidden");
@@ -2029,6 +2187,7 @@
 
       btnEndHome.addEventListener("click", () => {
         state.phase = "menu";
+        vsBanner.classList.add("hidden");
         CG.stop();
         endScreen.classList.add("hidden");
         startScreen.classList.remove("hidden");
