@@ -360,7 +360,7 @@
         <div class="pill">SCORE <span id="hud-score">0</span></div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
         <div class="pill">TURN: <span id="hud-turn">YOU</span></div>
-        <div class="pill"><span id="hud-extra">DOT GHAR • 1→2</span></div>
+        <div class="pill"><span id="hud-extra">REAL AIM • 1→2</span></div>
       </div>
       <div class="hud-group">
         <button class="btn-circle" id="btn-home" title="Profile & Modes">☰</button>
@@ -369,15 +369,15 @@
       </div>
     </div>
 
-    <div id="toast">DOT PATTI KE ANDAR IDHAR-UDHAR CHALAKE MAARO</div>
+    <div id="toast">STRIKER SLIDE + PULL AIM • 1ST YOU → 2ND AI</div>
 
     <canvas id="board"></canvas>
 
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Carrom Apex • Dot Patti Ghar</div>
+        <div class="chip">🏆 Carrom Apex • Real Striker &amp; Aim</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Dot (.) wale ghar/patti ke andar left-right set karke chalao • AI apni upar dot patti se • 1st YOU → 2nd AI.</p>
+        <p>Patti mein left-right set karo, peeche kheench kar nishana lagao • 1st YOU → 2nd AI.</p>
 
         <div class="profile-box">
           <div class="profile-head">
@@ -403,7 +403,7 @@
         </div>
 
         <div class="mode-desc" id="mode-desc">
-          Classic: Dot patti ke andar idhar-udhar move + aim • AI apni dot patti se chalega!
+          Classic: Striker left-right slide + pull-back aim line • 1st YOU → 2nd AI!
         </div>
 
         <div class="err-txt" id="err-txt"></div>
@@ -443,13 +443,12 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_dot_ghar_slide_v4";
+      const SAVE_KEY = "carrom_real_aim_v5";
       const SIZE = 960;
       const FRAME = 68;
       const INNER_MIN = FRAME;
       const INNER_MAX = SIZE - FRAME;
 
-      // Dot patti houses (left-right movement inside each dot patti)
       const YOU_DOT_X = SIZE / 2;
       const YOU_DOT_Y = SIZE - 190;
       const AI_DOT_X = SIZE / 2;
@@ -458,6 +457,7 @@
       const PATTI_MIN_X = 217;
       const PATTI_MAX_X = SIZE - 217;
       const PATTI_HALF_BAND = 13;
+      const MAX_PULL = 175;
 
       const canvas = document.getElementById("board");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -567,7 +567,7 @@
         mode: "classic",
         profile: { uid: "USER101", name: "PlayerOne", pass: "" },
         friendRef: "FRIEND07",
-        turn: "YOU", // 1st YOU -> 2nd AI
+        turn: "YOU",
         timeLeft: 120,
         score: 0,
         best: 0,
@@ -578,9 +578,9 @@
         pottedAnim: [],
         coins: [],
         striker: { x: YOU_DOT_X, y: YOU_DOT_Y, vx: 0, vy: 0, r: 28, mass: 2.35 },
-        interactMode: null, // "slide" or "aim"
-        aimX: YOU_DOT_X,
-        aimY: YOU_DOT_Y,
+        interactMode: null, // "slide" | "pull"
+        pullX: YOU_DOT_X,
+        pullY: YOU_DOT_Y,
         waitingReset: false,
         aiTimer: 0.75
       };
@@ -662,7 +662,7 @@
         } else if (state.mode === "extreme") {
           hudExtra.textContent = `🔥 ${state.friendRef || "FRIEND"} • 1→2`;
         } else {
-          hudExtra.textContent = "DOT GHAR • 1→2";
+          hudExtra.textContent = "REAL AIM • 1→2";
         }
 
         startBest.textContent = state.best;
@@ -681,11 +681,11 @@
         friendBox.classList.toggle("show", state.mode === "extreme");
 
         if (state.mode === "pro") {
-          modeDesc.textContent = "Pro (2 Min): Dot patti ke andar idhar-udhar set + shoot • 02:00 timer!";
+          modeDesc.textContent = "Pro (2 Min): Patti mein left-right set + pull-back aim • 02:00 timer!";
         } else if (state.mode === "extreme") {
-          modeDesc.textContent = "Extreme: Dot patti ke andar idhar-udhar set + shoot • Friend ID + Queen Cover!";
+          modeDesc.textContent = "Extreme: Patti mein left-right set + pull-back aim • Friend ID + Queen Cover!";
         } else {
-          modeDesc.textContent = "Classic: Dot patti ke andar idhar-udhar move + shoot • 1st YOU → 2nd AI!";
+          modeDesc.textContent = "Classic: Patti mein left-right slide + pull-back aim • 1st YOU → 2nd AI!";
         }
       }
 
@@ -750,8 +750,8 @@
         state.striker.vx = 0;
         state.striker.vy = 0;
         state.interactMode = null;
-        state.aimX = pos.x;
-        state.aimY = pos.y;
+        state.pullX = pos.x;
+        state.pullY = pos.y;
         state.waitingReset = false;
         state.queenPottedThisTurn = false;
         state.coinCoveredThisTurn = false;
@@ -789,7 +789,7 @@
         endScreen.classList.add("hidden");
         syncUI();
         CG.start();
-        showToast("DOT PATTI KE ANDAR IDHAR-UDHAR CHALAKE MAARO");
+        showToast("STRIKER SLIDE + PULL AIM • 1ST YOU → 2ND AI");
       }
 
       function addScore(pts) {
@@ -930,7 +930,6 @@
         }
       }
 
-      // AI moves left-right inside its top dot patti and shoots
       function takeAIShot() {
         const active = state.coins.filter((c) => c.active);
         const target = active.length ? active[Math.floor(Math.random() * active.length)] : { x: SIZE / 2, y: SIZE / 2 };
@@ -1012,7 +1011,6 @@
             return;
           }
 
-          // Strict 1st YOU -> 2nd AI
           state.turn = state.turn === "YOU" ? "AI" : "YOU";
           resetStriker();
         }
@@ -1031,13 +1029,12 @@
         const pt = toBoard(e.clientX, e.clientY);
         const distToStriker = Math.hypot(pt.x - state.striker.x, pt.y - state.striker.y);
 
-        // If user grabs striker directly, slide left-right inside the dot patti box; otherwise aim & pull
-        if (distToStriker <= state.striker.r * 1.55) {
+        if (distToStriker <= state.striker.r * 1.45) {
           state.interactMode = "slide";
         } else {
-          state.interactMode = "aim";
-          state.aimX = pt.x;
-          state.aimY = pt.y;
+          state.interactMode = "pull";
+          state.pullX = pt.x;
+          state.pullY = pt.y;
         }
       });
 
@@ -1048,9 +1045,9 @@
           const pos = clampStrikerToPatti(pt.x, pt.y);
           state.striker.x = pos.x;
           state.striker.y = pos.y;
-        } else if (state.interactMode === "aim") {
-          state.aimX = pt.x;
-          state.aimY = pt.y;
+        } else if (state.interactMode === "pull") {
+          state.pullX = pt.x;
+          state.pullY = pt.y;
         }
       });
 
@@ -1059,14 +1056,14 @@
         const mode = state.interactMode;
         state.interactMode = null;
 
-        if (mode === "aim") {
-          const dx = state.striker.x - state.aimX;
-          const dy = state.striker.y - state.aimY;
-          const pull = Math.min(170, Math.hypot(dx, dy));
+        if (mode === "pull") {
+          const dx = state.striker.x - state.pullX;
+          const dy = state.striker.y - state.pullY;
+          const pull = Math.min(MAX_PULL, Math.hypot(dx, dy));
           if (pull > 12) {
             const ang = Math.atan2(dy, dx);
-            const ratio = pull / 170;
-            const spd = ratio * (ratio > 0.85 ? 33 : 28);
+            const ratio = pull / MAX_PULL;
+            const spd = ratio * (ratio > 0.85 ? 34 : 28.5);
             state.striker.vx = Math.cos(ang) * spd;
             state.striker.vy = Math.sin(ang) * spd;
             state.waitingReset = true;
@@ -1226,7 +1223,6 @@
           }
         };
 
-        // Bottom dot patti (YOU) & Top dot patti (AI)
         drawBaseline(200, YOU_DOT_Y, SIZE - 200, YOU_DOT_Y, 0, 1, YOU_DOT_X, YOU_DOT_Y);
         drawBaseline(200, AI_DOT_Y, SIZE - 200, AI_DOT_Y, 0, 1, AI_DOT_X, AI_DOT_Y);
         drawBaseline(AI_DOT_Y, 200, AI_DOT_Y, SIZE - 200, 1, 0, null, null);
@@ -1269,23 +1265,33 @@
           drawCoin(c.x, c.y, c.r, c.kind, 1);
         }
 
-        if (state.interactMode === "aim" && state.phase === "playing" && state.turn === "YOU" && state.mode !== "classic") {
-          const dx = state.striker.x - state.aimX;
-          const dy = state.striker.y - state.aimY;
+        if (state.interactMode === "pull" && state.phase === "playing" && state.turn === "YOU") {
+          const dx = state.striker.x - state.pullX;
+          const dy = state.striker.y - state.pullY;
           const dist = Math.hypot(dx, dy);
           if (dist > 10) {
-            const pull = Math.min(170, dist);
-            const ratio = pull / 170;
+            const pull = Math.min(MAX_PULL, dist);
+            const ratio = pull / MAX_PULL;
             const ang = Math.atan2(dy, dx);
-            const len = 90 + ratio * 240;
+            const aimLen = 110 + ratio * 260;
 
             ctx.save();
-            ctx.setLineDash([9, 9]);
-            ctx.strokeStyle = ratio > 0.85 ? "#dc2626" : "#0369a1";
-            ctx.lineWidth = 4;
+            // Aim line forward
+            ctx.setLineDash([10, 8]);
+            ctx.strokeStyle = ratio > 0.85 ? "#dc2626" : "#0284c7";
+            ctx.lineWidth = 4.2;
             ctx.beginPath();
             ctx.moveTo(state.striker.x, state.striker.y);
-            ctx.lineTo(state.striker.x + Math.cos(ang) * len, state.striker.y + Math.sin(ang) * len);
+            ctx.lineTo(state.striker.x + Math.cos(ang) * aimLen, state.striker.y + Math.sin(ang) * aimLen);
+            ctx.stroke();
+
+            // Pull vector indicator
+            ctx.setLineDash([]);
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.85)";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(state.striker.x, state.striker.y);
+            ctx.lineTo(state.striker.x - Math.cos(ang) * pull, state.striker.y - Math.sin(ang) * pull);
             ctx.stroke();
             ctx.restore();
           }
