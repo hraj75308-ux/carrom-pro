@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Carrom Apex: Double Real Board</title>
+  <title>Carrom Apex: 2-Patti Real Board</title>
   <style>
     :root {
       --bg: #0f0403;
@@ -404,7 +404,7 @@
         <div class="pill">SCORE <span id="hud-score">0</span></div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
         <div class="pill">TURN: <span id="hud-turn">YOU</span></div>
-        <div class="pill"><span id="hud-extra">CLASSIC • 1vAI</span></div>
+        <div class="pill"><span id="hud-extra">2-PATTI • YOU vs AI</span></div>
       </div>
       <div class="hud-group">
         <button class="btn-circle" id="btn-home" title="Profile & Modes">☰</button>
@@ -413,7 +413,7 @@
       </div>
     </div>
 
-    <div id="toast">1ST TURN YOU • 2ND TURN AI</div>
+    <div id="toast">2 PATTI: YOU (BOTTOM) • AI (TOP)</div>
 
     <canvas id="board"></canvas>
 
@@ -424,9 +424,9 @@
 
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Double-Size Real Tournament Board</div>
+        <div class="chip">🏆 2-Patti Double Real Board</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Alternate turns (`1st YOU -> 2nd AI`) across Classic, Pro 2-Min, and Extreme Friend modes.</p>
+        <p>2 active patti (Bottom YOU, Top AI) • Alternate turns (`1st YOU -> 2nd AI`) • Mobile ready.</p>
 
         <div class="profile-box">
           <div class="profile-head">
@@ -452,7 +452,7 @@
         </div>
 
         <div class="mode-desc" id="mode-desc">
-          Classic: 1st YOU, 2nd AI • Striker hidden • Pure feel shot!
+          Classic: 2 Patti (Bottom YOU, Top AI) • Striker hidden • Feel shot!
         </div>
 
         <div class="err-txt" id="err-txt"></div>
@@ -460,7 +460,7 @@
         <div class="stats">
           <div class="stat"><div class="k">Best</div><div class="v" id="start-best">0</div></div>
           <div class="stat"><div class="k">Player</div><div class="v" id="start-player">Player</div></div>
-          <div class="stat"><div class="k">Board</div><div class="v">2X HD</div></div>
+          <div class="stat"><div class="k">Patti</div><div class="v">2 PATTI</div></div>
         </div>
 
         <button class="btn-play" id="btn-start">SAVE &amp; PLAY</button>
@@ -475,7 +475,7 @@
       <div class="card">
         <div class="chip" id="end-chip">MATCH RESULT</div>
         <h1 id="end-title">MATCH COMPLETE</h1>
-        <p id="end-sub">Great game on the double carrom board!</p>
+        <p id="end-sub">Great game on the 2-patti carrom board!</p>
         <div class="stats">
           <div class="stat"><div class="k">Score</div><div class="v" id="end-score">0</div></div>
           <div class="stat"><div class="k">Best</div><div class="v" id="end-best">0</div></div>
@@ -492,12 +492,15 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_double_real_v2000";
+      const SAVE_KEY = "carrom_2patti_real_v1";
       const SIZE = 960;
       const FRAME = 68;
       const INNER_MIN = FRAME;
       const INNER_MAX = SIZE - FRAME;
-      const BASELINE_Y = SIZE - 190;
+
+      // Two active patti baselines: Bottom (YOU) & Top (AI)
+      const BOTTOM_PATTI_Y = SIZE - 190;
+      const TOP_PATTI_Y = 190;
       const BASELINE_MIN_X = 200;
       const BASELINE_MAX_X = SIZE - 200;
 
@@ -572,7 +575,6 @@
       };
       CG.init();
 
-      // High-detail natural plywood texture
       const woodCanvas = document.createElement("canvas");
       woodCanvas.width = 512;
       woodCanvas.height = 512;
@@ -608,10 +610,10 @@
 
       const state = {
         phase: "menu",
-        mode: "classic", // classic | pro | extreme
+        mode: "classic",
         profile: { uid: "USER101", name: "PlayerOne", pass: "" },
         friendRef: "FRIEND07",
-        turn: "YOU", // Alternate strictly: YOU <-> AI in all 3 modes
+        turn: "YOU", // YOU uses Bottom Patti, AI uses Top Patti
         timeLeft: 120,
         score: 0,
         best: 0,
@@ -621,13 +623,17 @@
         coinCoveredThisTurn: false,
         pottedAnim: [],
         coins: [],
-        striker: { x: SIZE / 2, y: BASELINE_Y, vx: 0, vy: 0, r: 28, mass: 2.35 },
+        striker: { x: SIZE / 2, y: BOTTOM_PATTI_Y, vx: 0, vy: 0, r: 28, mass: 2.35 },
         dragging: false,
         dragX: SIZE / 2,
-        dragY: BASELINE_Y,
+        dragY: BOTTOM_PATTI_Y,
         waitingReset: false,
         aiTimer: 0.75
       };
+
+      function getActivePattiY() {
+        return state.turn === "YOU" ? BOTTOM_PATTI_Y : TOP_PATTI_Y;
+      }
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -680,14 +686,14 @@
       function syncUI() {
         hudScore.textContent = state.score;
         hudBest.textContent = state.best;
-        hudTurn.textContent = state.turn;
+        hudTurn.textContent = state.turn === "YOU" ? "YOU (DOWN)" : "AI (UP)";
 
         if (state.mode === "pro") {
-          hudExtra.textContent = `⏱️ ${fmtClock(state.timeLeft)} • YOU vs AI`;
+          hudExtra.textContent = `⏱️ ${fmtClock(state.timeLeft)} • 2 PATTI`;
         } else if (state.mode === "extreme") {
-          hudExtra.textContent = `🔥 ${state.friendRef || "FRIEND"} • YOU vs AI`;
+          hudExtra.textContent = `🔥 ${state.friendRef || "FRIEND"} • 2 PATTI`;
         } else {
-          hudExtra.textContent = "CLASSIC • YOU vs AI";
+          hudExtra.textContent = "CLASSIC • 2 PATTI";
         }
 
         startBest.textContent = state.best;
@@ -706,11 +712,11 @@
         friendBox.classList.toggle("show", state.mode === "extreme");
 
         if (state.mode === "pro") {
-          modeDesc.textContent = "Pro (2 Min): 1st YOU, 2nd AI • 02:00 countdown!";
+          modeDesc.textContent = "Pro (2 Min): 2 Patti (Down YOU, Up AI) • 02:00 timer!";
         } else if (state.mode === "extreme") {
-          modeDesc.textContent = "Extreme: 1st YOU, 2nd AI • Friend ID/Number + Queen Cover!";
+          modeDesc.textContent = "Extreme: 2 Patti + Friend ID/Number + Queen Cover!";
         } else {
-          modeDesc.textContent = "Classic: 1st YOU, 2nd AI • Striker hidden • Feel shot!";
+          modeDesc.textContent = "Classic: 2 Patti (Down YOU, Up AI) • Striker hidden!";
         }
       }
 
@@ -769,19 +775,20 @@
 
       function placeStrikerFromSlider() {
         if (state.waitingReset || state.dragging) return;
+        const pattiY = getActivePattiY();
         const pct = Number(strikerSlider.value) / 100;
         let x = BASELINE_MIN_X + pct * (BASELINE_MAX_X - BASELINE_MIN_X);
         for (const c of state.coins) {
           if (!c.active) continue;
-          const d = Math.hypot(c.x - x, c.y - BASELINE_Y);
+          const d = Math.hypot(c.x - x, c.y - pattiY);
           if (d < c.r + state.striker.r + 4) {
             x = Math.min(BASELINE_MAX_X, Math.max(BASELINE_MIN_X, c.x + (x >= c.x ? 56 : -56)));
           }
         }
         state.striker.x = x;
-        state.striker.y = BASELINE_Y;
+        state.striker.y = pattiY;
         state.dragX = x;
-        state.dragY = BASELINE_Y;
+        state.dragY = pattiY;
       }
 
       function resetStriker() {
@@ -792,7 +799,7 @@
         state.waitingReset = false;
         state.queenPottedThisTurn = false;
         state.coinCoveredThisTurn = false;
-        state.aiTimer = 0.7;
+        state.aiTimer = 0.75;
         placeStrikerFromSlider();
         syncUI();
       }
@@ -827,7 +834,7 @@
         endScreen.classList.add("hidden");
         syncUI();
         CG.start();
-        showToast("1ST TURN: YOU • 2ND TURN: AI");
+        showToast("2 PATTI READY: 1ST YOU (DOWN) • 2ND AI (UP)");
       }
 
       function addScore(pts) {
@@ -968,14 +975,15 @@
         }
       }
 
+      // AI shoots from TOP PATTI downwards toward coins
       function takeAIShot() {
         const active = state.coins.filter((c) => c.active);
         const target = active.length ? active[Math.floor(Math.random() * active.length)] : { x: SIZE / 2, y: SIZE / 2 };
         const sx = BASELINE_MIN_X + Math.random() * (BASELINE_MAX_X - BASELINE_MIN_X);
         state.striker.x = sx;
-        state.striker.y = BASELINE_Y;
+        state.striker.y = TOP_PATTI_Y;
         const dx = target.x - sx + (Math.random() - 0.5) * 38;
-        const dy = target.y - BASELINE_Y;
+        const dy = Math.max(80, target.y - TOP_PATTI_Y);
         const ang = Math.atan2(dy, dx);
         const spd = 22 + Math.random() * 8;
         state.striker.vx = Math.cos(ang) * spd;
@@ -1047,7 +1055,6 @@
             return;
           }
 
-          // Strict 1st YOU -> 2nd AI turn alternation
           state.turn = state.turn === "YOU" ? "AI" : "YOU";
           resetStriker();
         }
@@ -1224,9 +1231,10 @@
         ctx.stroke();
         ctx.restore();
 
-        const drawBaseline = (x1, y1, x2, y2, nx, ny) => {
-          ctx.strokeStyle = "rgba(28, 25, 23, 0.78)";
-          ctx.lineWidth = 2.4;
+        // 2 Active Patti Baselines (Bottom YOU & Top AI) + side markings
+        const drawBaseline = (x1, y1, x2, y2, nx, ny, highlight) => {
+          ctx.strokeStyle = highlight ? "rgba(185, 28, 28, 0.85)" : "rgba(28, 25, 23, 0.78)";
+          ctx.lineWidth = highlight ? 2.8 : 2.4;
           ctx.beginPath();
           ctx.moveTo(x1 - nx * 15, y1 - ny * 15);
           ctx.lineTo(x2 - nx * 15, y2 - ny * 15);
@@ -1245,10 +1253,10 @@
           }
         };
 
-        drawBaseline(BASELINE_MIN_X, BASELINE_Y, BASELINE_MAX_X, BASELINE_Y, 0, 1);
-        drawBaseline(BASELINE_MIN_X, SIZE - BASELINE_Y, BASELINE_MAX_X, SIZE - BASELINE_Y, 0, 1);
-        drawBaseline(SIZE - BASELINE_Y, BASELINE_MIN_X, SIZE - BASELINE_Y, BASELINE_MAX_X, 1, 0);
-        drawBaseline(BASELINE_Y, BASELINE_MIN_X, BASELINE_Y, BASELINE_MAX_X, 1, 0);
+        drawBaseline(BASELINE_MIN_X, BOTTOM_PATTI_Y, BASELINE_MAX_X, BOTTOM_PATTI_Y, 0, 1, true);
+        drawBaseline(BASELINE_MIN_X, TOP_PATTI_Y, BASELINE_MAX_X, TOP_PATTI_Y, 0, 1, true);
+        drawBaseline(SIZE - BOTTOM_PATTI_Y, BASELINE_MIN_X, SIZE - BOTTOM_PATTI_Y, BASELINE_MAX_X, 1, 0, false);
+        drawBaseline(BOTTOM_PATTI_Y, BASELINE_MIN_X, BOTTOM_PATTI_Y, BASELINE_MAX_X, 1, 0, false);
 
         ctx.strokeStyle = "rgba(28, 25, 23, 0.72)";
         ctx.lineWidth = 2.6;
@@ -1287,7 +1295,6 @@
           drawCoin(c.x, c.y, c.r, c.kind, 1);
         }
 
-        // Aim line hidden in Classic mode
         if (state.dragging && state.phase === "playing" && state.mode !== "classic") {
           const dx = state.striker.x - state.dragX;
           const dy = state.striker.y - state.dragY;
@@ -1310,7 +1317,6 @@
           }
         }
 
-        // Striker hidden before shot in Classic mode
         const hideStrikerInClassic = state.mode === "classic" && !state.waitingReset;
         if (state.striker.x > 0 && state.striker.y > 0 && !hideStrikerInClassic) {
           const s = state.striker;
