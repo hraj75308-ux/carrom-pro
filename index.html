@@ -177,19 +177,11 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      background: radial-gradient(circle at 50% 25%, rgba(254, 240, 138, 0.35), rgba(120, 53, 15, 0.65));
+      background: radial-gradient(circle at 50% 25%, rgba(254, 240, 138, 0.4), rgba(120, 53, 15, 0.68));
       border: 1.5px solid #fef08a;
       border-radius: 14px;
       padding: 7px 16px;
-      box-shadow: 0 0 22px rgba(253, 224, 71, 0.4);
-    }
-
-    .delhi-plaque-sub {
-      font-size: 10.5px;
-      font-weight: 900;
-      color: #fef08a;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.42);
     }
 
     .delhi-plaque-title {
@@ -360,7 +352,7 @@
     .overlay.hidden { display: none; }
 
     .card {
-      width: min(98vw, 780px);
+      width: min(98vw, 820px);
       margin: auto;
       background: linear-gradient(168deg, #743114 0%, #371406 100%);
       border: 1.5px solid rgba(253, 224, 71, 0.68);
@@ -566,7 +558,7 @@
       font-size: 13px;
       font-weight: 900;
       color: #fef08a;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -574,17 +566,18 @@
 
     .arena-row {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       overflow-x: auto;
-      padding: 6px 2px 8px;
+      padding: 26px 6px 10px;
       touch-action: pan-x;
     }
 
     .arena-card {
-      min-width: 182px;
-      flex: 1 0 182px;
+      position: relative;
+      min-width: 196px;
+      flex: 1 0 196px;
       border-radius: 16px;
-      padding: 10px 11px 12px;
+      padding: 26px 11px 12px;
       border: 2px solid #eab308;
       color: #fffbeb;
       cursor: pointer;
@@ -592,7 +585,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
       transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
     }
@@ -602,8 +595,6 @@
     .arena-card.theme-2 { background: linear-gradient(175deg, #991b1b 0%, #450a0a 100%); }
     .arena-card.theme-3 { background: linear-gradient(175deg, #78350f 0%, #451a03 100%); }
     .arena-card.theme-4 { background: linear-gradient(175deg, #1e3a8a 0%, #172554 100%); }
-    .arena-card.theme-5 { background: linear-gradient(175deg, #065f46 0%, #022c22 100%); }
-    .arena-card.theme-6 { background: linear-gradient(175deg, #9a3412 0%, #431407 100%); }
 
     .arena-card.active {
       border-color: #fef08a;
@@ -611,55 +602,49 @@
       transform: translateY(-3px) scale(1.02);
     }
 
-    .delhi-crest {
-      width: 100%;
+    .city-top-art {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 116px;
+      height: 44px;
       border-radius: 12px;
-      padding: 6px 6px 7px;
-      background: radial-gradient(circle at 50% 25%, rgba(254, 240, 138, 0.45) 0%, rgba(251, 191, 36, 0.14) 55%, rgba(0, 0, 0, 0.25) 100%);
-      border: 1px solid rgba(254, 240, 138, 0.65);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .delhi-ribbon {
-      background: linear-gradient(90deg, #16a34a, #22c55e);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 7px;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
+      background: radial-gradient(circle at 50% 35%, rgba(254, 240, 138, 0.72), rgba(120, 53, 15, 0.88));
       border: 1.5px solid #fef08a;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.55), 0 5px 12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
     }
 
-    .arena-stage-tag {
-      font-size: 10.5px;
+    .arena-city-name {
+      font-size: 13.5px;
       font-weight: 900;
+      letter-spacing: 0.4px;
       color: #fef08a;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      line-height: 1.2;
+      margin-top: 2px;
     }
 
     .arena-reward-lbl {
-      font-size: 10px;
+      font-size: 10.5px;
       color: #fde68a;
       font-weight: 800;
       text-transform: uppercase;
     }
 
     .arena-reward {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 900;
       color: #fff;
     }
 
     .arena-meta {
       width: 100%;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
       border-radius: 9px;
       padding: 5px 6px;
       font-size: 11px;
@@ -829,7 +814,7 @@
           </span>
           TURN: <span id="hud-turn">YOU</span>
         </div>
-        <div class="pill"><span id="hud-extra">NEW DELHI • 1→2</span></div>
+        <div class="pill"><span id="hud-extra">DELHI • 1→2</span></div>
       </div>
       <div class="hud-group">
         <button class="btn-circle" id="btn-home" title="Profile & Modes">☰</button>
@@ -851,15 +836,8 @@
 
       <div class="vs-banner hidden" id="vs-banner">
         <div class="delhi-plaque">
-          <svg viewBox="0 0 120 38" width="106" height="34" aria-hidden="true">
-            <rect x="6" y="29" width="108" height="7" rx="2" fill="#fde047"/>
-            <rect x="16" y="15" width="88" height="14" rx="2" fill="#f59e0b"/>
-            <path d="M42 15 L42 7 Q60 1 78 7 L78 15 Z" fill="#fef08a"/>
-            <rect x="53" y="18" width="14" height="18" rx="7" fill="#451a03"/>
-            <line x1="60" y1="1" x2="60" y2="36" stroke="#78350f" stroke-width="2"/>
-          </svg>
-          <div class="delhi-plaque-sub">NEW DELHI</div>
-          <div class="delhi-plaque-title" id="vs-arena-tag">NEW DELHI • STAGE 1</div>
+          <div id="vs-city-art"></div>
+          <div class="delhi-plaque-title" id="vs-arena-tag">DELHI CROWN</div>
         </div>
         <div class="vs-fighters">
           <div class="vs-player">
@@ -884,8 +862,8 @@
             <div class="p-sub">2nd Turn</div>
           </div>
         </div>
-        <div class="vs-reward" id="vs-reward">🪙 400</div>
-        <div class="vs-mode-lbl" id="vs-mode-lbl">Freestyle • Goal 60</div>
+        <div class="vs-reward" id="vs-reward">🪙 800</div>
+        <div class="vs-mode-lbl" id="vs-mode-lbl">Carrom • Goal 60</div>
       </div>
 
       <div class="scroll-track" id="bottom-track">
@@ -897,9 +875,9 @@
 
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Carrom Apex • New Delhi Arenas</div>
+        <div class="chip">🏆 Carrom Apex • City Arenas</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Sabhi cards ke upar New Delhi landmark badge ke saath arena chuno, Local mein VS Player2 ya VS Robot khelo.</p>
+        <p>Har card ke upar uske naam ke hissab se city landmark graphic ke saath arena chuno, Local mein VS Player2 ya VS Robot khelo.</p>
 
         <div class="profile-box">
           <div class="profile-head">
@@ -948,8 +926,8 @@
 
         <div class="arena-panel" id="arena-panel">
           <div class="arena-title">
-            <span id="arena-title-txt">🏛️ NEW DELHI ARENAS</span>
-            <span id="arena-badge-txt">NEW DELHI</span>
+            <span id="arena-title-txt">🏛️ ARENAS</span>
+            <span id="arena-badge-txt">DELHI CROWN</span>
           </div>
           <div class="arena-row" id="arena-row"></div>
         </div>
@@ -981,7 +959,7 @@
 
         <div class="stats">
           <div class="stat"><div class="k">Best</div><div class="v" id="start-best">0</div></div>
-          <div class="stat"><div class="k">Arena/Mode</div><div class="v" id="start-submode">NEW DELHI</div></div>
+          <div class="stat"><div class="k">Arena/Mode</div><div class="v" id="start-submode">DELHI</div></div>
           <div class="stat"><div class="k">Order</div><div class="v">1→2</div></div>
         </div>
 
@@ -1014,7 +992,7 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_big_home_pro_extreme_v19";
+      const SAVE_KEY = "carrom_big_home_pro_extreme_v20";
       const TARGET_SCORE = 60;
       const SIZE = 960;
       const FRAME = 66;
@@ -1029,36 +1007,97 @@
 
       const ARENAS_BY_KEY = {
         freestyle: [
-          { id: "nd_barcelona", city: "New Delhi • Stage 1", reward: 1000, entry: 550, rules: "6 pieces Freestyle", pieces: 6, mult: 1.2 },
-          { id: "nd_istanbul", city: "New Delhi • Stage 2", reward: 3000, entry: 1700, rules: "9 pieces Freestyle", pieces: 9, mult: 1.4 },
-          { id: "nd_sydney", city: "New Delhi • Stage 3", reward: 10000, entry: 5800, rules: "9 pieces Freestyle", pieces: 9, mult: 1.6 },
-          { id: "nd_athens", city: "New Delhi • Starter", reward: 400, entry: 200, rules: "4 pieces Freestyle", pieces: 4, mult: 1.0 },
-          { id: "nd_ny", city: "New Delhi • Metro", reward: 20000, entry: 12000, rules: "9 pieces Freestyle", pieces: 9, mult: 1.8 },
-          { id: "nd_paris", city: "New Delhi • Royal", reward: 100000, entry: 81000, rules: "9 pieces Freestyle", pieces: 9, mult: 2.2 },
-          { id: "nd_rome", city: "New Delhi • Grand", reward: 250000, entry: 190000, rules: "9 pieces Freestyle", pieces: 9, mult: 2.5 }
+          { id: "barcelona", city: "Barcelona Art", reward: 1000, entry: 550, rules: "6 pieces Freestyle", pieces: 6, mult: 1.2 },
+          { id: "istanbul", city: "Istanbul Crossroads", reward: 3000, entry: 1700, rules: "9 pieces Freestyle", pieces: 9, mult: 1.4 },
+          { id: "sydney", city: "Sydney Opera", reward: 10000, entry: 5800, rules: "9 pieces Freestyle", pieces: 9, mult: 1.6 },
+          { id: "athens", city: "Athens Ruins", reward: 400, entry: 200, rules: "4 pieces Freestyle", pieces: 4, mult: 1.0 },
+          { id: "newyork", city: "New York Times", reward: 20000, entry: 12000, rules: "9 pieces Freestyle", pieces: 9, mult: 1.8 }
         ],
         discpool: [
-          { id: "nd_d1", city: "New Delhi • Pool 1", reward: 600, entry: 250, rules: "6 discs Pool", pieces: 6, mult: 1.15 },
-          { id: "nd_d2", city: "New Delhi • Pool 2", reward: 2500, entry: 1200, rules: "8 discs Pool", pieces: 8, mult: 1.35 },
-          { id: "nd_d3", city: "New Delhi • Pool 3", reward: 9000, entry: 4500, rules: "10 discs Pool", pieces: 10, mult: 1.6 }
+          { id: "delhi", city: "Delhi Pool", reward: 600, entry: 250, rules: "6 discs Pool", pieces: 6, mult: 1.15 },
+          { id: "london", city: "London Pool", reward: 2500, entry: 1200, rules: "8 discs Pool", pieces: 8, mult: 1.35 },
+          { id: "singapore", city: "Singapore Pool", reward: 9000, entry: 4500, rules: "10 discs Pool", pieces: 10, mult: 1.6 }
         ],
         carrom: [
-          { id: "nd_c1", city: "New Delhi • Crown", reward: 800, entry: 300, rules: "Classic Rack", pieces: 19, mult: 1.1 },
-          { id: "nd_c2", city: "New Delhi • Royal", reward: 4500, entry: 2200, rules: "Queen + Rack", pieces: 19, mult: 1.4 },
-          { id: "nd_c3", city: "New Delhi • Masters", reward: 15000, entry: 7500, rules: "Pro Tournament", pieces: 19, mult: 1.75 }
+          { id: "delhi", city: "Delhi Crown", reward: 800, entry: 300, rules: "Classic Rack", pieces: 19, mult: 1.1 },
+          { id: "london", city: "London Royal", reward: 4500, entry: 2200, rules: "Queen + Rack", pieces: 19, mult: 1.4 },
+          { id: "singapore", city: "Singapore Bay", reward: 15000, entry: 7500, rules: "Pro Tournament", pieces: 19, mult: 1.75 }
         ],
         pro: [
-          { id: "nd_p1", city: "New Delhi • Blitz", reward: 2000, entry: 800, rules: "2M Timed • 9 discs", pieces: 9, mult: 1.35 },
-          { id: "nd_p2", city: "New Delhi • Vault", reward: 8000, entry: 3500, rules: "2M Timed • 12 discs", pieces: 12, mult: 1.65 },
-          { id: "nd_p3", city: "New Delhi • Cup", reward: 25000, entry: 11000, rules: "2M Timed • 15 discs", pieces: 15, mult: 1.95 },
-          { id: "nd_p4", city: "New Delhi • Cyber", reward: 75000, entry: 35000, rules: "2M Timed • 19 discs", pieces: 19, mult: 2.3 }
+          { id: "delhi", city: "Delhi Blitz", reward: 2000, entry: 800, rules: "2M Timed • 9 discs", pieces: 9, mult: 1.35 },
+          { id: "london", city: "London Vault", reward: 8000, entry: 3500, rules: "2M Timed • 12 discs", pieces: 12, mult: 1.65 },
+          { id: "singapore", city: "Singapore Cup", reward: 25000, entry: 11000, rules: "2M Timed • 15 discs", pieces: 15, mult: 1.95 },
+          { id: "newyork", city: "New York Cyber", reward: 75000, entry: 35000, rules: "2M Timed • 19 discs", pieces: 19, mult: 2.3 }
         ],
         extreme: [
-          { id: "nd_e1", city: "New Delhi • Fort", reward: 5000, entry: 2000, rules: "Queen Cover • Small Hole", pieces: 12, mult: 1.6 },
-          { id: "nd_e2", city: "New Delhi • Fast", reward: 20000, entry: 9000, rules: "Queen Cover • Fast Strike", pieces: 15, mult: 1.9 },
-          { id: "nd_e3", city: "New Delhi • Jackpot", reward: 80000, entry: 38000, rules: "Queen Cover • High Stake", pieces: 19, mult: 2.3 },
-          { id: "nd_e4", city: "New Delhi • Legend", reward: 200000, entry: 95000, rules: "Queen Cover • Master", pieces: 19, mult: 2.7 }
+          { id: "delhi", city: "Delhi Fort", reward: 5000, entry: 2000, rules: "Queen Cover • Small Hole", pieces: 12, mult: 1.6 },
+          { id: "london", city: "London Fast", reward: 20000, entry: 9000, rules: "Queen Cover • Fast Strike", pieces: 15, mult: 1.9 },
+          { id: "singapore", city: "Singapore Jackpot", reward: 80000, entry: 38000, rules: "Queen Cover • High Stake", pieces: 19, mult: 2.3 },
+          { id: "athens", city: "Athens Legend", reward: 200000, entry: 95000, rules: "Queen Cover • Master", pieces: 19, mult: 2.7 }
         ]
+      };
+
+      const CITY_SVGS = {
+        delhi: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
+          <rect x="6" y="28" width="100" height="7" rx="2" fill="#fde047"/>
+          <rect x="16" y="15" width="80" height="13" rx="2" fill="#f59e0b"/>
+          <path d="M40 15 L40 7 Q56 1 72 7 L72 15 Z" fill="#fef08a"/>
+          <rect x="50" y="18" width="12" height="17" rx="6" fill="#451a03"/>
+          <line x1="56" y1="1" x2="56" y2="35" stroke="#78350f" stroke-width="2"/>
+        </svg>`,
+        london: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
+          <rect x="20" y="10" width="14" height="25" rx="1" fill="#fde047"/>
+          <polygon points="20,10 27,2 34,10" fill="#fef08a"/>
+          <circle cx="27" cy="17" r="4.5" fill="#451a03"/>
+          <path d="M48 35 L48 21 Q66 13 84 21 L84 35 Z" fill="#f59e0b"/>
+          <rect x="58" y="25" width="16" height="10" rx="2" fill="#fef08a"/>
+        </svg>`,
+        singapore: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
+          <rect x="22" y="14" width="10" height="21" rx="2" fill="#fef08a"/>
+          <rect x="38" y="14" width="10" height="21" rx="2" fill="#fde047"/>
+          <rect x="54" y="14" width="10" height="21" rx="2" fill="#fef08a"/>
+          <path d="M16 14 Q56 5 96 14 L92 17 Q56 9 20 17 Z" fill="#f59e0b"/>
+          <circle cx="80" cy="25" r="7" fill="#fef08a"/>
+        </svg>`,
+        barcelona: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
+          <rect x="26" y="8" width="8" height="27" rx="3" fill="#fef08a"/>
+          <rect x="42" y="4" width="10" height="31" rx="4" fill="#fde047"/>
+          <rect x="60" y="6" width="10" height="29" rx="4" fill="#fef08a"/>
+          <rect x="78" y="10" width="8" height="25" rx="3" fill="#f59e0b"/>
+          <line x1="47" y1="0" x2="47" y2="5" stroke="#fffbeb" stroke-width="2"/>
+          <line x1="65" y1="2" x2="65" y2="7" stroke="#fffbeb" stroke-width="2"/>
+        </svg>`,
+        istanbul: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
+          <rect x="18" y="7" width="7" height="28" fill="#fde047"/>
+          <polygon points="18,7 21.5,1 25,7" fill="#fef08a"/>
+          <path d="M32 35 L32 20 Q56 6 80 20 L80 35 Z" fill="#f59e0b"/>
+          <path d="M42 20 Q56 10 70 20 Z" fill="#fef08a"/>
+          <rect x="87" y="7" width="7" height="28" fill="#fde047"/>
+          <polygon points="87,7 90.5,1 94,7" fill="#fef08a"/>
+        </svg>`,
+        sydney: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
+          <path d="M14 33 Q28 11 46 33 Z" fill="#fffbeb"/>
+          <path d="M32 33 Q52 6 74 33 Z" fill="#fef08a"/>
+          <path d="M56 33 Q76 13 96 33 Z" fill="#fde047"/>
+          <rect x="10" y="33" width="92" height="3" rx="1.5" fill="#f59e0b"/>
+        </svg>`,
+        newyork: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
+          <rect x="20" y="13" width="11" height="22" fill="#fde047"/>
+          <polygon points="25.5,4 22,13 29,13" fill="#fef08a"/>
+          <rect x="38" y="9" width="14" height="26" fill="#fef08a"/>
+          <rect x="58" y="15" width="12" height="20" fill="#f59e0b"/>
+          <rect x="76" y="11" width="15" height="24" fill="#fde047"/>
+        </svg>`,
+        athens: `<svg viewBox="0 0 112 38" width="98" height="34" aria-hidden="true">
+          <polygon points="16,13 56,4 96,13" fill="#fef08a"/>
+          <rect x="20" y="13" width="72" height="3" fill="#f59e0b"/>
+          <rect x="26" y="16" width="5" height="17" fill="#fffbeb"/>
+          <rect x="41" y="16" width="5" height="17" fill="#fffbeb"/>
+          <rect x="54" y="16" width="5" height="17" fill="#fffbeb"/>
+          <rect x="67" y="16" width="5" height="17" fill="#fffbeb"/>
+          <rect x="81" y="16" width="5" height="17" fill="#fffbeb"/>
+          <rect x="16" y="33" width="80" height="3" fill="#fde047"/>
+        </svg>`
       };
 
       const canvas = document.getElementById("board");
@@ -1072,6 +1111,7 @@
       const bottomKnob = document.getElementById("bottom-knob");
 
       const vsBanner = document.getElementById("vs-banner");
+      const vsCityArt = document.getElementById("vs-city-art");
       const vsArenaTag = document.getElementById("vs-arena-tag");
       const vsP1Name = document.getElementById("vs-p1-name");
       const vsP2Name = document.getElementById("vs-p2-name");
@@ -1192,11 +1232,11 @@
         mode: "classic",
         classicSub: "classic_orig",
         selectedArena: {
-          freestyle: "nd_barcelona",
-          discpool: "nd_d1",
-          carrom: "nd_c1",
-          pro: "nd_p1",
-          extreme: "nd_e1"
+          freestyle: "barcelona",
+          discpool: "delhi",
+          carrom: "delhi",
+          pro: "delhi",
+          extreme: "delhi"
         },
         localMode: "robot",
         profile: { uid: "USER101", name: "PlayerOne", pass: "" },
@@ -1237,15 +1277,9 @@
         return list.find((a) => a.id === chosenId) || list[0];
       }
 
-      const delhiMonumentSvg = `
-        <svg viewBox="0 0 124 40" width="110" height="36" aria-hidden="true">
-          <rect x="4" y="31" width="116" height="7" rx="2" fill="#fde047"/>
-          <rect x="14" y="16" width="96" height="15" rx="2" fill="#f59e0b"/>
-          <path d="M44 16 L44 7 Q62 1 80 7 L80 16 Z" fill="#fef08a"/>
-          <rect x="55" y="19" width="14" height="19" rx="7" fill="#3b190a"/>
-          <line x1="62" y1="1" x2="62" y2="38" stroke="#78350f" stroke-width="2"/>
-        </svg>
-      `;
+      function getCitySvg(id) {
+        return CITY_SVGS[id] || CITY_SVGS.delhi;
+      }
 
       function renderArenaCards() {
         const key = getActiveArenaKey();
@@ -1256,20 +1290,17 @@
         const list = ARENAS_BY_KEY[key];
         arenaPanel.classList.add("show");
         const activeArena = getCurrentArena();
-        arenaTitleTxt.textContent = `🏛️ NEW DELHI • ${key.toUpperCase()}`;
-        arenaBadgeTxt.textContent = "NEW DELHI";
+        arenaTitleTxt.textContent = `🏛️ ${key.toUpperCase()} ARENAS`;
+        arenaBadgeTxt.textContent = activeArena.city;
         arenaRow.innerHTML = "";
 
         list.forEach((item, idx) => {
           const el = document.createElement("button");
           el.type = "button";
-          el.className = `arena-card theme-${idx % 7}` + (item.id === activeArena.id ? " active" : "");
+          el.className = `arena-card theme-${idx % 5}` + (item.id === activeArena.id ? " active" : "");
           el.innerHTML = `
-            <div class="delhi-crest">
-              ${delhiMonumentSvg}
-              <span class="delhi-ribbon">NEW DELHI</span>
-              <div class="arena-stage-tag">${item.city}</div>
-            </div>
+            <div class="city-top-art">${getCitySvg(item.id)}</div>
+            <div class="arena-city-name">${item.city}</div>
             <div class="arena-reward-lbl">Rewards</div>
             <div class="arena-reward">🪙 ${item.reward}</div>
             <div class="arena-meta">Entry fee: ${item.entry} 🪙<br/>Rules: ${item.rules}</div>
@@ -1364,7 +1395,8 @@
 
       function showMatchIntro() {
         const arena = getCurrentArena();
-        vsArenaTag.textContent = arena ? arena.city : `NEW DELHI • ${state.mode.toUpperCase()}`;
+        vsCityArt.innerHTML = getCitySvg(arena ? arena.id : "delhi");
+        vsArenaTag.textContent = arena ? arena.city : state.mode.toUpperCase();
         vsP1Name.textContent = state.profile.name || "PlayerOne";
         if (state.mode === "extreme") {
           vsP2Name.textContent = state.friendRef || "Friend";
@@ -1454,22 +1486,22 @@
         hudTurn.textContent = state.turn === "AI" && state.mode === "classic" && state.classicSub === "local" && state.localMode === "p2" ? "P2" : state.turn;
 
         if (state.mode === "pro") {
-          hudExtra.textContent = `NEW DELHI • ${fmtClock(state.timeLeft)}`;
+          hudExtra.textContent = `${arena ? arena.city.toUpperCase() : "PRO"} • ${fmtClock(state.timeLeft)}`;
         } else if (state.mode === "extreme") {
-          hudExtra.textContent = `NEW DELHI • ${state.friendRef || "FRIEND"}`;
+          hudExtra.textContent = `${arena ? arena.city.toUpperCase() : "EXTREME"} • ${state.friendRef || "FRIEND"}`;
         } else if (state.classicSub === "local") {
-          hudExtra.textContent = `NEW DELHI • ${state.localMode === "p2" ? "VS P2" : "VS ROBOT"}`;
+          hudExtra.textContent = `LOCAL • ${state.localMode === "p2" ? "VS P2" : "VS ROBOT"}`;
         } else if (arena) {
-          hudExtra.textContent = `NEW DELHI • 🪙${arena.reward}`;
+          hudExtra.textContent = `${arena.city.toUpperCase()} • 🪙${arena.reward}`;
         } else {
-          hudExtra.textContent = "NEW DELHI • 1→2";
+          hudExtra.textContent = "CLASSIC • 1→2";
         }
 
         startBest.textContent = state.best;
         if (state.classicSub === "local" && state.mode === "classic") {
           startSubmode.textContent = state.localMode === "p2" ? "VS PLAYER2" : "VS ROBOT";
         } else if (arena) {
-          startSubmode.textContent = "NEW DELHI";
+          startSubmode.textContent = arena.city.toUpperCase();
         } else {
           startSubmode.textContent = state.mode.toUpperCase();
         }
