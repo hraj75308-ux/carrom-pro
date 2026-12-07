@@ -6,12 +6,14 @@
   <title>Carrom Apex: Royal Tournament Edition</title>
   <style>
     :root {
-      --bg: #100503;
+      --bg: #110503;
       --panel: rgba(24, 9, 6, 0.92);
       --border: rgba(251, 191, 36, 0.42);
       --gold: #fbbf24;
       --cream: #fff8eb;
       --muted: #dec0a2;
+      --cyan: #38bdf8;
+      --rose: #fb7185;
     }
 
     * {
@@ -40,10 +42,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 48px 8px 10px;
-      background:
-        radial-gradient(circle at 50% 28%, #57190d 0%, #1d0804 66%, #090201 100%);
+      gap: 7px;
+      padding: 46px 8px 8px;
+      background: radial-gradient(circle at 50% 25%, #56180c 0%, #1d0804 66%, #090201 100%);
     }
 
     .hud {
@@ -51,12 +52,12 @@
       top: 8px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(96vw, 720px);
+      width: min(97vw, 780px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      z-index: 12;
+      z-index: 15;
       pointer-events: none;
     }
 
@@ -72,23 +73,28 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(8px);
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      gap: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
     }
 
     .pill span {
       color: var(--gold);
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
-    .pill.hard-pill {
-      border-color: rgba(244, 63, 94, 0.65);
-      color: #fda4af;
+    .pill.turn-pill {
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #bae6fd;
+    }
+
+    .pill.timer-pill {
+      border-color: rgba(251, 113, 133, 0.65);
+      color: #fecdd3;
     }
 
     .btn-circle {
@@ -109,11 +115,11 @@
 
     .btn-circle:active { transform: scale(0.92); }
 
-    #status-toast {
+    #toast {
       position: absolute;
       top: 48px;
       left: 50%;
-      transform: translateX(-50%) scale(0.9);
+      transform: translateX(-50%) scale(0.92);
       background: linear-gradient(90deg, #b91c1c, #f59e0b);
       color: #fff;
       font-size: 12px;
@@ -122,36 +128,36 @@
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
-      z-index: 14;
+      z-index: 16;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
       white-space: nowrap;
     }
 
-    #status-toast.show {
+    #toast.show {
       opacity: 1;
       transform: translateX(-50%) scale(1);
     }
 
     canvas {
       display: block;
-      border-radius: 24px;
+      border-radius: 22px;
       box-shadow:
-        0 28px 75px rgba(0, 0, 0, 0.92),
-        0 0 0 2px rgba(251, 191, 36, 0.26);
+        0 26px 70px rgba(0, 0, 0, 0.92),
+        0 0 0 2px rgba(251, 191, 36, 0.25);
     }
 
     .slider-dock {
-      width: min(94vw, 520px);
-      background: rgba(26, 10, 6, 0.94);
+      width: min(94vw, 540px);
+      background: rgba(26, 10, 6, 0.95);
       border: 1px solid rgba(251, 191, 36, 0.38);
       border-radius: 999px;
       padding: 7px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
-      z-index: 11;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      z-index: 12;
     }
 
     .slider-lbl {
@@ -187,65 +193,124 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(10, 3, 2, 0.8);
+      background: rgba(9, 3, 2, 0.84);
       backdrop-filter: blur(7px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 25;
+      padding: 14px;
+      z-index: 30;
       overflow-y: auto;
     }
 
     .overlay.hidden { display: none; }
 
     .card {
-      width: min(94vw, 440px);
+      width: min(95vw, 460px);
       background: linear-gradient(168deg, #43160c 0%, #1b0704 100%);
-      border: 1px solid rgba(251, 191, 36, 0.42);
+      border: 1px solid rgba(251, 191, 36, 0.44);
       border-radius: 26px;
-      padding: 24px 20px;
+      padding: 20px 18px;
       text-align: center;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
     }
 
     .chip {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 900;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: #fde68a;
       background: rgba(251, 191, 36, 0.14);
       border: 1px solid rgba(251, 191, 36, 0.35);
       padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .card h1 {
-      font-size: 27px;
+      font-size: 25px;
+      font-weight: 900;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 12.5px;
+      color: #f3d5b5;
+      line-height: 1.44;
+      margin-bottom: 12px;
+    }
+
+    .profile-box {
+      background: rgba(10, 3, 2, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
       font-weight: 900;
       color: #fde68a;
       margin-bottom: 8px;
     }
 
-    .card p {
-      font-size: 13px;
-      color: #f3d5b5;
-      line-height: 1.48;
-      margin-bottom: 14px;
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .inp {
+      width: 100%;
+      background: rgba(28, 10, 6, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: #fff8eb;
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .inp:focus { border-color: var(--gold); }
+
+    .friend-box {
+      display: none;
+      margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .friend-box.show { display: block; }
+
+    .friend-box label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #bae6fd;
+      margin-bottom: 6px;
     }
 
     .mode-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: rgba(10, 3, 2, 0.7);
+      background: rgba(10, 3, 2, 0.72);
       padding: 5px;
       border-radius: 14px;
       border: 1px solid rgba(251, 191, 36, 0.25);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .m-btn {
@@ -254,7 +319,7 @@
       color: var(--muted);
       font-size: 11px;
       font-weight: 900;
-      padding: 9px 6px;
+      padding: 9px 5px;
       border-radius: 10px;
       cursor: pointer;
     }
@@ -264,18 +329,28 @@
       color: #1f0a03;
     }
 
+    .mode-desc {
+      font-size: 11.5px;
+      color: #fde68a;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(251, 191, 36, 0.22);
-      border-radius: 14px;
-      padding: 10px 6px;
+      border-radius: 13px;
+      padding: 9px 6px;
     }
 
     .stat .k {
@@ -286,7 +361,7 @@
     }
 
     .stat .v {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--gold);
       margin-top: 2px;
@@ -296,8 +371,8 @@
       width: 100%;
       border: none;
       border-radius: 15px;
-      padding: 14px 18px;
-      font-size: 15.5px;
+      padding: 13px 16px;
+      font-size: 15px;
       font-weight: 900;
       cursor: pointer;
       background: linear-gradient(90deg, #f59e0b, #eab308);
@@ -310,50 +385,28 @@
     .btn-row {
       display: flex;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 9px;
     }
 
     .btn-sub {
       flex: 1;
       border: 1px solid rgba(251, 191, 36, 0.3);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--cream);
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .lb-list {
-      max-height: 250px;
-      overflow-y: auto;
-      margin: 10px 0 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .err-txt {
+      color: #fda4af;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      min-height: 16px;
     }
-
-    .lb-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(251, 191, 36, 0.18);
-      border-radius: 11px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-    }
-
-    .lb-row.me {
-      border-color: #fbbf24;
-      background: rgba(251, 191, 36, 0.16);
-    }
-
-    .lb-r { width: 28px; text-align: left; font-weight: 900; color: var(--gold); }
-    .lb-n { flex: 1; text-align: left; font-weight: 800; }
-    .lb-m { font-size: 10px; color: var(--muted); margin-right: 8px; }
-    .lb-s { font-weight: 900; color: #fde68a; }
   </style>
 </head>
 <body>
@@ -362,18 +415,17 @@
       <div class="hud-group">
         <div class="pill">SCORE <span id="hud-score">0</span></div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
-        <div class="pill">SHOTS <span id="hud-shots">16</span></div>
-        <div class="pill hard-pill" id="hud-mode">🔥 PRO HARD</div>
+        <div class="pill turn-pill" id="hud-turn">TURN: YOU</div>
+        <div class="pill timer-pill" id="hud-timer">MODE: CLASSIC</div>
       </div>
       <div class="hud-group">
-        <button class="btn-circle" id="btn-lb" title="Leaderboard">🏆</button>
-        <button class="btn-circle" id="btn-home" title="Modes">☰</button>
+        <button class="btn-circle" id="btn-home" title="Profile & Modes">☰</button>
         <button class="btn-circle" id="btn-restart" title="Restart">↻</button>
         <button class="btn-circle" id="btn-sound" title="Sound">🔊</button>
       </div>
     </div>
 
-    <div id="status-toast">👑 QUEEN POTTED! COVER NEXT SHOT!</div>
+    <div id="toast">CLASSIC: NO STRIKER AIM LINE!</div>
 
     <canvas id="board"></canvas>
 
@@ -382,56 +434,70 @@
       <input id="striker-slider" type="range" min="0" max="100" value="50" />
     </div>
 
+    <!-- Home / Profile / Mode Selector -->
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Crisp HD Royal Tournament Board</div>
+        <div class="chip">🏆 Royal Wood Tournament Board</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Slide the striker along the baseline, pull back to aim, and follow <strong>Real Queen Cover Rules</strong> on a high-detail tournament board!</p>
+        <p>Create your player profile, pick a mode, and play on a crisp high-DPI tournament board.</p>
+
+        <div class="profile-box">
+          <div class="profile-head">
+            <span>👤 PLAYER PROFILE</span>
+            <span id="profile-status">READY</span>
+          </div>
+          <div class="form-grid">
+            <input class="inp" id="inp-uid" type="text" maxlength="14" placeholder="User ID" />
+            <input class="inp" id="inp-name" type="text" maxlength="16" placeholder="Your Name" />
+            <input class="inp" id="inp-pass" type="password" maxlength="16" placeholder="Password" />
+          </div>
+        </div>
 
         <div class="mode-bar">
-          <button class="m-btn" id="mode-classic">CLASSIC</button>
-          <button class="m-btn active" id="mode-hard">🔥 PRO HARD</button>
-          <button class="m-btn" id="mode-extreme">💀 EXTREME</button>
+          <button class="m-btn active" id="mode-classic">CLASSIC</button>
+          <button class="m-btn" id="mode-pro">⏱️ PRO (2M)</button>
+          <button class="m-btn" id="mode-extreme">👥 EXTREME</button>
         </div>
+
+        <div class="friend-box" id="friend-box">
+          <label for="inp-friend">👥 Friend Number or User ID (Extreme Match)</label>
+          <input class="inp" id="inp-friend" type="text" maxlength="20" placeholder="e.g. 9876543210 or FRIEND_07" />
+        </div>
+
+        <div class="mode-desc" id="mode-desc">
+          Classic: You vs AI • Striker aim line hidden • Pure feel shot!
+        </div>
+
+        <div class="err-txt" id="err-txt"></div>
 
         <div class="stats">
           <div class="stat"><div class="k">Best</div><div class="v" id="start-best">0</div></div>
-          <div class="stat"><div class="k">Queen</div><div class="v">+50 + Cover</div></div>
-          <div class="stat"><div class="k">Pockets</div><div class="v">Pro Tight</div></div>
+          <div class="stat"><div class="k">Player</div><div class="v" id="start-player">Player</div></div>
+          <div class="stat"><div class="k">Board</div><div class="v">HD 3D</div></div>
         </div>
 
-        <button class="btn-play" id="btn-start">START TOURNAMENT</button>
+        <button class="btn-play" id="btn-start">SAVE PROFILE &amp; PLAY</button>
         <div class="btn-row">
-          <button class="btn-sub" id="btn-open-lb">🏆 Leaderboard</button>
           <button class="btn-sub" id="btn-toggle-snd">🔊 Sound: ON</button>
+          <button class="btn-sub" id="btn-demo-id">⚡ Fill Demo ID</button>
         </div>
       </div>
     </div>
 
-    <div class="overlay hidden" id="lb-screen">
-      <div class="card">
-        <div class="chip">👑 Club Champions</div>
-        <h1>LEADERBOARD</h1>
-        <p>Top tournament scores across Pro Hard &amp; Extreme modes.</p>
-        <div class="lb-list" id="lb-list"></div>
-        <button class="btn-play" id="btn-lb-back">BACK TO BOARD</button>
-      </div>
-    </div>
-
+    <!-- Match End Screen -->
     <div class="overlay hidden" id="end-screen">
       <div class="card">
-        <div class="chip" id="end-chip">TOURNAMENT RESULT</div>
-        <h1 id="end-title">ROUND COMPLETE</h1>
-        <p id="end-sub">Great strikes! Ready for another rack?</p>
+        <div class="chip" id="end-chip">MATCH RESULT</div>
+        <h1 id="end-title">MATCH COMPLETE</h1>
+        <p id="end-sub">Great game on the tournament board!</p>
         <div class="stats">
           <div class="stat"><div class="k">Score</div><div class="v" id="end-score">0</div></div>
           <div class="stat"><div class="k">Best</div><div class="v" id="end-best">0</div></div>
-          <div class="stat"><div class="k">Shots Left</div><div class="v" id="end-left">0</div></div>
+          <div class="stat"><div class="k">ID</div><div class="v" id="end-uid">ID</div></div>
         </div>
         <button class="btn-play" id="btn-again">PLAY AGAIN</button>
         <div class="btn-row">
-          <button class="btn-sub" id="btn-end-lb">🏆 Leaderboard</button>
-          <button class="btn-sub" id="btn-end-home">🏠 Modes</button>
+          <button class="btn-sub" id="btn-end-home">👤 Profile &amp; Modes</button>
         </div>
       </div>
     </div>
@@ -440,9 +506,7 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_royal_tournament_v3";
-      const LB_KEY = "carrom_royal_tournament_lb_v3";
-
+      const SAVE_KEY = "carrom_apex_profile_modes_v1";
       const SIZE = 800;
       const FRAME = 58;
       const INNER_MIN = FRAME;
@@ -451,47 +515,40 @@
       const BASELINE_MIN_X = 168;
       const BASELINE_MAX_X = SIZE - 168;
 
-      const DEFAULT_LB = [
-        { name: "Vikram_Pro",   score: 780, mode: "EXTREME",  me: false },
-        { name: "AryanStriker", score: 690, mode: "PRO HARD", me: false },
-        { name: "RohanKing",    score: 640, mode: "PRO HARD", me: false },
-        { name: "Kabir_99",     score: 590, mode: "EXTREME",  me: false },
-        { name: "PriyaQueen",   score: 540, mode: "PRO HARD", me: false },
-        { name: "Dev_Master",   score: 490, mode: "CLASSIC",  me: false },
-        { name: "ZoyaStar",     score: 440, mode: "PRO HARD", me: false },
-        { name: "AnanyaYT",     score: 390, mode: "CLASSIC",  me: false },
-        { name: "Sahil_OP",     score: 350, mode: "PRO HARD", me: false },
-        { name: "Karan07",      score: 310, mode: "CLASSIC",  me: false },
-        { name: "Neha_Ace",     score: 270, mode: "CLASSIC",  me: false },
-        { name: "AdityaBlaze",  score: 220, mode: "CLASSIC",  me: false }
-      ];
-
       const canvas = document.getElementById("board");
       const ctx = canvas.getContext("2d", { alpha: false });
 
       const hudScore = document.getElementById("hud-score");
       const hudBest = document.getElementById("hud-best");
-      const hudShots = document.getElementById("hud-shots");
-      const hudMode = document.getElementById("hud-mode");
-      const statusToast = document.getElementById("status-toast");
+      const hudTurn = document.getElementById("hud-turn");
+      const hudTimer = document.getElementById("hud-timer");
+      const toastEl = document.getElementById("toast");
       const strikerSlider = document.getElementById("striker-slider");
 
       const startScreen = document.getElementById("start-screen");
-      const lbScreen = document.getElementById("lb-screen");
       const endScreen = document.getElementById("end-screen");
 
+      const inpUid = document.getElementById("inp-uid");
+      const inpName = document.getElementById("inp-name");
+      const inpPass = document.getElementById("inp-pass");
+      const inpFriend = document.getElementById("inp-friend");
+      const friendBox = document.getElementById("friend-box");
+      const modeDesc = document.getElementById("mode-desc");
+      const errTxt = document.getElementById("err-txt");
+      const profileStatus = document.getElementById("profile-status");
+
       const modeClassic = document.getElementById("mode-classic");
-      const modeHard = document.getElementById("mode-hard");
+      const modePro = document.getElementById("mode-pro");
       const modeExtreme = document.getElementById("mode-extreme");
 
       const startBest = document.getElementById("start-best");
+      const startPlayer = document.getElementById("start-player");
       const endChip = document.getElementById("end-chip");
       const endTitle = document.getElementById("end-title");
       const endSub = document.getElementById("end-sub");
       const endScore = document.getElementById("end-score");
       const endBest = document.getElementById("end-best");
-      const endLeft = document.getElementById("end-left");
-      const lbList = document.getElementById("lb-list");
+      const endUid = document.getElementById("end-uid");
 
       const btnStart = document.getElementById("btn-start");
       const btnAgain = document.getElementById("btn-again");
@@ -499,12 +556,10 @@
       const btnHome = document.getElementById("btn-home");
       const btnSound = document.getElementById("btn-sound");
       const btnToggleSnd = document.getElementById("btn-toggle-snd");
-      const btnLb = document.getElementById("btn-lb");
-      const btnOpenLb = document.getElementById("btn-open-lb");
-      const btnEndLb = document.getElementById("btn-end-lb");
+      const btnDemoId = document.getElementById("btn-demo-id");
       const btnEndHome = document.getElementById("btn-end-home");
-      const btnLbBack = document.getElementById("btn-lb-back");
 
+      // CrazyGames SDK wrapper
       const CG = {
         ready: false,
         active: false,
@@ -528,27 +583,15 @@
         happy() {
           if (!this.ready) return;
           try { window.CrazyGames.SDK.game.happyTime(); } catch (_) {}
-        },
-        midgame(cb) {
-          if (!this.ready) { if (cb) cb(); return; }
-          try {
-            window.CrazyGames.SDK.ad.requestAd("midgame", {
-              adFinished: () => { if (cb) cb(); },
-              adError: () => { if (cb) cb(); },
-              adStarted: () => {}
-            });
-          } catch (_) {
-            if (cb) cb();
-          }
         }
       };
       CG.init();
 
-      // Crisp High-Res Wood Grain Tile
-      const woodPatternCanvas = document.createElement("canvas");
-      woodPatternCanvas.width = 512;
-      woodPatternCanvas.height = 512;
-      const wctx = woodPatternCanvas.getContext("2d");
+      // High-res Wood Grain Pattern
+      const woodCanvas = document.createElement("canvas");
+      woodCanvas.width = 512;
+      woodCanvas.height = 512;
+      const wctx = woodCanvas.getContext("2d");
       wctx.fillStyle = "#ebd0a3";
       wctx.fillRect(0, 0, 512, 512);
       for (let y = 0; y < 512; y += 2) {
@@ -559,6 +602,7 @@
         wctx.fillRect((y * 5 + wave + 512) % 512, y, 72, 1);
       }
 
+      // Web Audio sound effects
       let actx = null;
       function sfx(freq, type = "triangle", dur = 0.065, vol = 0.08) {
         if (!state.sound) return;
@@ -579,28 +623,118 @@
       }
 
       const state = {
-        phase: "menu",
-        mode: "hard",
+        phase: "menu", // menu | playing | ended
+        mode: "classic", // classic | pro | extreme
+        profile: { uid: "USER101", name: "PlayerOne", pass: "" },
+        friendRef: "FRIEND07",
+        turn: "YOU", // YOU | AI | FRIEND
+        timeLeft: 120,
         score: 0,
         best: 0,
-        shots: 16,
-        streak: 0,
         sound: true,
         queenPendingCover: false,
         queenPottedThisTurn: false,
         coinCoveredThisTurn: false,
-        pottedAnimations: [],
+        pottedAnim: [],
         coins: [],
-        blockers: [],
         striker: { x: SIZE / 2, y: BASELINE_Y, vx: 0, vy: 0, r: 23.5, mass: 2.35 },
         dragging: false,
         dragX: SIZE / 2,
         dragY: BASELINE_Y,
-        waitingTurnReset: false
+        waitingReset: false,
+        aiTimer: 0
       };
 
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._id);
+        showToast._id = setTimeout(() => toastEl.classList.remove("show"), 1500);
+      }
+
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) {
+            const d = JSON.parse(raw);
+            state.best = Number(d.best) || 0;
+            state.sound = d.sound !== false;
+            if (["classic", "pro", "extreme"].includes(d.mode)) state.mode = d.mode;
+            if (d.profile) {
+              state.profile.uid = d.profile.uid || "USER101";
+              state.profile.name = d.profile.name || "PlayerOne";
+              state.profile.pass = d.profile.pass || "";
+            }
+            if (d.friendRef) state.friendRef = d.friendRef;
+          }
+        } catch (_) {}
+
+        inpUid.value = state.profile.uid;
+        inpName.value = state.profile.name;
+        inpPass.value = state.profile.pass;
+        inpFriend.value = state.friendRef;
+        syncUI();
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify({
+            best: state.best,
+            sound: state.sound,
+            mode: state.mode,
+            profile: state.profile,
+            friendRef: state.friendRef
+          }));
+        } catch (_) {}
+      }
+
+      function formatClock(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${mm}:${ss}`;
+      }
+
+      function syncUI() {
+        hudScore.textContent = state.score;
+        hudBest.textContent = state.best;
+        hudTurn.textContent = `TURN: ${state.turn}`;
+
+        if (state.mode === "pro") {
+          hudTimer.textContent = `⏱️ ${formatClock(state.timeLeft)}`;
+        } else if (state.mode === "extreme") {
+          hudTimer.textContent = `👥 ${state.friendRef || "FRIEND"}`;
+        } else {
+          hudTimer.textContent = "CLASSIC • NO AIM";
+        }
+
+        startBest.textContent = state.best;
+        startPlayer.textContent = state.profile.name || "Player";
+        endScore.textContent = state.score;
+        endBest.textContent = state.best;
+        endUid.textContent = state.profile.uid || "ID";
+        profileStatus.textContent = state.profile.uid ? `ID: ${state.profile.uid}` : "NEW ID";
+
+        btnSound.textContent = state.sound ? "🔊" : "🔇";
+        btnToggleSnd.textContent = state.sound ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+
+        modeClassic.classList.toggle("active", state.mode === "classic");
+        modePro.classList.toggle("active", state.mode === "pro");
+        modeExtreme.classList.toggle("active", state.mode === "extreme");
+
+        friendBox.classList.toggle("show", state.mode === "extreme");
+
+        if (state.mode === "pro") {
+          modeDesc.textContent = "Pro (2 Min): 02:00 countdown + AI opponent! Score highest before time ends.";
+        } else if (state.mode === "extreme") {
+          modeDesc.textContent = "Extreme: Friend Number/ID match with User + Friend + AI & Queen Cover!";
+        } else {
+          modeDesc.textContent = "Classic: You vs AI • Striker aim line hidden • Pure feel shot!";
+        }
+      }
+
       function getPocketRadius() {
-        return state.mode === "extreme" ? 28.5 : state.mode === "hard" ? 30 : 33.5;
+        return state.mode === "extreme" ? 28.5 : state.mode === "pro" ? 30 : 32;
       }
 
       function getPockets() {
@@ -613,96 +747,9 @@
         ];
       }
 
-      function showToast(msg) {
-        statusToast.textContent = msg;
-        statusToast.classList.add("show");
-        clearTimeout(showToast._id);
-        showToast._id = setTimeout(() => statusToast.classList.remove("show"), 1350);
-      }
-
-      function loadSave() {
-        try {
-          const raw = localStorage.getItem(SAVE_KEY);
-          if (raw) {
-            const d = JSON.parse(raw);
-            state.best = Number(d.best) || 0;
-            state.sound = d.sound !== false;
-            if (["classic", "hard", "extreme"].includes(d.mode)) state.mode = d.mode;
-          }
-        } catch (_) {}
-        syncUI();
-      }
-
-      function saveData() {
-        try {
-          localStorage.setItem(SAVE_KEY, JSON.stringify({
-            best: state.best,
-            sound: state.sound,
-            mode: state.mode
-          }));
-        } catch (_) {}
-      }
-
-      function getLeaderboard() {
-        try {
-          const raw = localStorage.getItem(LB_KEY);
-          if (raw) {
-            const arr = JSON.parse(raw);
-            if (Array.isArray(arr) && arr.length) return arr;
-          }
-        } catch (_) {}
-        return DEFAULT_LB.map((x) => ({ ...x }));
-      }
-
-      function recordScoreToLB(score, mode) {
-        if (score <= 0) return;
-        const list = getLeaderboard();
-        list.push({
-          name: "You (Club Star)",
-          score,
-          mode: mode === "extreme" ? "EXTREME" : mode === "hard" ? "PRO HARD" : "CLASSIC",
-          me: true
-        });
-        list.sort((a, b) => b.score - a.score);
-        try { localStorage.setItem(LB_KEY, JSON.stringify(list.slice(0, 15))); } catch (_) {}
-      }
-
-      function renderLB() {
-        const list = getLeaderboard();
-        lbList.innerHTML = list.map((item, i) => {
-          const badge = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
-          return `
-            <div class="lb-row ${item.me ? "me" : ""}">
-              <span class="lb-r">${badge}</span>
-              <span class="lb-n">${item.name}</span>
-              <span class="lb-m">${item.mode}</span>
-              <span class="lb-s">${item.score}</span>
-            </div>
-          `;
-        }).join("");
-      }
-
-      function syncUI() {
-        hudScore.textContent = state.score;
-        hudBest.textContent = state.best;
-        hudShots.textContent = state.shots;
-        hudMode.textContent = state.mode === "extreme" ? "💀 EXTREME" : state.mode === "hard" ? "🔥 PRO HARD" : "CLASSIC";
-        startBest.textContent = state.best;
-        endScore.textContent = state.score;
-        endBest.textContent = state.best;
-        endLeft.textContent = state.shots;
-        btnSound.textContent = state.sound ? "🔊" : "🔇";
-        btnToggleSnd.textContent = state.sound ? "🔊 Sound: ON" : "🔇 Sound: OFF";
-
-        modeClassic.classList.toggle("active", state.mode === "classic");
-        modeHard.classList.toggle("active", state.mode === "hard");
-        modeExtreme.classList.toggle("active", state.mode === "extreme");
-      }
-
       function setupRack() {
         state.coins = [];
-        state.blockers = [];
-        state.pottedAnimations = [];
+        state.pottedAnim = [];
         state.queenPendingCover = false;
 
         const cx = SIZE / 2;
@@ -736,18 +783,11 @@
           });
         }
 
-        if (state.mode === "extreme") {
-          state.blockers = [
-            { x: cx - 158, y: cy - 50, r: 18, staticBody: true },
-            { x: cx + 158, y: cy - 50, r: 18, staticBody: true }
-          ];
-        }
-
         resetStriker();
       }
 
       function placeStrikerFromSlider() {
-        if (state.waitingTurnReset || state.dragging) return;
+        if (state.waitingReset || state.dragging) return;
         const pct = Number(strikerSlider.value) / 100;
         let x = BASELINE_MIN_X + pct * (BASELINE_MAX_X - BASELINE_MIN_X);
         for (const c of state.coins) {
@@ -768,23 +808,52 @@
         state.striker.vx = 0;
         state.striker.vy = 0;
         state.dragging = false;
-        state.waitingTurnReset = false;
+        state.waitingReset = false;
         state.queenPottedThisTurn = false;
         state.coinCoveredThisTurn = false;
+        state.aiTimer = 0.75;
         placeStrikerFromSlider();
+        syncUI();
       }
 
-      function startGame() {
+      function validateAndStart() {
+        const uid = inpUid.value.trim();
+        const name = inpName.value.trim();
+        const pass = inpPass.value.trim();
+        const friend = inpFriend.value.trim();
+
+        if (!uid || !name || !pass) {
+          errTxt.textContent = "User ID, Name, aur Password teeno bharo bhai!";
+          return;
+        }
+        if (state.mode === "extreme" && !friend) {
+          errTxt.textContent = "Extreme mode ke liye Friend Number ya User ID daalo!";
+          return;
+        }
+
+        errTxt.textContent = "";
+        state.profile = { uid, name, pass };
+        if (friend) state.friendRef = friend;
+        saveData();
+
         state.phase = "playing";
         state.score = 0;
-        state.streak = 0;
-        state.shots = state.mode === "extreme" ? 14 : state.mode === "hard" ? 16 : 20;
+        state.turn = "YOU";
+        state.timeLeft = 120;
         setupRack();
+
         startScreen.classList.add("hidden");
-        lbScreen.classList.add("hidden");
         endScreen.classList.add("hidden");
         syncUI();
         CG.start();
+
+        if (state.mode === "classic") {
+          showToast("CLASSIC: STRIKER AIM HIDDEN! YOU VS AI");
+        } else if (state.mode === "pro") {
+          showToast("PRO MODE: 2:00 TIMER VS AI!");
+        } else {
+          showToast(`EXTREME: ${state.profile.name} + ${state.friendRef} + AI!`);
+        }
       }
 
       function addScore(pts) {
@@ -804,21 +873,16 @@
         return true;
       }
 
-      function endMatch(cleared) {
+      function endMatch(reasonText) {
         if (state.phase === "ended") return;
         state.phase = "ended";
         saveData();
-        recordScoreToLB(state.score, state.mode);
         syncUI();
         CG.stop();
-        CG.midgame(() => {
-          endChip.textContent = hudMode.textContent;
-          endTitle.textContent = cleared ? "TOURNAMENT WON!" : "OUT OF SHOTS";
-          endSub.textContent = cleared
-            ? "Clean sweep! Every coin & Queen covered!"
-            : "Tough board! Try again to climb the Leaderboard.";
-          endScreen.classList.remove("hidden");
-        });
+        endChip.textContent = state.mode.toUpperCase();
+        endTitle.textContent = "MATCH FINISHED";
+        endSub.textContent = reasonText;
+        endScreen.classList.remove("hidden");
       }
 
       function resolveCollision(a, b) {
@@ -832,18 +896,6 @@
         const ny = dy / dist;
         const overlap = minDist - dist;
 
-        if (b.staticBody) {
-          a.x -= nx * overlap;
-          a.y -= ny * overlap;
-          const vn = a.vx * nx + a.vy * ny;
-          if (vn > 0) {
-            a.vx -= 1.88 * vn * nx;
-            a.vy -= 1.88 * vn * ny;
-            if (vn > 1.2) sfx(420, "square", 0.04, 0.04);
-          }
-          return;
-        }
-
         const totalMass = a.mass + b.mass;
         a.x -= nx * overlap * (b.mass / totalMass);
         a.y -= ny * overlap * (b.mass / totalMass);
@@ -855,17 +907,14 @@
         const velNormal = rvx * nx + rvy * ny;
         if (velNormal > 0) return;
 
-        const restitution = 0.89;
-        const j = (-(1 + restitution) * velNormal) / (1 / a.mass + 1 / b.mass);
+        const j = (-(1 + 0.89) * velNormal) / (1 / a.mass + 1 / b.mass);
         a.vx -= (j * nx) / a.mass;
         a.vy -= (j * ny) / a.mass;
         b.vx += (j * nx) / b.mass;
         b.vy += (j * ny) / b.mass;
 
         const impact = Math.abs(velNormal);
-        if (impact > 1.1) {
-          sfx(Math.min(780, 240 + impact * 22), "sine", 0.04, 0.05);
-        }
+        if (impact > 1.1) sfx(Math.min(760, 240 + impact * 20), "sine", 0.04, 0.05);
       }
 
       function collideCushions(body) {
@@ -887,8 +936,7 @@
         q.vx = 0;
         q.vy = 0;
         state.queenPendingCover = false;
-        showToast("⚠️ QUEEN NOT COVERED! RETURNED TO CENTER");
-        sfx(210, "sawtooth", 0.16, 0.08);
+        showToast("⚠️ QUEEN NOT COVERED -> BACK TO CENTER");
       }
 
       function checkPockets() {
@@ -902,31 +950,28 @@
               c.active = false;
               c.vx = 0;
               c.vy = 0;
-              state.pottedAnimations.push({ x: c.x, y: c.y, px: p.x, py: p.y, r: c.r, kind: c.kind, t: 1 });
+              state.pottedAnim.push({ x: c.x, y: c.y, px: p.x, py: p.y, r: c.r, kind: c.kind, t: 1 });
 
+              const ptsGain = state.turn === "YOU" ? c.pts : Math.round(c.pts * 0.5);
               if (c.kind === "queen") {
                 state.queenPottedThisTurn = true;
-                if (state.mode !== "classic") {
+                if (state.mode === "extreme") {
                   state.queenPendingCover = true;
-                  showToast("👑 QUEEN POTTED! COVER WITH A COIN!");
+                  showToast("👑 QUEEN POTTED! COVER IT!");
                 } else {
-                  addScore(50);
-                  showToast("👑 QUEEN +50!");
+                  addScore(ptsGain);
+                  showToast(`👑 QUEEN +${ptsGain} (${state.turn})`);
                 }
-                sfx(920, "triangle", 0.16, 0.1);
+                sfx(900, "triangle", 0.15, 0.09);
               } else {
                 state.coinCoveredThisTurn = true;
-                state.streak += 1;
-                const mult = Math.min(4, Math.max(1, Math.floor((state.streak + 1) / 2)));
-                addScore(c.pts * mult);
+                addScore(ptsGain);
                 if (state.queenPendingCover) {
                   state.queenPendingCover = false;
                   addScore(50);
-                  showToast("👑 QUEEN COVERED! +50 BONUS!");
-                } else if (mult >= 2) {
-                  showToast(`🔥 STREAK x${mult}! +${c.pts * mult}`);
+                  showToast("👑 QUEEN COVERED! +50");
                 }
-                sfx(640, "triangle", 0.12, 0.08);
+                sfx(640, "triangle", 0.11, 0.08);
               }
               break;
             }
@@ -940,38 +985,75 @@
             s.vy = 0;
             s.x = -300;
             s.y = -300;
-            state.streak = 0;
-            addScore(-15);
-            if (state.queenPendingCover || state.queenPottedThisTurn) {
-              returnQueenToCenter();
-            } else {
-              showToast("❌ STRIKER FOUL! -15 PTS");
-            }
-            sfx(155, "sawtooth", 0.18, 0.09);
+            addScore(-10);
+            if (state.queenPendingCover || state.queenPottedThisTurn) returnQueenToCenter();
+            showToast("❌ STRIKER FOUL! -10");
+            sfx(155, "sawtooth", 0.16, 0.08);
             break;
           }
         }
       }
 
-      function stepPhysics() {
-        for (let i = state.pottedAnimations.length - 1; i >= 0; i--) {
-          const anim = state.pottedAnimations[i];
-          anim.t -= 0.09;
-          anim.x += (anim.px - anim.x) * 0.25;
-          anim.y += (anim.py - anim.y) * 0.25;
-          if (anim.t <= 0) state.pottedAnimations.splice(i, 1);
+      function advanceTurn() {
+        if (state.mode === "extreme") {
+          state.turn = state.turn === "YOU" ? "FRIEND" : state.turn === "FRIEND" ? "AI" : "YOU";
+        } else {
+          state.turn = state.turn === "YOU" ? "AI" : "YOU";
+        }
+      }
+
+      function takeAutoShot(actor) {
+        const active = state.coins.filter((c) => c.active);
+        const target = active.length ? active[Math.floor(Math.random() * active.length)] : { x: SIZE / 2, y: SIZE / 2 };
+        const sx = BASELINE_MIN_X + Math.random() * (BASELINE_MAX_X - BASELINE_MIN_X);
+        state.striker.x = sx;
+        state.striker.y = BASELINE_Y;
+        const dx = target.x - sx + (Math.random() - 0.5) * 32;
+        const dy = target.y - BASELINE_Y;
+        const ang = Math.atan2(dy, dx);
+        const spd = 19 + Math.random() * 7;
+        state.striker.vx = Math.cos(ang) * spd;
+        state.striker.vy = Math.sin(ang) * spd;
+        state.waitingReset = true;
+        sfx(360, "triangle", 0.08, 0.07);
+        if (actor === "FRIEND") showToast(`👥 ${state.friendRef} shot!`);
+      }
+
+      function stepPhysics(dt) {
+        for (let i = state.pottedAnim.length - 1; i >= 0; i--) {
+          const a = state.pottedAnim[i];
+          a.t -= 0.09;
+          a.x += (a.px - a.x) * 0.25;
+          a.y += (a.py - a.y) * 0.25;
+          if (a.t <= 0) state.pottedAnim.splice(i, 1);
         }
 
         if (state.phase !== "playing") return;
 
-        const friction = state.mode === "extreme" ? 0.982 : 0.985;
-        const bodies = [state.striker, ...state.coins.filter((c) => c.active)];
+        if (state.mode === "pro") {
+          state.timeLeft -= dt;
+          syncUI();
+          if (state.timeLeft <= 0) {
+            state.timeLeft = 0;
+            syncUI();
+            endMatch("2:00 Pro match time up!");
+            return;
+          }
+        }
 
+        if (!state.waitingReset && allStopped() && state.turn !== "YOU") {
+          state.aiTimer -= dt;
+          if (state.aiTimer <= 0) {
+            takeAutoShot(state.turn);
+          }
+        }
+
+        const bodies = [state.striker, ...state.coins.filter((c) => c.active)];
         for (const b of bodies) {
           b.x += b.vx;
           b.y += b.vy;
-          b.vx *= friction;
-          b.vy *= friction;
+          b.vx *= 0.985;
+          b.vy *= 0.985;
           if (Math.hypot(b.vx, b.vy) < 0.14) {
             b.vx = 0;
             b.vy = 0;
@@ -983,37 +1065,30 @@
           for (let j = i + 1; j < bodies.length; j++) {
             resolveCollision(bodies[i], bodies[j]);
           }
-          for (const blk of state.blockers) {
-            resolveCollision(bodies[i], blk);
-          }
         }
 
         checkPockets();
 
-        if (state.waitingTurnReset && allStopped()) {
+        if (state.waitingReset && allStopped()) {
           if (state.queenPendingCover && !state.queenPottedThisTurn && !state.coinCoveredThisTurn) {
             returnQueenToCenter();
           }
-          if (!state.coinCoveredThisTurn && !state.queenPottedThisTurn) {
-            state.streak = 0;
-          }
 
-          const activeCoins = state.coins.filter((c) => c.active).length;
-          if (activeCoins === 0 && !state.queenPendingCover) {
+          const rem = state.coins.filter((c) => c.active).length;
+          if (rem === 0 && !state.queenPendingCover) {
             CG.happy();
-            endMatch(true);
+            setupRack();
+            showToast("🎉 BOARD CLEARED! NEW RACK!");
             return;
           }
 
-          if (state.shots <= 0) {
-            endMatch(false);
-          } else {
-            resetStriker();
-          }
+          advanceTurn();
+          resetStriker();
         }
       }
 
-      function canvasCoords(cx, cy) {
+      // Pointer Controls (Only when it's YOU turn)
+      function toBoard(cx, cy) {
         const rect = canvas.getBoundingClientRect();
         return {
           x: ((cx - rect.left) / rect.width) * SIZE,
@@ -1022,14 +1097,14 @@
       }
 
       strikerSlider.addEventListener("input", () => {
-        if (state.phase !== "playing" || state.waitingTurnReset || !allStopped()) return;
+        if (state.phase !== "playing" || state.turn !== "YOU" || state.waitingReset || !allStopped()) return;
         placeStrikerFromSlider();
       });
 
       canvas.addEventListener("pointerdown", (e) => {
-        if (state.phase !== "playing" || state.waitingTurnReset || !allStopped()) return;
-        const pt = canvasCoords(e.clientX, e.clientY);
-        if (Math.hypot(pt.x - state.striker.x, pt.y - state.striker.y) <= state.striker.r * 2.4) {
+        if (state.phase !== "playing" || state.turn !== "YOU" || state.waitingReset || !allStopped()) return;
+        const pt = toBoard(e.clientX, e.clientY);
+        if (Math.hypot(pt.x - state.striker.x, pt.y - state.striker.y) <= state.striker.r * 2.5) {
           state.dragging = true;
           state.dragX = pt.x;
           state.dragY = pt.y;
@@ -1038,7 +1113,7 @@
 
       window.addEventListener("pointermove", (e) => {
         if (!state.dragging) return;
-        const pt = canvasCoords(e.clientX, e.clientY);
+        const pt = toBoard(e.clientX, e.clientY);
         state.dragX = pt.x;
         state.dragY = pt.y;
       });
@@ -1053,29 +1128,25 @@
         if (pull > 12) {
           const ang = Math.atan2(dy, dx);
           const ratio = pull / 150;
-          const speed = ratio * (ratio > 0.85 ? 30 : 25.5);
-          state.striker.vx = Math.cos(ang) * speed;
-          state.striker.vy = Math.sin(ang) * speed;
-          state.shots = Math.max(0, state.shots - 1);
-          state.waitingTurnReset = true;
-          syncUI();
-          sfx(ratio > 0.85 ? 540 : 350, "triangle", 0.09, 0.09);
+          const spd = ratio * (ratio > 0.85 ? 29 : 25);
+          state.striker.vx = Math.cos(ang) * spd;
+          state.striker.vy = Math.sin(ang) * spd;
+          state.waitingReset = true;
+          sfx(420, "triangle", 0.08, 0.08);
         }
       });
 
-      // Crisp 3D-Beveled Goti Renderer
-      function drawCoinDisc(x, y, r, kind, scale = 1) {
+      // Crisp 3D Goti Renderer
+      function drawCoin(x, y, r, kind, scale = 1) {
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(scale, scale);
 
-        // Ground contact shadow
         ctx.fillStyle = "rgba(24, 9, 3, 0.38)";
         ctx.beginPath();
         ctx.arc(3, 4.5, r * 1.02, 0, Math.PI * 2);
         ctx.fill();
 
-        // Outer 3D rim
         const rimGrad = ctx.createLinearGradient(-r, -r, r, r);
         rimGrad.addColorStop(0, kind === "white" ? "#fff7e6" : kind === "queen" ? "#ff758f" : "#71717a");
         rimGrad.addColorStop(1, kind === "white" ? "#9c6f33" : kind === "queen" ? "#5c0923" : "#09090b");
@@ -1084,7 +1155,6 @@
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fill();
 
-        // Inner top face
         const faceR = r * 0.88;
         const faceGrad = ctx.createRadialGradient(-faceR * 0.32, -faceR * 0.32, faceR * 0.1, 0, 0, faceR);
         if (kind === "queen") {
@@ -1105,7 +1175,6 @@
         ctx.arc(0, 0, faceR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp concentric grooves
         ctx.strokeStyle = kind === "white" ? "rgba(120, 53, 15, 0.52)" : "rgba(251, 191, 36, 0.65)";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -1116,7 +1185,6 @@
         ctx.arc(0, 0, faceR * 0.32, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Specular highlight dot
         ctx.fillStyle = "rgba(255, 255, 255, 0.48)";
         ctx.beginPath();
         ctx.arc(-faceR * 0.34, -faceR * 0.34, faceR * 0.15, 0, Math.PI * 2);
@@ -1128,7 +1196,6 @@
       function drawBoard() {
         ctx.clearRect(0, 0, SIZE, SIZE);
 
-        // 1. Thick Rosewood Outer Frame
         const frameGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
         frameGrad.addColorStop(0, "#521c0d");
         frameGrad.addColorStop(0.5, "#2d0e06");
@@ -1136,24 +1203,20 @@
         ctx.fillStyle = frameGrad;
         ctx.fillRect(0, 0, SIZE, SIZE);
 
-        // Metallic Brass Corner Plates
         const brassGrad = ctx.createLinearGradient(0, 0, 52, 52);
         brassGrad.addColorStop(0, "#fbbf24");
         brassGrad.addColorStop(0.5, "#d97706");
         brassGrad.addColorStop(1, "#92400e");
         ctx.fillStyle = brassGrad;
-        const bSize = 52;
-        ctx.fillRect(0, 0, bSize, bSize);
-        ctx.fillRect(SIZE - bSize, 0, bSize, bSize);
-        ctx.fillRect(0, SIZE - bSize, bSize, bSize);
-        ctx.fillRect(SIZE - bSize, SIZE - bSize, bSize, bSize);
+        ctx.fillRect(0, 0, 52, 52);
+        ctx.fillRect(SIZE - 52, 0, 52, 52);
+        ctx.fillRect(0, SIZE - 52, 52, 52);
+        ctx.fillRect(SIZE - 52, SIZE - 52, 52, 52);
 
-        // Inner Cushion Bevel
         ctx.fillStyle = "#190804";
         ctx.fillRect(FRAME - 7, FRAME - 7, SIZE - (FRAME - 7) * 2, SIZE - (FRAME - 7) * 2);
 
-        // 2. Crisp Plywood Surface
-        const pat = ctx.createPattern(woodPatternCanvas, "repeat");
+        const pat = ctx.createPattern(woodCanvas, "repeat");
         ctx.fillStyle = pat || "#ebd0a3";
         ctx.fillRect(INNER_MIN, INNER_MIN, INNER_MAX - INNER_MIN, INNER_MAX - INNER_MIN);
 
@@ -1164,7 +1227,7 @@
         const cx = SIZE / 2;
         const cy = SIZE / 2;
 
-        // 3. Sharp Center Mandala Star
+        // Center mandala
         ctx.save();
         ctx.translate(cx, cy);
         ctx.strokeStyle = "rgba(124, 45, 18, 0.62)";
@@ -1198,7 +1261,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // 4. Four Double Baselines & End Circles
+        // Double baselines
         const drawBaseline = (x1, y1, x2, y2, nx, ny) => {
           ctx.strokeStyle = "rgba(28, 25, 23, 0.78)";
           ctx.lineWidth = 2.2;
@@ -1225,7 +1288,7 @@
         drawBaseline(SIZE - BASELINE_Y, BASELINE_MIN_X, SIZE - BASELINE_Y, BASELINE_MAX_X, 1, 0);
         drawBaseline(BASELINE_Y, BASELINE_MIN_X, BASELINE_Y, BASELINE_MAX_X, 1, 0);
 
-        // 5. Four Foul Arrows
+        // Foul arrows
         ctx.strokeStyle = "rgba(28, 25, 23, 0.7)";
         ctx.lineWidth = 2.4;
         const arrows = [
@@ -1241,7 +1304,7 @@
           ctx.stroke();
         }
 
-        // 6. Four Corner Pockets
+        // Pockets
         const pocketR = getPocketRadius();
         for (const p of getPockets()) {
           ctx.fillStyle = "#5c2412";
@@ -1255,30 +1318,17 @@
           ctx.fill();
         }
 
-        // Extreme Bumpers
-        for (const blk of state.blockers) {
-          ctx.fillStyle = "#78350f";
-          ctx.beginPath();
-          ctx.arc(blk.x, blk.y, blk.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = "#fbbf24";
-          ctx.lineWidth = 3.2;
-          ctx.stroke();
+        for (const a of state.pottedAnim) {
+          drawCoin(a.x, a.y, a.r, a.kind, Math.max(0.1, a.t));
         }
 
-        // Potted animations
-        for (const a of state.pottedAnimations) {
-          drawCoinDisc(a.x, a.y, a.r, a.kind, Math.max(0.1, a.t));
-        }
-
-        // Coins
         for (const c of state.coins) {
           if (!c.active) continue;
-          drawCoinDisc(c.x, c.y, c.r, c.kind, 1);
+          drawCoin(c.x, c.y, c.r, c.kind, 1);
         }
 
-        // Aim Guide
-        if (state.dragging && state.phase === "playing") {
+        // Aim line: HIDDEN in Classic mode! Shown in Pro & Extreme when dragging
+        if (state.dragging && state.phase === "playing" && state.mode !== "classic") {
           const dx = state.striker.x - state.dragX;
           const dy = state.striker.y - state.dragY;
           const dist = Math.hypot(dx, dy);
@@ -1287,12 +1337,6 @@
             const ratio = pull / 150;
             const ang = Math.atan2(dy, dx);
             const len = 80 + ratio * 210;
-
-            ctx.strokeStyle = ratio > 0.85 ? "#ef4444" : "#0284c7";
-            ctx.lineWidth = 3.2;
-            ctx.beginPath();
-            ctx.arc(state.striker.x, state.striker.y, state.striker.r + 7 + ratio * 11, 0, Math.PI * 2);
-            ctx.stroke();
 
             ctx.save();
             ctx.setLineDash([8, 8]);
@@ -1306,8 +1350,9 @@
           }
         }
 
-        // 3D Striker
-        if (state.striker.x > 0 && state.striker.y > 0) {
+        // Striker: in Classic mode, striker itself is hidden until struck so player plays purely by feel!
+        const hideStrikerInClassic = state.mode === "classic" && !state.waitingReset;
+        if (state.striker.x > 0 && state.striker.y > 0 && !hideStrikerInClassic) {
           const s = state.striker;
           ctx.save();
           ctx.translate(s.x, s.y);
@@ -1343,7 +1388,7 @@
       function fitBoard() {
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
         const availW = window.innerWidth - 16;
-        const availH = window.innerHeight - 108;
+        const availH = window.innerHeight - 104;
         const side = Math.max(280, Math.min(availW, availH, 660));
         canvas.style.width = side + "px";
         canvas.style.height = side + "px";
@@ -1353,9 +1398,60 @@
       }
 
       modeClassic.addEventListener("click", () => { state.mode = "classic"; syncUI(); saveData(); });
-      modeHard.addEventListener("click", () => { state.mode = "hard"; syncUI(); saveData(); });
+      modePro.addEventListener("click", () => { state.mode = "pro"; syncUI(); saveData(); });
       modeExtreme.addEventListener("click", () => { state.mode = "extreme"; syncUI(); saveData(); });
 
-      btnStart.addEventListener("click", startGame);
-      btnAgain.addEventListener("click", startGame);
-      btnRestart.addEventListener("click", startGame
+      btnDemoId.addEventListener("click", () => {
+        inpUid.value = "APEX_77";
+        inpName.value = "Aryan";
+        inpPass.value = "1234";
+        inpFriend.value = "9988776655";
+        errTxt.textContent = "";
+      });
+
+      btnStart.addEventListener("click", validateAndStart);
+      btnAgain.addEventListener("click", validateAndStart);
+      btnRestart.addEventListener("click", validateAndStart);
+
+      btnHome.addEventListener("click", () => {
+        state.phase = "menu";
+        CG.stop();
+        endScreen.classList.add("hidden");
+        startScreen.classList.remove("hidden");
+        syncUI();
+      });
+
+      btnEndHome.addEventListener("click", () => {
+        state.phase = "menu";
+        CG.stop();
+        endScreen.classList.add("hidden");
+        startScreen.classList.remove("hidden");
+        syncUI();
+      });
+
+      function toggleSound() {
+        state.sound = !state.sound;
+        saveData();
+        syncUI();
+      }
+      btnSound.addEventListener("click", toggleSound);
+      btnToggleSnd.addEventListener("click", toggleSound);
+
+      window.addEventListener("resize", fitBoard);
+      fitBoard();
+      loadSave();
+      setupRack();
+
+      let prev = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - prev) / 1000);
+        prev = now;
+        stepPhysics(dt);
+        drawBoard();
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
