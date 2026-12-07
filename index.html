@@ -6,12 +6,12 @@
   <title>Carrom Apex</title>
   <style>
     :root {
-      --bg: #230f07;
-      --panel: rgba(28, 11, 6, 0.92);
-      --border: rgba(251, 191, 36, 0.45);
-      --gold: #fbbf24;
-      --cream: #fff8eb;
-      --muted: #dec0a2;
+      --bg: #3b190a;
+      --panel: rgba(54, 22, 9, 0.92);
+      --border: rgba(251, 191, 36, 0.58);
+      --gold: #fcd34d;
+      --cream: #fffbeb;
+      --muted: #f5d6b0;
     }
 
     * {
@@ -42,7 +42,7 @@
       justify-content: center;
       gap: 6px;
       padding: 46px 6px 8px;
-      background: radial-gradient(circle at 50% 42%, #8e4920 0%, #4e220c 58%, #210c04 100%);
+      background: radial-gradient(circle at 50% 42%, #b66832 0%, #763714 58%, #3c1808 100%);
     }
 
     .hud {
@@ -76,13 +76,29 @@
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      gap: 5px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
 
     .pill span {
       color: var(--gold);
       font-size: 12.5px;
+    }
+
+    .mini-ava {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    .mini-ava.ai {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
     }
 
     .btn-circle {
@@ -108,8 +124,8 @@
       top: 44px;
       left: 50%;
       transform: translateX(-50%) scale(0.92);
-      background: linear-gradient(90deg, #b91c1c, #f59e0b);
-      color: #fff;
+      background: linear-gradient(90deg, #d97706, #eab308);
+      color: #1f0a03;
       font-size: 12.5px;
       font-weight: 900;
       padding: 6px 16px;
@@ -118,7 +134,7 @@
       pointer-events: none;
       z-index: 18;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
     }
 
@@ -140,18 +156,18 @@
     .vs-banner {
       position: absolute;
       inset: 44px 8px 44px;
-      border-radius: 20px;
-      background: linear-gradient(165deg, rgba(62, 22, 8, 0.95) 0%, rgba(20, 7, 3, 0.96) 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(145, 78, 34, 0.96) 0%, rgba(78, 35, 13, 0.97) 100%);
+      border: 2px solid rgba(253, 224, 71, 0.82);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 11px;
       padding: 16px;
       text-align: center;
       z-index: 14;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
       transition: opacity 0.25s ease;
     }
 
@@ -160,15 +176,16 @@
     }
 
     .vs-arena-tag {
-      background: linear-gradient(90deg, #15803d, #16a34a);
+      background: linear-gradient(90deg, #16a34a, #22c55e);
       color: #fff;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 900;
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 10px;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      border: 1px solid rgba(253, 224, 71, 0.55);
+      border: 1.5px solid rgba(254, 240, 138, 0.8);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
     .vs-fighters {
@@ -180,44 +197,67 @@
     }
 
     .vs-player {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 14px;
-      padding: 8px 12px;
-      min-width: 105px;
+      background: rgba(255, 248, 231, 0.14);
+      border: 1.5px solid rgba(253, 224, 71, 0.58);
+      border-radius: 16px;
+      padding: 10px 14px;
+      min-width: 124px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .avatar-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #38bdf8 0%, #0369a1 100%);
+      border: 2px solid #fef08a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .avatar-box.ai-box {
+      background: linear-gradient(145deg, #fb7185 0%, #be123c 100%);
     }
 
     .vs-player .p-name {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
-      color: #fde68a;
+      color: #fef08a;
     }
 
     .vs-player .p-sub {
       font-size: 11px;
-      color: var(--muted);
+      color: #fffbeb;
       font-weight: 700;
+      opacity: 0.9;
     }
 
     .vs-mid {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
-      color: #fbbf24;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+      color: #fef08a;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
     }
 
     .vs-reward {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 900;
-      color: #fde047;
+      color: #fef08a;
     }
 
     .vs-mode-lbl {
       font-size: 12.5px;
       font-weight: 800;
-      color: #fff8eb;
-      background: rgba(0, 0, 0, 0.45);
-      padding: 4px 12px;
+      color: #fffbeb;
+      background: rgba(35, 14, 5, 0.65);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      padding: 5px 14px;
       border-radius: 999px;
     }
 
@@ -225,12 +265,12 @@
       position: relative;
       height: 36px;
       border-radius: 18px;
-      background: linear-gradient(180deg, #5d290e 0%, #854218 46%, #451c08 100%);
-      border: 1.5px solid rgba(255, 226, 182, 0.24);
+      background: linear-gradient(180deg, #6e3312 0%, #9b4e1e 46%, #522209 100%);
+      border: 1.5px solid rgba(255, 232, 194, 0.32);
       box-shadow:
-        inset 0 2px 4px rgba(255, 235, 200, 0.18),
-        inset 0 -3px 6px rgba(0, 0, 0, 0.65),
-        0 8px 18px rgba(0, 0, 0, 0.52);
+        inset 0 2px 4px rgba(255, 240, 210, 0.22),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.55),
+        0 8px 18px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       padding: 0 8px;
@@ -251,11 +291,11 @@
       height: 30px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #d49663 0%, #9b5826 58%, #5e2f0e 100%);
-      border: 1.5px solid rgba(255, 224, 178, 0.34);
+      background: radial-gradient(circle at 35% 30%, #e0a472 0%, #a65f2a 58%, #673410 100%);
+      border: 1.5px solid rgba(255, 234, 198, 0.42);
       box-shadow:
-        inset 0 1px 2px rgba(255, 240, 210, 0.35),
-        0 3px 7px rgba(0, 0, 0, 0.6);
+        inset 0 1px 2px rgba(255, 245, 220, 0.4),
+        0 3px 7px rgba(0, 0, 0, 0.55);
       cursor: grab;
       display: flex;
       align-items: center;
@@ -267,14 +307,14 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 1px dashed rgba(255, 228, 190, 0.45);
+      border: 1px dashed rgba(255, 236, 204, 0.52);
     }
 
     .scroll-knob::after {
       content: "✦";
       position: absolute;
       font-size: 11px;
-      color: rgba(255, 232, 198, 0.65);
+      color: rgba(255, 240, 212, 0.75);
     }
 
     .scroll-knob:active { cursor: grabbing; }
@@ -283,14 +323,14 @@
       display: block;
       border-radius: 22px;
       box-shadow:
-        0 26px 80px rgba(0, 0, 0, 0.9),
-        0 0 0 2px rgba(251, 191, 36, 0.25);
+        0 26px 80px rgba(0, 0, 0, 0.8),
+        0 0 0 2px rgba(251, 191, 36, 0.35);
     }
 
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(9, 3, 2, 0.88);
+      background: rgba(36, 14, 5, 0.82);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: flex-start;
@@ -306,12 +346,12 @@
     .card {
       width: min(98vw, 740px);
       margin: auto;
-      background: linear-gradient(168deg, #4b180c 0%, #1b0704 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.62);
+      background: linear-gradient(168deg, #743114 0%, #371406 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.68);
       border-radius: 32px;
       padding: 26px 22px;
       text-align: center;
-      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.92);
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.78);
     }
 
     .chip {
@@ -320,9 +360,9 @@
       font-weight: 900;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: #fde68a;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fef08a;
+      background: rgba(251, 191, 36, 0.22);
+      border: 1px solid rgba(253, 224, 71, 0.52);
       padding: 6px 15px;
       border-radius: 999px;
       margin-bottom: 9px;
@@ -331,21 +371,21 @@
     .card h1 {
       font-size: clamp(28px, 5.4vw, 40px);
       font-weight: 900;
-      color: #fde68a;
+      color: #fef08a;
       margin-bottom: 7px;
       letter-spacing: 0.5px;
     }
 
     .card p {
       font-size: 14px;
-      color: #f3d5b5;
+      color: #fff3dc;
       line-height: 1.48;
       margin-bottom: 14px;
     }
 
     .profile-box {
-      background: rgba(10, 3, 2, 0.68);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(28, 10, 4, 0.58);
+      border: 1px solid rgba(253, 224, 71, 0.36);
       border-radius: 18px;
       padding: 13px 15px;
       margin-bottom: 13px;
@@ -358,7 +398,7 @@
       justify-content: space-between;
       font-size: 13px;
       font-weight: 900;
-      color: #fde68a;
+      color: #fef08a;
       margin-bottom: 8px;
     }
 
@@ -370,9 +410,9 @@
 
     .inp {
       width: 100%;
-      background: rgba(28, 10, 6, 0.95);
-      border: 1.5px solid rgba(251, 191, 36, 0.36);
-      color: #fff8eb;
+      background: rgba(45, 17, 6, 0.92);
+      border: 1.5px solid rgba(253, 224, 71, 0.42);
+      color: #fffbeb;
       border-radius: 13px;
       padding: 11px 12px;
       font-size: 14px;
@@ -385,8 +425,8 @@
     .friend-box {
       display: none;
       margin-bottom: 13px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
       border-radius: 16px;
       padding: 11px 13px;
       text-align: left;
@@ -398,7 +438,7 @@
       display: block;
       font-size: 13px;
       font-weight: 800;
-      color: #bae6fd;
+      color: #e0f2fe;
       margin-bottom: 6px;
     }
 
@@ -406,10 +446,10 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: rgba(10, 3, 2, 0.75);
+      background: rgba(28, 10, 4, 0.65);
       padding: 7px;
       border-radius: 17px;
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      border: 1px solid rgba(253, 224, 71, 0.36);
       margin-bottom: 13px;
     }
 
@@ -431,8 +471,8 @@
 
     .classic-sub-wrap {
       display: none;
-      background: rgba(10, 3, 2, 0.68);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(28, 10, 4, 0.58);
+      border: 1px solid rgba(253, 224, 71, 0.36);
       border-radius: 18px;
       padding: 11px;
       margin-bottom: 13px;
@@ -458,34 +498,34 @@
       gap: 8px;
       padding: 12px 14px;
       border-radius: 14px;
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
       font-size: 14px;
       font-weight: 900;
-      color: #fff8eb;
+      color: #fffbeb;
       cursor: pointer;
       text-align: left;
       transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
     }
 
     .sub-card-btn[data-sub="classic_orig"] {
-      background: linear-gradient(90deg, #92400e 0%, #b45309 100%);
+      background: linear-gradient(90deg, #b45309 0%, #d97706 100%);
     }
     .sub-card-btn[data-sub="freestyle"] {
-      background: linear-gradient(90deg, #0d6e4e 0%, #16a34a 100%);
+      background: linear-gradient(90deg, #15803d 0%, #16a34a 100%);
     }
     .sub-card-btn[data-sub="discpool"] {
-      background: linear-gradient(90deg, #4c1d95 0%, #6d28d9 100%);
+      background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%);
     }
     .sub-card-btn[data-sub="carrom"] {
-      background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 100%);
+      background: linear-gradient(90deg, #991b1b 0%, #dc2626 100%);
     }
     .sub-card-btn[data-sub="local"] {
-      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+      background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%);
     }
 
     .sub-card-btn.active {
-      border-color: #fde047;
-      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.38), 0 8px 16px rgba(0, 0, 0, 0.5);
+      border-color: #fef08a;
+      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.45), 0 8px 16px rgba(0, 0, 0, 0.42);
       transform: translateY(-1px);
     }
 
@@ -496,8 +536,8 @@
 
     .arena-panel {
       display: none;
-      background: rgba(12, 4, 2, 0.8);
-      border: 1.5px solid rgba(251, 191, 36, 0.4);
+      background: rgba(34, 12, 5, 0.68);
+      border: 1.5px solid rgba(253, 224, 71, 0.48);
       border-radius: 18px;
       padding: 13px;
       margin-bottom: 13px;
@@ -509,7 +549,7 @@
     .arena-title {
       font-size: 13px;
       font-weight: 900;
-      color: #fde68a;
+      color: #fef08a;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
@@ -529,9 +569,9 @@
       flex: 1 0 162px;
       border-radius: 14px;
       padding: 12px 13px;
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      background: linear-gradient(160deg, #581c87 0%, #2e1065 100%);
-      color: #fff8eb;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(160deg, #7e22ce 0%, #4c1d95 100%);
+      color: #fffbeb;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -540,23 +580,23 @@
     }
 
     .arena-card.pro-card {
-      background: linear-gradient(160deg, #0f766e 0%, #134e4a 100%);
+      background: linear-gradient(160deg, #0d9488 0%, #115e59 100%);
     }
 
     .arena-card.extreme-card {
-      background: linear-gradient(160deg, #991b1b 0%, #450a0a 100%);
+      background: linear-gradient(160deg, #dc2626 0%, #7f1d1d 100%);
     }
 
     .arena-card.active {
-      border-color: #fde047;
-      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.4);
+      border-color: #fef08a;
+      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.45);
       transform: translateY(-2px);
     }
 
     .arena-city {
       font-size: 13px;
       font-weight: 900;
-      color: #fde047;
+      color: #fef08a;
       text-transform: uppercase;
       line-height: 1.2;
     }
@@ -569,15 +609,15 @@
 
     .arena-meta {
       font-size: 11.5px;
-      color: #f3e8ff;
+      color: #faf5ff;
       line-height: 1.32;
       font-weight: 700;
     }
 
     .local-panel {
       display: none;
-      background: rgba(12, 4, 2, 0.8);
-      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      background: rgba(34, 12, 5, 0.68);
+      border: 1.5px solid rgba(253, 224, 71, 0.48);
       border-radius: 18px;
       padding: 13px;
       margin-bottom: 13px;
@@ -588,7 +628,7 @@
     .local-title {
       font-size: 13.5px;
       font-weight: 900;
-      color: #fde68a;
+      color: #fef08a;
       margin-bottom: 8px;
     }
 
@@ -599,7 +639,7 @@
     }
 
     .local-choice {
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
       border-radius: 13px;
       padding: 12px 14px;
       font-size: 14px;
@@ -612,21 +652,21 @@
     }
 
     .local-choice[data-local="p2"] {
-      background: linear-gradient(90deg, #15803d 0%, #16a34a 100%);
+      background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
     }
     .local-choice[data-local="robot"] {
-      background: linear-gradient(90deg, #991b1b 0%, #dc2626 100%);
+      background: linear-gradient(90deg, #b91c1c 0%, #ef4444 100%);
     }
 
     .local-choice.active {
-      border-color: #fde047;
-      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.38);
+      border-color: #fef08a;
+      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.45);
     }
 
     .mode-desc {
       font-size: 13px;
-      color: #fde68a;
-      background: rgba(255, 255, 255, 0.06);
+      color: #fef08a;
+      background: rgba(255, 251, 235, 0.1);
       border-radius: 14px;
       padding: 11px 13px;
       margin-bottom: 13px;
@@ -641,8 +681,8 @@
     }
 
     .stat {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: rgba(255, 251, 235, 0.1);
+      border: 1px solid rgba(253, 224, 71, 0.34);
       border-radius: 16px;
       padding: 11px 8px;
     }
@@ -669,7 +709,7 @@
       font-size: 18px;
       font-weight: 900;
       cursor: pointer;
-      background: linear-gradient(90deg, #f59e0b, #eab308);
+      background: linear-gradient(90deg, #f59e0b, #facc15);
       color: #1f0a03;
       box-shadow: 0 14px 30px rgba(245, 158, 11, 0.45);
     }
@@ -684,8 +724,8 @@
 
     .btn-sub {
       flex: 1;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 224, 71, 0.42);
+      background: rgba(255, 251, 235, 0.11);
       color: var(--cream);
       border-radius: 14px;
       padding: 12px;
@@ -695,7 +735,7 @@
     }
 
     .err-txt {
-      color: #fda4af;
+      color: #fecdd3;
       font-size: 12.5px;
       font-weight: 800;
       margin-bottom: 7px;
@@ -716,9 +756,25 @@
   <div id="app">
     <div class="hud">
       <div class="hud-group">
-        <div class="pill">SCORE <span id="hud-score">0/60</span></div>
+        <div class="pill">
+          <span class="mini-ava" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="#fff">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+            </svg>
+          </span>
+          SCORE <span id="hud-score">0/60</span>
+        </div>
         <div class="pill">BEST <span id="hud-best">0</span></div>
-        <div class="pill">TURN: <span id="hud-turn">YOU</span></div>
+        <div class="pill">
+          <span class="mini-ava ai" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="#fff">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+            </svg>
+          </span>
+          TURN: <span id="hud-turn">YOU</span>
+        </div>
         <div class="pill"><span id="hud-extra">CLASSIC • 1→2</span></div>
       </div>
       <div class="hud-group">
@@ -743,17 +799,29 @@
         <div class="vs-arena-tag" id="vs-arena-tag">ATHENS RUINS</div>
         <div class="vs-fighters">
           <div class="vs-player">
+            <div class="avatar-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="#fffbeb">
+                <circle cx="12" cy="8" r="4.2"/>
+                <path d="M4 20.5c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/>
+              </svg>
+            </div>
             <div class="p-name" id="vs-p1-name">PlayerOne</div>
             <div class="p-sub">1st Turn</div>
           </div>
           <div class="vs-mid">VS</div>
           <div class="vs-player">
+            <div class="avatar-box ai-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="#fffbeb">
+                <circle cx="12" cy="8" r="4.2"/>
+                <path d="M4 20.5c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/>
+              </svg>
+            </div>
             <div class="p-name" id="vs-p2-name">Opponent</div>
             <div class="p-sub">2nd Turn</div>
           </div>
         </div>
         <div class="vs-reward" id="vs-reward">🪙 400</div>
-        <div class="vs-mode-lbl" id="vs-mode-lbl">Freestyle • Target 60</div>
+        <div class="vs-mode-lbl" id="vs-mode-lbl">Freestyle • Goal 60</div>
       </div>
 
       <div class="scroll-track" id="bottom-track">
@@ -882,7 +950,7 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_big_home_pro_extreme_v14";
+      const SAVE_KEY = "carrom_big_home_pro_extreme_v15";
       const TARGET_SCORE = 60;
       const SIZE = 960;
       const FRAME = 66;
@@ -1026,13 +1094,13 @@
       woodCanvas.width = 512;
       woodCanvas.height = 512;
       const wctx = woodCanvas.getContext("2d");
-      wctx.fillStyle = "#ebd0a3";
+      wctx.fillStyle = "#f2d8ae";
       wctx.fillRect(0, 0, 512, 512);
       for (let y = 0; y < 512; y += 2) {
         const wave = Math.sin(y * 0.045) * 10;
-        wctx.fillStyle = y % 4 === 0 ? "rgba(161, 108, 46, 0.085)" : "rgba(255, 248, 232, 0.14)";
+        wctx.fillStyle = y % 4 === 0 ? "rgba(161, 108, 46, 0.08)" : "rgba(255, 251, 240, 0.16)";
         wctx.fillRect(0, y, 512, 1.4);
-        wctx.fillStyle = "rgba(125, 78, 28, 0.035)";
+        wctx.fillStyle = "rgba(125, 78, 28, 0.03)";
         wctx.fillRect((y * 5 + wave + 512) % 512, y, 72, 1);
       }
 
@@ -1245,7 +1313,6 @@
         vsBanner.classList.remove("hidden");
 
         clearTimeout(showMatchIntro._t1);
-        clearTimeout(showMatchIntro._t2);
         showMatchIntro._t1 = setTimeout(() => {
           vsBanner.classList.add("hidden");
           showToast(`You start! Score at least ${TARGET_SCORE} first to win!`, 1800);
@@ -1936,16 +2003,16 @@
         ctx.clearRect(0, 0, SIZE, SIZE);
 
         const frameGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
-        frameGrad.addColorStop(0, "#521c0d");
-        frameGrad.addColorStop(0.5, "#2d0e06");
-        frameGrad.addColorStop(1, "#49170b");
+        frameGrad.addColorStop(0, "#632410");
+        frameGrad.addColorStop(0.5, "#3b1308");
+        frameGrad.addColorStop(1, "#591e0d");
         ctx.fillStyle = frameGrad;
         ctx.fillRect(0, 0, SIZE, SIZE);
 
         const brassGrad = ctx.createLinearGradient(0, 0, 62, 62);
-        brassGrad.addColorStop(0, "#fbbf24");
-        brassGrad.addColorStop(0.5, "#d97706");
-        brassGrad.addColorStop(1, "#92400e");
+        brassGrad.addColorStop(0, "#fde047");
+        brassGrad.addColorStop(0.5, "#f59e0b");
+        brassGrad.addColorStop(1, "#b45309");
         ctx.fillStyle = brassGrad;
         ctx.fillRect(0, 0, 62, 62);
         ctx.fillRect(SIZE - 62, 0, 62, 62);
@@ -1956,7 +2023,7 @@
         ctx.fillRect(FRAME - 8, FRAME - 8, SIZE - (FRAME - 8) * 2, SIZE - (FRAME - 8) * 2);
 
         const pat = ctx.createPattern(woodCanvas, "repeat");
-        ctx.fillStyle = pat || "#ebd0a3";
+        ctx.fillStyle = pat || "#f2d8ae";
         ctx.fillRect(INNER_MIN, INNER_MIN, INNER_MAX - INNER_MIN, INNER_MAX - INNER_MIN);
 
         ctx.strokeStyle = "rgba(69, 26, 3, 0.48)";
