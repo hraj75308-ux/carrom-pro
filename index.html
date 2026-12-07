@@ -6,12 +6,12 @@
   <title>Carrom Apex: Royal Tournament Edition</title>
   <style>
     :root {
-      --bg: #120604;
-      --panel: rgba(24, 9, 6, 0.9);
-      --border: rgba(251, 191, 36, 0.38);
+      --bg: #100503;
+      --panel: rgba(24, 9, 6, 0.92);
+      --border: rgba(251, 191, 36, 0.42);
       --gold: #fbbf24;
       --cream: #fff8eb;
-      --muted: #d6b89c;
+      --muted: #dec0a2;
     }
 
     * {
@@ -41,18 +41,17 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 46px 8px 10px;
+      padding: 48px 8px 10px;
       background:
-        radial-gradient(circle at 50% 25%, #4d170c 0%, #1d0804 65%, #090201 100%);
+        radial-gradient(circle at 50% 28%, #57190d 0%, #1d0804 66%, #090201 100%);
     }
 
-    /* Top HUD */
     .hud {
       position: absolute;
       top: 8px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(96vw, 680px);
+      width: min(96vw, 720px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -79,7 +78,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
     }
 
     .pill span {
@@ -88,7 +87,7 @@
     }
 
     .pill.hard-pill {
-      border-color: rgba(244, 63, 94, 0.6);
+      border-color: rgba(244, 63, 94, 0.65);
       color: #fda4af;
     }
 
@@ -110,7 +109,6 @@
 
     .btn-circle:active { transform: scale(0.92); }
 
-    /* Status / Queen Cover Toast */
     #status-toast {
       position: absolute;
       top: 48px;
@@ -120,13 +118,13 @@
       color: #fff;
       font-size: 12px;
       font-weight: 900;
-      padding: 5px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
       z-index: 14;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
       white-space: nowrap;
     }
 
@@ -137,23 +135,22 @@
 
     canvas {
       display: block;
-      border-radius: 22px;
+      border-radius: 24px;
       box-shadow:
-        0 26px 70px rgba(0, 0, 0, 0.88),
-        0 0 0 2px rgba(251, 191, 36, 0.22);
+        0 28px 75px rgba(0, 0, 0, 0.92),
+        0 0 0 2px rgba(251, 191, 36, 0.26);
     }
 
-    /* Striker Baseline Slider Bar */
     .slider-dock {
-      width: min(92vw, 480px);
-      background: rgba(26, 10, 6, 0.92);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      width: min(94vw, 520px);
+      background: rgba(26, 10, 6, 0.94);
+      border: 1px solid rgba(251, 191, 36, 0.38);
       border-radius: 999px;
       padding: 7px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
       z-index: 11;
     }
 
@@ -184,10 +181,9 @@
       background: radial-gradient(circle at 35% 35%, #ffffff, #38bdf8 55%, #0369a1 100%);
       border: 2px solid #fff;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
 
-    /* Overlays */
     .overlay {
       position: absolute;
       inset: 0;
@@ -386,12 +382,11 @@
       <input id="striker-slider" type="range" min="0" max="100" value="50" />
     </div>
 
-    <!-- Start / Homepage Overlay -->
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="chip">🏆 Royal Wood Tournament Board</div>
+        <div class="chip">🏆 Crisp HD Royal Tournament Board</div>
         <h1>CARROM APEX PRO</h1>
-        <p>Slide the striker along the baseline, pull back to aim, and follow <strong>Real Queen Cover Rules</strong> on a full-size tournament board!</p>
+        <p>Slide the striker along the baseline, pull back to aim, and follow <strong>Real Queen Cover Rules</strong> on a high-detail tournament board!</p>
 
         <div class="mode-bar">
           <button class="m-btn" id="mode-classic">CLASSIC</button>
@@ -413,7 +408,6 @@
       </div>
     </div>
 
-    <!-- Leaderboard Overlay -->
     <div class="overlay hidden" id="lb-screen">
       <div class="card">
         <div class="chip">👑 Club Champions</div>
@@ -424,7 +418,6 @@
       </div>
     </div>
 
-    <!-- End Screen -->
     <div class="overlay hidden" id="end-screen">
       <div class="card">
         <div class="chip" id="end-chip">TOURNAMENT RESULT</div>
@@ -447,16 +440,16 @@
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
   <script>
     (() => {
-      const SAVE_KEY = "carrom_royal_tournament_v2";
-      const LB_KEY = "carrom_royal_tournament_lb_v2";
+      const SAVE_KEY = "carrom_royal_tournament_v3";
+      const LB_KEY = "carrom_royal_tournament_lb_v3";
 
-      const SIZE = 720;
-      const FRAME = 52;
+      const SIZE = 800;
+      const FRAME = 58;
       const INNER_MIN = FRAME;
       const INNER_MAX = SIZE - FRAME;
-      const BASELINE_Y = SIZE - 144;
-      const BASELINE_MIN_X = 152;
-      const BASELINE_MAX_X = SIZE - 152;
+      const BASELINE_Y = SIZE - 160;
+      const BASELINE_MIN_X = 168;
+      const BASELINE_MAX_X = SIZE - 168;
 
       const DEFAULT_LB = [
         { name: "Vikram_Pro",   score: 780, mode: "EXTREME",  me: false },
@@ -474,7 +467,7 @@
       ];
 
       const canvas = document.getElementById("board");
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: false });
 
       const hudScore = document.getElementById("hud-score");
       const hudBest = document.getElementById("hud-best");
@@ -512,7 +505,6 @@
       const btnEndHome = document.getElementById("btn-end-home");
       const btnLbBack = document.getElementById("btn-lb-back");
 
-      // CrazyGames SDK wrapper
       const CG = {
         ready: false,
         active: false,
@@ -552,22 +544,21 @@
       };
       CG.init();
 
-      // Wood Grain Offscreen Texture
+      // Crisp High-Res Wood Grain Tile
       const woodPatternCanvas = document.createElement("canvas");
-      woodPatternCanvas.width = 256;
-      woodPatternCanvas.height = 256;
+      woodPatternCanvas.width = 512;
+      woodPatternCanvas.height = 512;
       const wctx = woodPatternCanvas.getContext("2d");
-      wctx.fillStyle = "#e6c796";
-      wctx.fillRect(0, 0, 256, 256);
-      for (let y = 0; y < 256; y += 2) {
-        const wave = Math.sin(y * 0.08) * 6;
-        wctx.fillStyle = y % 4 === 0 ? "rgba(168, 118, 56, 0.09)" : "rgba(255, 244, 222, 0.14)";
-        wctx.fillRect(0, y, 256, 1.5);
-        wctx.fillStyle = "rgba(138, 90, 38, 0.04)";
-        wctx.fillRect((y * 3 + wave) % 256, y, 48, 1);
+      wctx.fillStyle = "#ebd0a3";
+      wctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y += 2) {
+        const wave = Math.sin(y * 0.045) * 10;
+        wctx.fillStyle = y % 4 === 0 ? "rgba(161, 108, 46, 0.085)" : "rgba(255, 248, 232, 0.14)";
+        wctx.fillRect(0, y, 512, 1.4);
+        wctx.fillStyle = "rgba(125, 78, 28, 0.035)";
+        wctx.fillRect((y * 5 + wave + 512) % 512, y, 72, 1);
       }
 
-      // Audio Synth
       let actx = null;
       function sfx(freq, type = "triangle", dur = 0.065, vol = 0.08) {
         if (!state.sound) return;
@@ -589,7 +580,7 @@
 
       const state = {
         phase: "menu",
-        mode: "hard", // classic | hard | extreme
+        mode: "hard",
         score: 0,
         best: 0,
         shots: 16,
@@ -601,7 +592,7 @@
         pottedAnimations: [],
         coins: [],
         blockers: [],
-        striker: { x: SIZE / 2, y: BASELINE_Y, vx: 0, vy: 0, r: 21, mass: 2.35 },
+        striker: { x: SIZE / 2, y: BASELINE_Y, vx: 0, vy: 0, r: 23.5, mass: 2.35 },
         dragging: false,
         dragX: SIZE / 2,
         dragY: BASELINE_Y,
@@ -609,11 +600,11 @@
       };
 
       function getPocketRadius() {
-        return state.mode === "extreme" ? 25.5 : state.mode === "hard" ? 27 : 30;
+        return state.mode === "extreme" ? 28.5 : state.mode === "hard" ? 30 : 33.5;
       }
 
       function getPockets() {
-        const offset = INNER_MIN + 24;
+        const offset = INNER_MIN + 27;
         return [
           { x: offset, y: offset },
           { x: SIZE - offset, y: offset },
@@ -716,13 +707,11 @@
 
         const cx = SIZE / 2;
         const cy = SIZE / 2;
-        const r = 16;
+        const r = 18;
         const step = r * 2.06;
 
-        // Center Queen
         state.coins.push({ x: cx, y: cy, vx: 0, vy: 0, r, mass: 1, kind: "queen", pts: 50, active: true });
 
-        // Inner ring (6 coins)
         for (let i = 0; i < 6; i++) {
           const ang = (Math.PI / 3) * i - Math.PI / 2;
           state.coins.push({
@@ -735,7 +724,6 @@
           });
         }
 
-        // Outer ring (12 coins)
         for (let i = 0; i < 12; i++) {
           const ang = (Math.PI / 6) * i - Math.PI / 2;
           state.coins.push({
@@ -750,8 +738,8 @@
 
         if (state.mode === "extreme") {
           state.blockers = [
-            { x: cx - 142, y: cy - 45, r: 16, staticBody: true },
-            { x: cx + 142, y: cy - 45, r: 16, staticBody: true }
+            { x: cx - 158, y: cy - 50, r: 18, staticBody: true },
+            { x: cx + 158, y: cy - 50, r: 18, staticBody: true }
           ];
         }
 
@@ -762,12 +750,11 @@
         if (state.waitingTurnReset || state.dragging) return;
         const pct = Number(strikerSlider.value) / 100;
         let x = BASELINE_MIN_X + pct * (BASELINE_MAX_X - BASELINE_MIN_X);
-        // Avoid overlapping any coin on baseline
         for (const c of state.coins) {
           if (!c.active) continue;
           const d = Math.hypot(c.x - x, c.y - BASELINE_Y);
           if (d < c.r + state.striker.r + 3) {
-            x = Math.min(BASELINE_MAX_X, Math.max(BASELINE_MIN_X, c.x + (x >= c.x ? 44 : -44)));
+            x = Math.min(BASELINE_MAX_X, Math.max(BASELINE_MIN_X, c.x + (x >= c.x ? 48 : -48)));
           }
         }
         state.striker.x = x;
@@ -946,7 +933,6 @@
           }
         }
 
-        // Striker foul check
         const s = state.striker;
         for (const p of pockets) {
           if (Math.hypot(s.x - p.x, s.y - p.y) < pocketR - 2) {
@@ -1005,7 +991,6 @@
         checkPockets();
 
         if (state.waitingTurnReset && allStopped()) {
-          // Check Queen cover at turn end
           if (state.queenPendingCover && !state.queenPottedThisTurn && !state.coinCoveredThisTurn) {
             returnQueenToCenter();
           }
@@ -1028,7 +1013,6 @@
         }
       }
 
-      // Pointer Aiming
       function canvasCoords(cx, cy) {
         const rect = canvas.getBoundingClientRect();
         return {
@@ -1065,11 +1049,11 @@
 
         const dx = state.striker.x - state.dragX;
         const dy = state.striker.y - state.dragY;
-        const pull = Math.min(135, Math.hypot(dx, dy));
+        const pull = Math.min(150, Math.hypot(dx, dy));
         if (pull > 12) {
           const ang = Math.atan2(dy, dx);
-          const ratio = pull / 135;
-          const speed = ratio * (ratio > 0.85 ? 27.5 : 23.5);
+          const ratio = pull / 150;
+          const speed = ratio * (ratio > 0.85 ? 30 : 25.5);
           state.striker.vx = Math.cos(ang) * speed;
           state.striker.vy = Math.sin(ang) * speed;
           state.shots = Math.max(0, state.shots - 1);
@@ -1079,49 +1063,64 @@
         }
       });
 
-      // Realistic Carrom Board Renderer
+      // Crisp 3D-Beveled Goti Renderer
       function drawCoinDisc(x, y, r, kind, scale = 1) {
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(scale, scale);
 
-        // Drop shadow
-        ctx.fillStyle = "rgba(25, 10, 4, 0.35)";
+        // Ground contact shadow
+        ctx.fillStyle = "rgba(24, 9, 3, 0.38)";
         ctx.beginPath();
-        ctx.arc(2.5, 3.5, r, 0, Math.PI * 2);
+        ctx.arc(3, 4.5, r * 1.02, 0, Math.PI * 2);
         ctx.fill();
 
-        // Main body gradient
-        const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
-        if (kind === "queen") {
-          grad.addColorStop(0, "#fda4af");
-          grad.addColorStop(0.45, "#e11d48");
-          grad.addColorStop(1, "#881337");
-        } else if (kind === "white") {
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.65, "#f5e6c8");
-          grad.addColorStop(1, "#c29b61");
-        } else {
-          grad.addColorStop(0, "#52525b");
-          grad.addColorStop(0.55, "#18181b");
-          grad.addColorStop(1, "#09090b");
-        }
-
-        ctx.fillStyle = grad;
+        // Outer 3D rim
+        const rimGrad = ctx.createLinearGradient(-r, -r, r, r);
+        rimGrad.addColorStop(0, kind === "white" ? "#fff7e6" : kind === "queen" ? "#ff758f" : "#71717a");
+        rimGrad.addColorStop(1, kind === "white" ? "#9c6f33" : kind === "queen" ? "#5c0923" : "#09090b");
+        ctx.fillStyle = rimGrad;
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fill();
 
-        // Carved wooden concentric rings
-        ctx.strokeStyle = kind === "white" ? "rgba(146, 64, 14, 0.45)" : "rgba(251, 191, 36, 0.55)";
-        ctx.lineWidth = 1.4;
+        // Inner top face
+        const faceR = r * 0.88;
+        const faceGrad = ctx.createRadialGradient(-faceR * 0.32, -faceR * 0.32, faceR * 0.1, 0, 0, faceR);
+        if (kind === "queen") {
+          faceGrad.addColorStop(0, "#fecdd3");
+          faceGrad.addColorStop(0.42, "#e11d48");
+          faceGrad.addColorStop(1, "#881337");
+        } else if (kind === "white") {
+          faceGrad.addColorStop(0, "#ffffff");
+          faceGrad.addColorStop(0.62, "#f7e8cb");
+          faceGrad.addColorStop(1, "#be9558");
+        } else {
+          faceGrad.addColorStop(0, "#52525b");
+          faceGrad.addColorStop(0.55, "#18181b");
+          faceGrad.addColorStop(1, "#09090b");
+        }
+        ctx.fillStyle = faceGrad;
         ctx.beginPath();
-        ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+        ctx.arc(0, 0, faceR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp concentric grooves
+        ctx.strokeStyle = kind === "white" ? "rgba(120, 53, 15, 0.52)" : "rgba(251, 191, 36, 0.65)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, faceR * 0.66, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(0, 0, r * 0.38, 0, Math.PI * 2);
+        ctx.arc(0, 0, faceR * 0.32, 0, Math.PI * 2);
         ctx.stroke();
+
+        // Specular highlight dot
+        ctx.fillStyle = "rgba(255, 255, 255, 0.48)";
+        ctx.beginPath();
+        ctx.arc(-faceR * 0.34, -faceR * 0.34, faceR * 0.15, 0, Math.PI * 2);
+        ctx.fill();
 
         ctx.restore();
       }
@@ -1129,93 +1128,94 @@
       function drawBoard() {
         ctx.clearRect(0, 0, SIZE, SIZE);
 
-        // 1. Heavy Rosewood Outer Frame
+        // 1. Thick Rosewood Outer Frame
         const frameGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
-        frameGrad.addColorStop(0, "#4a190c");
-        frameGrad.addColorStop(0.5, "#2b0d06");
-        frameGrad.addColorStop(1, "#43150a");
+        frameGrad.addColorStop(0, "#521c0d");
+        frameGrad.addColorStop(0.5, "#2d0e06");
+        frameGrad.addColorStop(1, "#49170b");
         ctx.fillStyle = frameGrad;
         ctx.fillRect(0, 0, SIZE, SIZE);
 
-        // Brass Corner Brackets
-        ctx.fillStyle = "#d97706";
-        const bSize = 46;
+        // Metallic Brass Corner Plates
+        const brassGrad = ctx.createLinearGradient(0, 0, 52, 52);
+        brassGrad.addColorStop(0, "#fbbf24");
+        brassGrad.addColorStop(0.5, "#d97706");
+        brassGrad.addColorStop(1, "#92400e");
+        ctx.fillStyle = brassGrad;
+        const bSize = 52;
         ctx.fillRect(0, 0, bSize, bSize);
         ctx.fillRect(SIZE - bSize, 0, bSize, bSize);
         ctx.fillRect(0, SIZE - bSize, bSize, bSize);
         ctx.fillRect(SIZE - bSize, SIZE - bSize, bSize, bSize);
 
-        // Inner Rebound Cushion Trim
-        ctx.fillStyle = "#1c0904";
-        ctx.fillRect(FRAME - 6, FRAME - 6, SIZE - (FRAME - 6) * 2, SIZE - (FRAME - 6) * 2);
+        // Inner Cushion Bevel
+        ctx.fillStyle = "#190804";
+        ctx.fillRect(FRAME - 7, FRAME - 7, SIZE - (FRAME - 7) * 2, SIZE - (FRAME - 7) * 2);
 
-        // 2. Natural Plywood Playing Surface
+        // 2. Crisp Plywood Surface
         const pat = ctx.createPattern(woodPatternCanvas, "repeat");
-        ctx.fillStyle = pat || "#e6c796";
+        ctx.fillStyle = pat || "#ebd0a3";
         ctx.fillRect(INNER_MIN, INNER_MIN, INNER_MAX - INNER_MIN, INNER_MAX - INNER_MIN);
 
-        // Subtle inner edge shadow
-        ctx.strokeStyle = "rgba(69, 26, 3, 0.42)";
+        ctx.strokeStyle = "rgba(69, 26, 3, 0.46)";
         ctx.lineWidth = 5;
-        ctx.strokeRect(INNER_MIN + 2, INNER_MIN + 2, INNER_MAX - INNER_MIN - 4, INNER_MAX - INNER_MIN - 4);
+        ctx.strokeRect(INNER_MIN + 2.5, INNER_MIN + 2.5, INNER_MAX - INNER_MIN - 5, INNER_MAX - INNER_MIN - 5);
 
         const cx = SIZE / 2;
         const cy = SIZE / 2;
 
-        // 3. Intricate Center Mandala Rosette
+        // 3. Sharp Center Mandala Star
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.strokeStyle = "rgba(124, 45, 18, 0.55)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(124, 45, 18, 0.62)";
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.arc(0, 0, 96, 0, Math.PI * 2);
+        ctx.arc(0, 0, 108, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(0, 0, 88, 0, Math.PI * 2);
+        ctx.arc(0, 0, 99, 0, Math.PI * 2);
         ctx.stroke();
 
-        // 12-point star petals
         for (let i = 0; i < 12; i++) {
           const a = (Math.PI / 6) * i;
-          ctx.fillStyle = i % 2 === 0 ? "rgba(185, 28, 28, 0.35)" : "rgba(30, 27, 24, 0.25)";
+          ctx.fillStyle = i % 2 === 0 ? "rgba(185, 28, 28, 0.38)" : "rgba(28, 25, 23, 0.28)";
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(Math.cos(a - 0.14) * 58, Math.sin(a - 0.14) * 58);
-          ctx.lineTo(Math.cos(a) * 86, Math.sin(a) * 86);
-          ctx.lineTo(Math.cos(a + 0.14) * 58, Math.sin(a + 0.14) * 58);
+          ctx.lineTo(Math.cos(a - 0.14) * 65, Math.sin(a - 0.14) * 65);
+          ctx.lineTo(Math.cos(a) * 97, Math.sin(a) * 97);
+          ctx.lineTo(Math.cos(a + 0.14) * 65, Math.sin(a + 0.14) * 65);
           ctx.closePath();
           ctx.fill();
         }
 
-        // Center Queen circle
         ctx.fillStyle = "#b91c1c";
         ctx.beginPath();
-        ctx.arc(0, 0, 18, 0, Math.PI * 2);
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#fde68a";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.2;
         ctx.stroke();
         ctx.restore();
 
-        // 4. Four Tournament Double Baselines & End Circles
+        // 4. Four Double Baselines & End Circles
         const drawBaseline = (x1, y1, x2, y2, nx, ny) => {
-          ctx.strokeStyle = "rgba(28, 25, 23, 0.72)";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = "rgba(28, 25, 23, 0.78)";
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
-          ctx.moveTo(x1 - nx * 12, y1 - ny * 12);
-          ctx.lineTo(x2 - nx * 12, y2 - ny * 12);
-          ctx.moveTo(x1 + nx * 12, y1 + ny * 12);
-          ctx.lineTo(x2 + nx * 12, y2 + ny * 12);
+          ctx.moveTo(x1 - nx * 13, y1 - ny * 13);
+          ctx.lineTo(x2 - nx * 13, y2 - ny * 13);
+          ctx.moveTo(x1 + nx * 13, y1 + ny * 13);
+          ctx.lineTo(x2 + nx * 13, y2 + ny * 13);
           ctx.stroke();
 
           for (const [ex, ey] of [[x1, y1], [x2, y2]]) {
             ctx.fillStyle = "#dc2626";
             ctx.beginPath();
-            ctx.arc(ex, ey, 13, 0, Math.PI * 2);
+            ctx.arc(ex, ey, 14.5, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = "#1c1917";
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.2;
             ctx.stroke();
           }
         };
@@ -1225,14 +1225,14 @@
         drawBaseline(SIZE - BASELINE_Y, BASELINE_MIN_X, SIZE - BASELINE_Y, BASELINE_MAX_X, 1, 0);
         drawBaseline(BASELINE_Y, BASELINE_MIN_X, BASELINE_Y, BASELINE_MAX_X, 1, 0);
 
-        // 5. Four Diagonal Foul Arrows pointing to pockets
-        ctx.strokeStyle = "rgba(28, 25, 23, 0.65)";
-        ctx.lineWidth = 2.2;
+        // 5. Four Foul Arrows
+        ctx.strokeStyle = "rgba(28, 25, 23, 0.7)";
+        ctx.lineWidth = 2.4;
         const arrows = [
-          [215, 215, 108, 108],
-          [SIZE - 215, 215, SIZE - 108, 108],
-          [215, SIZE - 215, 108, SIZE - 108],
-          [SIZE - 215, SIZE - 215, SIZE - 108, SIZE - 108]
+          [238, 238, 120, 120],
+          [SIZE - 238, 238, SIZE - 120, 120],
+          [238, SIZE - 238, 120, SIZE - 120],
+          [SIZE - 238, SIZE - 238, SIZE - 120, SIZE - 120]
         ];
         for (const [sx, sy, ex, ey] of arrows) {
           ctx.beginPath();
@@ -1241,65 +1241,63 @@
           ctx.stroke();
         }
 
-        // 6. Four Corner Pockets with Leather Rim
+        // 6. Four Corner Pockets
         const pocketR = getPocketRadius();
         for (const p of getPockets()) {
           ctx.fillStyle = "#5c2412";
           ctx.beginPath();
-          ctx.arc(p.x, p.y, pocketR + 4, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, pocketR + 4.5, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = "#090402";
+          ctx.fillStyle = "#080302";
           ctx.beginPath();
           ctx.arc(p.x, p.y, pocketR, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Extreme Mode Brass Bumpers
+        // Extreme Bumpers
         for (const blk of state.blockers) {
           ctx.fillStyle = "#78350f";
           ctx.beginPath();
           ctx.arc(blk.x, blk.y, blk.r, 0, Math.PI * 2);
           ctx.fill();
           ctx.strokeStyle = "#fbbf24";
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 3.2;
           ctx.stroke();
         }
 
-        // Potted shrinking coins animation
+        // Potted animations
         for (const a of state.pottedAnimations) {
           drawCoinDisc(a.x, a.y, a.r, a.kind, Math.max(0.1, a.t));
         }
 
-        // Active Coins
+        // Coins
         for (const c of state.coins) {
           if (!c.active) continue;
           drawCoinDisc(c.x, c.y, c.r, c.kind, 1);
         }
 
-        // Aim & Power Guide
+        // Aim Guide
         if (state.dragging && state.phase === "playing") {
           const dx = state.striker.x - state.dragX;
           const dy = state.striker.y - state.dragY;
           const dist = Math.hypot(dx, dy);
           if (dist > 10) {
-            const pull = Math.min(135, dist);
-            const ratio = pull / 135;
+            const pull = Math.min(150, dist);
+            const ratio = pull / 150;
             const ang = Math.atan2(dy, dx);
-            const len = 70 + ratio * 190;
+            const len = 80 + ratio * 210;
 
-            // Pull ring around striker
             ctx.strokeStyle = ratio > 0.85 ? "#ef4444" : "#0284c7";
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 3.2;
             ctx.beginPath();
-            ctx.arc(state.striker.x, state.striker.y, state.striker.r + 6 + ratio * 10, 0, Math.PI * 2);
+            ctx.arc(state.striker.x, state.striker.y, state.striker.r + 7 + ratio * 11, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Trajectory line
             ctx.save();
-            ctx.setLineDash([7, 7]);
+            ctx.setLineDash([8, 8]);
             ctx.strokeStyle = ratio > 0.85 ? "#dc2626" : "#0369a1";
-            ctx.lineWidth = 3.2;
+            ctx.lineWidth = 3.5;
             ctx.beginPath();
             ctx.moveTo(state.striker.x, state.striker.y);
             ctx.lineTo(state.striker.x + Math.cos(ang) * len, state.striker.y + Math.sin(ang) * len);
@@ -1308,18 +1306,18 @@
           }
         }
 
-        // Striker (Ivory & Blue Tournament Striker)
+        // 3D Striker
         if (state.striker.x > 0 && state.striker.y > 0) {
           const s = state.striker;
           ctx.save();
           ctx.translate(s.x, s.y);
 
-          ctx.fillStyle = "rgba(25, 10, 4, 0.38)";
+          ctx.fillStyle = "rgba(24, 9, 3, 0.42)";
           ctx.beginPath();
-          ctx.arc(3, 4, s.r, 0, Math.PI * 2);
+          ctx.arc(3.5, 5, s.r * 1.02, 0, Math.PI * 2);
           ctx.fill();
 
-          const sg = ctx.createRadialGradient(-s.r * 0.3, -s.r * 0.3, 2, 0, 0, s.r);
+          const sg = ctx.createRadialGradient(-s.r * 0.34, -s.r * 0.34, 2, 0, 0, s.r);
           sg.addColorStop(0, "#ffffff");
           sg.addColorStop(0.55, "#e0f2fe");
           sg.addColorStop(1, "#0284c7");
@@ -1329,13 +1327,13 @@
           ctx.fill();
 
           ctx.strokeStyle = "#0369a1";
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.6;
           ctx.stroke();
 
           ctx.strokeStyle = "#f59e0b";
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
-          ctx.arc(0, 0, s.r * 0.52, 0, Math.PI * 2);
+          ctx.arc(0, 0, s.r * 0.54, 0, Math.PI * 2);
           ctx.stroke();
 
           ctx.restore();
@@ -1343,10 +1341,10 @@
       }
 
       function fitBoard() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const availW = window.innerWidth - 18;
-        const availH = window.innerHeight - 106;
-        const side = Math.max(270, Math.min(availW, availH, 620));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const availW = window.innerWidth - 16;
+        const availH = window.innerHeight - 108;
+        const side = Math.max(280, Math.min(availW, availH, 660));
         canvas.style.width = side + "px";
         canvas.style.height = side + "px";
         canvas.width = Math.round(side * dpr);
@@ -1360,53 +1358,4 @@
 
       btnStart.addEventListener("click", startGame);
       btnAgain.addEventListener("click", startGame);
-      btnRestart.addEventListener("click", startGame);
-
-      function openLB() {
-        renderLB();
-        lbScreen.classList.remove("hidden");
-      }
-      btnLb.addEventListener("click", openLB);
-      btnOpenLb.addEventListener("click", openLB);
-      btnEndLb.addEventListener("click", openLB);
-      btnLbBack.addEventListener("click", () => lbScreen.classList.add("hidden"));
-
-      btnHome.addEventListener("click", () => {
-        state.phase = "menu";
-        CG.stop();
-        endScreen.classList.add("hidden");
-        startScreen.classList.remove("hidden");
-        syncUI();
-      });
-
-      btnEndHome.addEventListener("click", () => {
-        state.phase = "menu";
-        CG.stop();
-        endScreen.classList.add("hidden");
-        startScreen.classList.remove("hidden");
-        syncUI();
-      });
-
-      function toggleSound() {
-        state.sound = !state.sound;
-        saveData();
-        syncUI();
-      }
-      btnSound.addEventListener("click", toggleSound);
-      btnToggleSnd.addEventListener("click", toggleSound);
-
-      window.addEventListener("resize", fitBoard);
-      fitBoard();
-      loadSave();
-      setupRack();
-
-      function loop() {
-        stepPhysics();
-        drawBoard();
-        requestAnimationFrame(loop);
-      }
-      loop();
-    })();
-  </script>
-</body>
-</html>
+      btnRestart.addEventListener("click", startGame
