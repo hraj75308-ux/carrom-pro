@@ -30,7 +30,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at top, #4b220e 0%, #1d0d06 65%, #0d0603 100%);
+      background: radial-gradient(circle at top, #5d2b12 0%, #241006 68%, #0e0603 100%);
       color: var(--text-main);
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
@@ -49,7 +49,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 12px;
+      padding: 6px 12px;
       background: linear-gradient(180deg, rgba(44, 20, 9, 0.94), rgba(22, 10, 4, 0.78));
       border-bottom: 1px solid rgba(245, 188, 69, 0.25);
       z-index: 10;
@@ -62,13 +62,13 @@
     }
 
     .round-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1.5px solid rgba(245, 188, 69, 0.65);
       background: linear-gradient(180deg, #5b2c13, #2c1408);
       color: var(--gold-light);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -77,8 +77,8 @@
     }
 
     .pill-stat {
-      height: 30px;
-      min-width: 78px;
+      height: 28px;
+      min-width: 74px;
       padding: 0 9px;
       border-radius: 999px;
       background: rgba(16, 7, 3, 0.88);
@@ -93,8 +93,8 @@
     }
 
     .mini-plus {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: none;
       background: #43aa8b;
@@ -430,12 +430,13 @@
     .vs-p2 { background: linear-gradient(90deg, #2b9348, #1b6b32); }
     .vs-bot { background: linear-gradient(90deg, #c1121f, #780000); }
 
-    /* PLAY SCREEN */
+    /* PLAY SCREEN WITH TOP & BOTTOM WOODEN STRIKER SLIDER BARS */
     #screen-play {
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding: 4px 10px 6px;
+      background: radial-gradient(circle at center, #7b431f 0%, #3d1d0b 75%, #1f0d04 100%);
     }
 
     .players-strip {
@@ -454,18 +455,18 @@
       background: rgba(24, 11, 5, 0.92);
       border: 1.5px solid rgba(245, 188, 69, 0.55);
       border-radius: 12px;
-      padding: 4px 10px;
-      min-width: 128px;
+      padding: 3px 10px;
+      min-width: 120px;
     }
 
     .player-badge-card.active {
       border-color: #64dfdf;
-      box-shadow: 0 0 10px rgba(100, 223, 223, 0.4);
+      box-shadow: 0 0 10px rgba(100, 223, 223, 0.45);
     }
 
     .avatar-box {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       overflow: hidden;
       border: 1.5px solid var(--gold);
@@ -487,7 +488,7 @@
     }
 
     .player-name {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
       color: var(--gold-light);
     }
@@ -502,25 +503,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-    }
-
-    .hud-sub {
-      width: 100%;
-      max-width: 720px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 3px;
     }
 
     .hud-pill {
       background: rgba(24, 11, 5, 0.92);
       border: 1.5px solid rgba(245, 188, 69, 0.55);
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11px;
+      padding: 2px 10px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--gold-light);
       display: inline-flex;
@@ -528,22 +519,59 @@
       gap: 5px;
     }
 
-    .aim-row {
-      width: 100%;
-      max-width: 480px;
+    /* Wooden Slider Pill Bars (Top & Bottom like screenshot) */
+    .wood-slider-bar {
+      width: 240px;
+      max-width: 68vw;
+      height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #9a633b 0%, #583118 55%, #381d0c 100%);
+      border: 2px solid #3c1e0c;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65), 0 4px 10px rgba(0, 0, 0, 0.5);
+      padding: 0 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--gold-light);
+      justify-content: center;
+      position: relative;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    #slideRange {
-      flex: 1;
-      height: 16px;
-      accent-color: #f5bc45;
+    .wood-slider-bar.inactive-bar {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .wood-slider-bar input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(25, 11, 4, 0.65);
+      outline: none;
       cursor: pointer;
+    }
+
+    .wood-slider-bar input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f5e6cc 60%, #c89d66 100%);
+      border: 2px solid #f5bc45;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      cursor: grab;
+    }
+
+    .wood-slider-bar input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f5e6cc 60%, #c89d66 100%);
+      border: 2px solid #f5bc45;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      cursor: grab;
     }
 
     .board-holder {
@@ -553,14 +581,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 2px 0;
     }
 
     canvas#gameCanvas {
       max-width: 100%;
       max-height: 100%;
-      border-radius: 18px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
       touch-action: none;
+    }
+
+    .play-footer-tools {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
     }
 
     /* ARENAS & STRIKER SCREEN */
@@ -823,22 +861,25 @@
         </div>
       </div>
 
-      <div class="hud-sub">
-        <div class="hud-pill" id="turnHud">TURN: YOU</div>
-        <div class="hud-pill" id="modeHud">MODE: CARROM</div>
-        <div class="hud-pill">🪙 <span id="hudCoins">1500</span></div>
-        <button class="round-btn" style="width:28px;height:28px;font-size:12px;" id="restartBtn" title="Restart">↻</button>
-        <button class="round-btn" style="width:28px;height:28px;font-size:12px;" id="homeBackBtn" title="Home">🏠</button>
+      <!-- Top Player 2 / AI Wooden Slider Bar -->
+      <div class="wood-slider-bar inactive-bar" id="topSliderBar">
+        <input type="range" id="slideRangeTop" min="0" max="100" value="50" />
       </div>
 
-      <div class="aim-row">
-        <span>SLIDE</span>
-        <input type="range" id="slideRange" min="0" max="100" value="50" />
-        <span>AIM</span>
-      </div>
-
+      <!-- Carrom Board Canvas -->
       <div class="board-holder">
         <canvas id="gameCanvas" width="600" height="600"></canvas>
+      </div>
+
+      <!-- Bottom Player 1 Wooden Slider Bar -->
+      <div class="wood-slider-bar" id="bottomSliderBar">
+        <input type="range" id="slideRangeBottom" min="0" max="100" value="50" />
+      </div>
+
+      <div class="play-footer-tools">
+        <button class="round-btn" style="width:30px;height:30px;font-size:13px;" id="homeBackBtn" title="Back Home">←</button>
+        <div class="hud-pill" id="turnHud">You go first! Drag striker to aim & shoot.</div>
+        <button class="round-btn" style="width:30px;height:30px;font-size:13px;" id="restartBtn" title="Restart">↻</button>
       </div>
     </section>
 
@@ -949,7 +990,6 @@
         }
       };
 
-      // SVG Data-URI Helpers for User Photo, AI Avatar & Monument Banners
       function svgData(svgText) {
         return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgText.trim())}`;
       }
@@ -977,7 +1017,6 @@
       function makeMonumentArt(kind, label) {
         let shape = "";
         if (kind === "lal_qila") {
-          // Red Fort (Lal Qila) silhouette
           shape = `
             <rect x="25" y="48" width="190" height="44" rx="3" fill="#b8291a"/>
             <path d="M96 48 Q120 18 144 48 Z" fill="#d93829"/>
@@ -1035,16 +1074,16 @@
       ];
 
       const ARENAS = [
-        { id: "lal_qila", name: "IN DELHI • LAL QILA", frame: "#6d2112", trim: "#eab308", board: "#f4e1b9", line: "#8c2d19", cost: 0 },
-        { id: "taj",      name: "IN AGRA • TAJ",       frame: "#48352b", trim: "#f5bc45", board: "#f5ebd3", line: "#2b6cb0", cost: 400 },
-        { id: "eiffel",   name: "IN PARIS • EIFFEL",   frame: "#3b261d", trim: "#f5bc45", board: "#efe0c2", line: "#4a5568", cost: 700 },
-        { id: "burj",     name: "IN DUBAI • BURJ",     frame: "#543314", trim: "#ffd166", board: "#f4e3c0", line: "#b7791f", cost: 1000 }
+        { id: "lal_qila", name: "IN DELHI • LAL QILA", frame: "#7b431d", trim: "#ff8c1a", boardLight: "#edd0a6", boardDark: "#c79a63", line: "#78350f", cost: 0 },
+        { id: "taj",      name: "IN AGRA • TAJ",       frame: "#5c4333", trim: "#f5bc45", boardLight: "#f6ebd4", boardDark: "#d8be92", line: "#1e40af", cost: 400 },
+        { id: "eiffel",   name: "IN PARIS • EIFFEL",   frame: "#4a2c1d", trim: "#f5bc45", boardLight: "#efe0c2", boardDark: "#c9a87c", line: "#374151", cost: 700 },
+        { id: "burj",     name: "IN DUBAI • BURJ",     frame: "#633915", trim: "#ffd166", boardLight: "#f4e3c0", boardDark: "#cfa05c", line: "#92400e", cost: 1000 }
       ];
 
       const STRIKERS = [
-        { id: "classic", name: "Classic Striker", power: 1.0,  r: 19, color: "#e09f3e", ring: "#fff8dc", cost: 0 },
-        { id: "ruby",    name: "Ruby Striker",    power: 1.12, r: 20, color: "#c9184a", ring: "#ffb3c1", cost: 500 },
-        { id: "gold",    name: "Royal Gold",      power: 1.22, r: 20.5, color: "#f5bc45", ring: "#fff3b0", cost: 950 },
+        { id: "classic", name: "Classic Striker", power: 1.0,  r: 19, color: "#fff5e4", ring: "#e09f3e", cost: 0 },
+        { id: "ruby",    name: "Ruby Striker",    power: 1.12, r: 20, color: "#d90429", ring: "#ffd166", cost: 500 },
+        { id: "gold",    name: "Royal Gold",      power: 1.22, r: 20.5, color: "#f5bc45", ring: "#ffffff", cost: 950 },
         { id: "emerald", name: "Emerald Striker", power: 1.18, r: 20, color: "#2b9348", ring: "#b7e4c7", cost: 750 }
       ];
 
@@ -1076,13 +1115,13 @@
       };
 
       const SIZE = 600;
-      const PAD = 48;
+      const PAD = 42;
       const MIN_B = PAD;
       const MAX_B = SIZE - PAD;
       const MID = SIZE / 2;
-      const HOLE_R = 24;
+      const HOLE_R = 25;
       const DISC_R = 13.5;
-      const BASE_OFF = 98;
+      const BASE_OFF = 94;
 
       const HOLES = [
         { x: MIN_B + 22, y: MIN_B + 22 },
@@ -1097,6 +1136,10 @@
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
       const toastEl = document.getElementById("toast");
+      const topSliderBar = document.getElementById("topSliderBar");
+      const bottomSliderBar = document.getElementById("bottomSliderBar");
+      const slideRangeTop = document.getElementById("slideRangeTop");
+      const slideRangeBottom = document.getElementById("slideRangeBottom");
       let toastTimer = null;
 
       function showToast(msg, ms = 1400) {
@@ -1106,19 +1149,39 @@
         toastTimer = setTimeout(() => toastEl.classList.remove("show"), ms);
       }
 
+      function syncSliders() {
+        const minX = MIN_B + 90;
+        const maxX = MAX_B - 90;
+        const pct = Math.max(0, Math.min(100, Math.round(((striker.x - minX) / (maxX - minX)) * 100)));
+        slideRangeBottom.value = pct;
+        slideRangeTop.value = pct;
+
+        const p1Active = state.phase === "aim" && state.turn === "p1";
+        const p2Active = state.phase === "aim" && state.turn === "p2" && state.mode.twoP;
+        bottomSliderBar.classList.toggle("inactive-bar", !p1Active);
+        topSliderBar.classList.toggle("inactive-bar", !p2Active);
+      }
+
       function syncUI() {
         const ar = ARENAS.find(a => a.id === state.arenaId) || ARENAS[0];
         document.getElementById("coinsText").textContent = state.coins;
         document.getElementById("gemsText").textContent = state.gems;
-        document.getElementById("hudCoins").textContent = state.coins;
         document.getElementById("stageCoinsText").textContent = state.coins;
         document.getElementById("giftBadge").textContent = state.gifts;
         document.getElementById("p1Pts").textContent = state.p1;
         document.getElementById("p2Pts").textContent = state.p2;
         document.getElementById("p2Name").textContent = state.mode.twoP ? "PLAYER 2" : "AI BOT";
-        document.getElementById("turnHud").textContent = `TURN: ${state.turn === "p1" ? "YOU" : (state.mode.twoP ? "P2" : "AI BOT")}`;
-        document.getElementById("modeHud").textContent = `MODE: ${state.mode.name.toUpperCase()}`;
         document.getElementById("arenaHud").textContent = ar.name;
+
+        if (state.phase === "aim") {
+          document.getElementById("turnHud").textContent = state.turn === "p1"
+            ? "Your turn! Slide & drag striker to aim."
+            : (state.mode.twoP ? "Player 2 turn! Slide & aim." : "AI Bot thinking...");
+        } else if (state.phase === "ai") {
+          document.getElementById("turnHud").textContent = "AI Bot aiming...";
+        } else if (state.phase === "moving") {
+          document.getElementById("turnHud").textContent = "Shot in progress...";
+        }
 
         let qText = "● QUEEN: ON BOARD";
         if (!state.mode.hasQueen) qText = "● NO QUEEN";
@@ -1128,6 +1191,7 @@
 
         document.getElementById("p1Card").classList.toggle("active", state.turn === "p1");
         document.getElementById("p2Card").classList.toggle("active", state.turn === "p2");
+        syncSliders();
       }
 
       function openScreen(id) {
@@ -1182,7 +1246,7 @@
         striker.alive = true;
         striker.x = MID;
         striker.y = state.turn === "p1" ? (MAX_B - BASE_OFF) : (MIN_B + BASE_OFF);
-        document.getElementById("slideRange").value = 50;
+        syncSliders();
       }
 
       function startMode(modeObj) {
@@ -1305,10 +1369,11 @@
         const list = pool.length ? pool : discs.filter(d => !d.out);
         if (!list.length) return;
 
-        const minX = MIN_B + 94;
-        const maxX = MAX_B - 94;
+        const minX = MIN_B + 90;
+        const maxX = MAX_B - 90;
         striker.x = minX + Math.random() * (maxX - minX);
         striker.y = MIN_B + BASE_OFF;
+        syncSliders();
 
         const target = list[Math.floor(Math.random() * list.length)];
         const hole = HOLES[Math.floor(Math.random() * HOLES.length)];
@@ -1414,142 +1479,206 @@
         // Outer carved wooden frame
         const frameGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
         frameGrad.addColorStop(0, ar.frame);
-        frameGrad.addColorStop(0.5, "#3e140a");
-        frameGrad.addColorStop(1, "#1d0a04");
+        frameGrad.addColorStop(0.5, "#3a1b0b");
+        frameGrad.addColorStop(1, "#1e0d05");
         ctx.fillStyle = frameGrad;
         ctx.beginPath();
-        ctx.roundRect(0, 0, SIZE, SIZE, 22);
+        ctx.roundRect(0, 0, SIZE, SIZE, 26);
         ctx.fill();
 
-        // Brass/gold inlay border
-        ctx.strokeStyle = ar.trim;
-        ctx.lineWidth = 3;
+        // Orange/Gold corner bumpers (matching reference screenshot)
+        ctx.save();
         ctx.beginPath();
-        ctx.roundRect(8, 8, SIZE - 16, SIZE - 16, 17);
-        ctx.stroke();
+        ctx.roundRect(0, 0, SIZE, SIZE, 26);
+        ctx.clip();
+        ctx.fillStyle = ar.trim;
+        const bSize = 72;
+        ctx.fillRect(0, 0, bSize, bSize);
+        ctx.fillRect(SIZE - bSize, 0, bSize, bSize);
+        ctx.fillRect(0, SIZE - bSize, bSize, bSize);
+        ctx.fillRect(SIZE - bSize, SIZE - bSize, bSize, bSize);
+        ctx.restore();
 
-        // Playing board surface with subtle radial sheen
-        const surfGrad = ctx.createRadialGradient(MID, MID, 40, MID, MID, 320);
-        surfGrad.addColorStop(0, "#fff2d6");
-        surfGrad.addColorStop(1, ar.board);
+        // Inner dark wooden bevel around playing field
+        ctx.fillStyle = "#2b1307";
+        ctx.beginPath();
+        ctx.roundRect(MIN_B - 6, MIN_B - 6, (MAX_B - MIN_B) + 12, (MAX_B - MIN_B) + 12, 16);
+        ctx.fill();
+
+        // Warm wood playing surface
+        const surfGrad = ctx.createRadialGradient(MID, MID, 30, MID, MID, 330);
+        surfGrad.addColorStop(0, ar.boardLight);
+        surfGrad.addColorStop(1, ar.boardDark);
         ctx.fillStyle = surfGrad;
         ctx.beginPath();
-        ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 12);
+        ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 13);
         ctx.fill();
 
-        // Inner board rim
-        ctx.strokeStyle = "rgba(70, 32, 12, 0.45)";
+        // Subtle horizontal wood grain streaks
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 13);
+        ctx.clip();
+        ctx.fillStyle = "rgba(92, 48, 18, 0.045)";
+        for (let gy = MIN_B + 12; gy < MAX_B; gy += 16) {
+          ctx.fillRect(MIN_B, gy, MAX_B - MIN_B, 3);
+        }
+        ctx.restore();
+
+        // Center mandala rings
+        ctx.strokeStyle = "rgba(105, 52, 18, 0.58)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(MIN_B + 3, MIN_B + 3, (MAX_B - MIN_B) - 6, (MAX_B - MIN_B) - 6, 10);
+        ctx.arc(MID, MID, 76, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Center mandala & rings
-        ctx.strokeStyle = ar.line;
-        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.arc(MID, MID, 74, 0, Math.PI * 2);
+        ctx.arc(MID, MID, 22, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.strokeStyle = "rgba(140, 45, 25, 0.45)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(MID, MID, 20, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Four corner diagonal arrows/lines
-        const corners = [
-          [MIN_B + 52, MIN_B + 52, MIN_B + 115, MIN_B + 115],
-          [MAX_B - 52, MIN_B + 52, MAX_B - 115, MIN_B + 115],
-          [MIN_B + 52, MAX_B - 52, MIN_B + 115, MAX_B - 115],
-          [MAX_B - 52, MAX_B - 52, MAX_B - 115, MAX_B - 115]
+        // 4 Side Baselines (Top, Bottom, Left, Right like standard board)
+        const bMin = MIN_B + 90;
+        const bMax = MAX_B - 90;
+        const bPositions = [
+          { x1: bMin, y1: MIN_B + BASE_OFF, x2: bMax, y2: MIN_B + BASE_OFF, horizontal: true },
+          { x1: bMin, y1: MAX_B - BASE_OFF, x2: bMax, y2: MAX_B - BASE_OFF, horizontal: true },
+          { x1: MIN_B + BASE_OFF, y1: bMin, x2: MIN_B + BASE_OFF, y2: bMax, horizontal: false },
+          { x1: MAX_B - BASE_OFF, y1: bMin, x2: MAX_B - BASE_OFF, y2: bMax, horizontal: false }
         ];
-        ctx.strokeStyle = "rgba(120, 45, 20, 0.45)";
-        ctx.lineWidth = 1.6;
-        for (const [x1, y1, x2, y2] of corners) {
+
+        for (const b of bPositions) {
+          ctx.strokeStyle = "rgba(88, 42, 14, 0.65)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          if (b.horizontal) {
+            ctx.moveTo(b.x1, b.y1 - 6); ctx.lineTo(b.x2, b.y2 - 6);
+            ctx.moveTo(b.x1, b.y1 + 6); ctx.lineTo(b.x2, b.y2 + 6);
+          } else {
+            ctx.moveTo(b.x1 - 6, b.y1); ctx.lineTo(b.x2 - 6, b.y2);
+            ctx.moveTo(b.x1 + 6, b.y1); ctx.lineTo(b.x2 + 6, b.y2);
+          }
+          ctx.stroke();
+
+          // Orange end-circles
+          [[b.x1, b.y1], [b.x2, b.y2]].forEach(([cx, cy]) => {
+            ctx.fillStyle = "#e07a16";
+            ctx.beginPath();
+            ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#5c2d0c";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          });
+        }
+
+        // Diagonal corner lines
+        const diags = [
+          [MIN_B + 48, MIN_B + 48, MIN_B + 114, MIN_B + 114],
+          [MAX_B - 48, MIN_B + 48, MAX_B - 114, MIN_B + 114],
+          [MIN_B + 48, MAX_B - 48, MIN_B + 114, MAX_B - 114],
+          [MAX_B - 48, MAX_B - 48, MAX_B - 114, MAX_B - 114]
+        ];
+        ctx.strokeStyle = "rgba(88, 42, 14, 0.45)";
+        ctx.lineWidth = 1.5;
+        for (const [x1, y1, x2, y2] of diags) {
           ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.lineTo(x2, y2);
           ctx.stroke();
         }
 
-        // Top & bottom baselines with end circles
-        [MIN_B + BASE_OFF, MAX_B - BASE_OFF].forEach((y, idx) => {
-          ctx.strokeStyle = "rgba(65,30,12,0.78)";
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(MIN_B + 88, y - 5); ctx.lineTo(MAX_B - 88, y - 5);
-          ctx.moveTo(MIN_B + 88, y + 5); ctx.lineTo(MAX_B - 88, y + 5);
-          ctx.stroke();
-
-          [MIN_B + 88, MAX_B - 88].forEach(px => {
-            ctx.fillStyle = idx === 0 ? "#c1121f" : "#2b9348";
-            ctx.beginPath();
-            ctx.arc(px, y, 6.5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = "#fff";
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
-          });
-        });
-
-        // 4 Pockets
+        // 4 Deep Pockets
         for (const h of HOLES) {
-          const pGrad = ctx.createRadialGradient(h.x - 4, h.y - 4, 3, h.x, h.y, HOLE_R);
-          pGrad.addColorStop(0, "#2d1a10");
-          pGrad.addColorStop(1, "#090402");
+          const pGrad = ctx.createRadialGradient(h.x - 4, h.y - 4, 2, h.x, h.y, HOLE_R);
+          pGrad.addColorStop(0, "#24130a");
+          pGrad.addColorStop(1, "#070301");
           ctx.fillStyle = pGrad;
           ctx.beginPath();
           ctx.arc(h.x, h.y, HOLE_R, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = ar.trim;
-          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = "#3a1c0b";
+          ctx.lineWidth = 2;
           ctx.stroke();
         }
 
-        // 19 Coins
+        // 19 Coins with 3D rim shading
         for (const d of discs) {
           if (d.out) continue;
-          ctx.fillStyle = d.type === "white" ? "#fffdf7" : d.type === "black" ? "#23272e" : "#d62828";
+          ctx.save();
+          ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+          ctx.shadowBlur = 4;
+          ctx.shadowOffsetY = 2;
+          ctx.fillStyle = d.type === "white" ? "#fffcf5" : d.type === "black" ? "#212529" : "#d90429";
           ctx.beginPath();
           ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = d.type === "white" ? "#9c7a4c" : "#ffd166";
-          ctx.lineWidth = 1.5;
+          ctx.restore();
+
+          ctx.strokeStyle = d.type === "white" ? "#b08968" : "#ffd166";
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r * 0.58, 0, Math.PI * 2);
+          ctx.arc(d.x, d.y, d.r * 0.62, 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        // Aim guide & Striker
+        // Nishana (Aiming & Power Ring + Dotted Line) & Striker
         if (striker.alive) {
           if (state.dragging && state.pStart && state.pNow && state.phase === "aim") {
             const dx = state.pStart.x - state.pNow.x;
             const dy = state.pStart.y - state.pNow.y;
-            const pull = Math.min(130, Math.hypot(dx, dy));
+            const pull = Math.min(135, Math.hypot(dx, dy));
             if (pull > 8) {
               const ang = Math.atan2(dy, dx);
+              const aimLen = pull * 2.2;
+              const endX = striker.x + Math.cos(ang) * aimLen;
+              const endY = striker.y + Math.sin(ang) * aimLen;
+
               ctx.save();
-              ctx.strokeStyle = "#ffe79c";
+              // Power aura ring around striker
+              ctx.strokeStyle = "rgba(255, 214, 102, 0.85)";
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.arc(striker.x, striker.y, striker.r + 6 + (pull / 135) * 14, 0, Math.PI * 2);
+              ctx.stroke();
+
+              // Aim line
+              ctx.strokeStyle = "#fff3b0";
               ctx.lineWidth = 3;
-              ctx.setLineDash([6, 6]);
+              ctx.setLineDash([7, 6]);
               ctx.beginPath();
               ctx.moveTo(striker.x, striker.y);
-              ctx.lineTo(striker.x + Math.cos(ang) * pull * 1.8, striker.y + Math.sin(ang) * pull * 1.8);
+              ctx.lineTo(endX, endY);
               ctx.stroke();
+
+              // Target crosshair dot
+              ctx.setLineDash([]);
+              ctx.fillStyle = "#ff5400";
+              ctx.beginPath();
+              ctx.arc(endX, endY, 5.5, 0, Math.PI * 2);
+              ctx.fill();
               ctx.restore();
             }
           }
+
           const st = STRIKERS.find(s => s.id === state.strikerId) || STRIKERS[0];
+          ctx.save();
+          ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+          ctx.shadowBlur = 6;
+          ctx.shadowOffsetY = 2;
           ctx.fillStyle = st.color;
           ctx.beginPath();
           ctx.arc(striker.x, striker.y, striker.r, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
+
           ctx.strokeStyle = st.ring;
-          ctx.lineWidth = 2.4;
-          ctx.stroke();
+          ctx.lineWidth = 2.6;
           ctx.beginPath();
-          ctx.arc(striker.x, striker.y, striker.r * 0.45, 0, Math.PI * 2);
+          ctx.arc(striker.x, striker.y, striker.r - 1.5, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(striker.x, striker.y, striker.r * 0.48, 0, Math.PI * 2);
           ctx.stroke();
         }
       }
@@ -1576,30 +1705,36 @@
         return true;
       }
 
-      document.getElementById("slideRange").addEventListener("input", ev => {
+      function moveStrikerBySlider(pctVal) {
         if (!canControl()) return;
-        const minX = MIN_B + 94;
-        const maxX = MAX_B - 94;
-        const nx = minX + (Number(ev.target.value) / 100) * (maxX - minX);
+        const minX = MIN_B + 90;
+        const maxX = MAX_B - 90;
+        const nx = minX + (Number(pctVal) / 100) * (maxX - minX);
         const blocked = discs.some(d => !d.out && Math.hypot(d.x - nx, d.y - striker.y) < d.r + striker.r + 2);
-        if (!blocked) striker.x = nx;
-      });
+        if (!blocked) {
+          striker.x = nx;
+          syncSliders();
+        }
+      }
+
+      slideRangeBottom.addEventListener("input", ev => moveStrikerBySlider(ev.target.value));
+      slideRangeTop.addEventListener("input", ev => moveStrikerBySlider(ev.target.value));
 
       function onStart(e) {
         if (!canControl()) return;
         const p = pointerPos(e);
-        if (Math.hypot(p.x - striker.x, p.y - striker.y) <= striker.r + 22) {
+        if (Math.hypot(p.x - striker.x, p.y - striker.y) <= striker.r + 24) {
           state.dragging = true;
           state.pStart = { x: striker.x, y: striker.y };
           state.pNow = p;
         } else {
-          const minX = MIN_B + 94;
-          const maxX = MAX_B - 94;
+          const minX = MIN_B + 90;
+          const maxX = MAX_B - 90;
           const nx = Math.max(minX, Math.min(maxX, p.x));
           const blocked = discs.some(d => !d.out && Math.hypot(d.x - nx, d.y - striker.y) < d.r + striker.r + 2);
           if (!blocked) {
             striker.x = nx;
-            document.getElementById("slideRange").value = Math.round(((nx - minX) / (maxX - minX)) * 100);
+            syncSliders();
           }
         }
       }
@@ -1620,7 +1755,7 @@
         state.dragging = false;
         if (dist > 12) {
           const st = STRIKERS.find(s => s.id === state.strikerId) || STRIKERS[0];
-          const spd = Math.min(21, (dist / 130) * 19) * st.power;
+          const spd = Math.min(22, (dist / 135) * 20) * st.power;
           const ang = Math.atan2(dy, dx);
           striker.vx = Math.cos(ang) * spd;
           striker.vy = Math.sin(ang) * spd;
