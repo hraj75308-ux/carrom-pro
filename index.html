@@ -44,7 +44,7 @@
       overflow: hidden;
     }
 
-    /* Top Bar */
+    /* Top Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -105,7 +105,7 @@
       line-height: 1;
     }
 
-    /* Views */
+    /* Screens */
     .screen {
       display: none;
       flex: 1;
@@ -118,7 +118,7 @@
       display: flex;
     }
 
-    /* HOME SCREEN (Strictly 4 areas: Left Gift/Video, Center 4 Modes + 4 Chests, Right Tasks/Play Free + SDK) */
+    /* HOME SCREEN (Exact layout preserved) */
     #screen-home {
       flex-direction: column;
       align-items: center;
@@ -273,7 +273,166 @@
       gap: 3px;
     }
 
-    /* PLAY SCREEN (Exact HUD + Delhi Lal Qila + 19 Coins Board) */
+    /* FREESTYLE ARENA CARDS SCREEN */
+    #screen-freestyle-stages {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      gap: 14px;
+    }
+
+    .stages-header {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stage-cards-row {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .stage-cards-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .monument-stage-card {
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+      transition: transform 0.14s ease;
+    }
+
+    .monument-stage-card:hover { transform: translateY(-3px); }
+    .monument-stage-card:active { transform: scale(0.97); }
+
+    .stage-top-art {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: linear-gradient(180deg, rgba(255, 224, 130, 0.35), rgba(0, 0, 0, 0.25));
+      border-bottom: 1.5px solid rgba(255, 231, 156, 0.45);
+    }
+
+    .stage-name-banner {
+      margin: -10px auto 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #2be4a7, #139a6d);
+      border: 1.5px solid #fff3b0;
+      color: #0b2419;
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    .stage-body {
+      padding: 6px 10px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .stage-reward-num {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .stage-meta {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff6e5;
+      opacity: 0.92;
+    }
+
+    /* PLAY LOCAL SELECT MODE MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(0, 0, 0, 0.68);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .select-mode-box {
+      width: 100%;
+      max-width: 330px;
+      border-radius: 16px;
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(180deg, #8f5629, #5a3113);
+      padding: 14px 16px 18px;
+      position: relative;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .close-x-btn {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #e63946;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .vs-choice-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 2px solid rgba(255, 231, 156, 0.75);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vs-p2 { background: linear-gradient(90deg, #2b9348, #1b6b32); }
+    .vs-bot { background: linear-gradient(90deg, #c1121f, #780000); }
+
+    /* PLAY SCREEN */
     #screen-play {
       flex-direction: column;
       align-items: center;
@@ -339,8 +498,8 @@
     canvas#gameCanvas {
       max-width: 100%;
       max-height: 100%;
-      border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      border-radius: 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8);
       touch-action: none;
     }
 
@@ -476,7 +635,7 @@
       </div>
     </header>
 
-    <!-- HOME SCREEN (Only the 4 highlighted parts active) -->
+    <!-- HOME SCREEN (Preserved layout) -->
     <section class="screen active" id="screen-home">
       <div class="home-left">
         <button class="home-icon-btn" id="giftBoxBtn" title="Gift Box">
@@ -521,13 +680,23 @@
         <button class="mode-card-btn m-local" id="btnModeLocal">
           <div>
             <div>Play Local</div>
-            <span class="mode-desc">2 Players • Pass & Play</span>
+            <span class="mode-desc">Play Freestyle • 2P / VS Robot</span>
           </div>
           <span>👥</span>
         </button>
       </div>
 
       <div class="chest-grid" id="chestGrid"></div>
+    </section>
+
+    <!-- PLAY FREESTYLE MONUMENT STAGES SCREEN -->
+    <section class="screen" id="screen-freestyle-stages">
+      <div class="stages-header">
+        <button class="round-btn" id="backFromStagesBtn" title="Back">←</button>
+        <div class="hud-pill">PLAY FREESTYLE • SELECT ARENA</div>
+        <div class="hud-pill">🪙 <span id="stageCoinsText">1500</span></div>
+      </div>
+      <div class="stage-cards-row" id="freestyleStagesRow"></div>
     </section>
 
     <!-- PLAY SCREEN -->
@@ -582,7 +751,23 @@
       </div>
     </section>
 
-    <!-- Bottom Navigation -->
+    <!-- PLAY LOCAL MODE POPUP -->
+    <div class="modal-backdrop" id="localModeModal">
+      <div class="select-mode-box">
+        <button class="close-x-btn" id="closeLocalModalBtn">✕</button>
+        <div class="modal-title">Select mode • Play Freestyle</div>
+        <button class="vs-choice-btn vs-p2" id="vsPlayer2Btn">
+          <span>VS Player2</span>
+          <span>👥</span>
+        </button>
+        <button class="vs-choice-btn vs-bot" id="vsRobotBtn">
+          <span>VS robot</span>
+          <span>🤖</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-go="screen-home">🏠 Home</button>
       <button class="nav-btn" data-go="screen-arenas">🟢 Arenas</button>
@@ -652,14 +837,21 @@
         freestyle: { name: "Play Freestyle", anyCoin: true,  needQueen: false, hasQueen: true,  twoP: false },
         discpool:  { name: "Disc Pool",      anyCoin: false, needQueen: false, hasQueen: false, twoP: false },
         carrom:    { name: "Carrom",         anyCoin: false, needQueen: true,  hasQueen: true,  twoP: false },
-        local:     { name: "Play Local",     anyCoin: false, needQueen: true,  hasQueen: true,  twoP: true }
+        local:     { name: "Play Local",     anyCoin: true,  needQueen: false, hasQueen: true,  twoP: true  }
       };
 
+      const FREESTYLE_STAGES = [
+        { id: "lal_qila", title: "DELHI • LAL QILA", icon: "🏰", reward: 400, entry: 200, pieces: 4, bg: "linear-gradient(180deg, #5e248c, #3b135c)" },
+        { id: "taj",      title: "BARCELONA ART",    icon: "⛪", reward: 1000, entry: 550, pieces: 6, bg: "linear-gradient(180deg, #7d1538, #4e0a21)" },
+        { id: "eiffel",   title: "ISTANBUL",         icon: "🕌", reward: 3000, entry: 1700, pieces: 9, bg: "linear-gradient(180deg, #4b1d7a, #2c0d4d)" },
+        { id: "burj",     title: "SYDNEY OPERA",     icon: "🎭", reward: 10000, entry: 5000, pieces: 12, bg: "linear-gradient(180deg, #6e1a29, #420c16)" }
+      ];
+
       const ARENAS = [
-        { id: "lal_qila", name: "IN DELHI • LAL QILA", frame: "#6d2312", board: "#f2deb6", line: "#8c2d19", cost: 0 },
-        { id: "taj",      name: "IN AGRA • TAJ",       frame: "#48352b", board: "#f5ebd3", line: "#2b6cb0", cost: 400 },
-        { id: "eiffel",   name: "IN PARIS • EIFFEL",   frame: "#3b261d", board: "#efe0c2", line: "#4a5568", cost: 700 },
-        { id: "burj",     name: "IN DUBAI • BURJ",     frame: "#543314", board: "#f4e3c0", line: "#b7791f", cost: 1000 }
+        { id: "lal_qila", name: "IN DELHI • LAL QILA", frame: "#6b2112", trim: "#eab308", board: "#f4e1b9", line: "#8c2d19", cost: 0 },
+        { id: "taj",      name: "IN AGRA • TAJ",       frame: "#48352b", trim: "#f5bc45", board: "#f5ebd3", line: "#2b6cb0", cost: 400 },
+        { id: "eiffel",   name: "IN PARIS • EIFFEL",   frame: "#3b261d", trim: "#f5bc45", board: "#efe0c2", line: "#4a5568", cost: 700 },
+        { id: "burj",     name: "IN DUBAI • BURJ",     frame: "#543314", trim: "#ffd166", board: "#f4e3c0", line: "#b7791f", cost: 1000 }
       ];
 
       const STRIKERS = [
@@ -687,7 +879,7 @@
         phase: "aim",
         p1: 0,
         p2: 0,
-        queen: "board", // "board" | "pending" | "covered" | "none"
+        queen: "board",
         queenBy: null,
         potted: [],
         dragging: false,
@@ -696,7 +888,7 @@
       };
 
       const SIZE = 600;
-      const PAD = 44;
+      const PAD = 46;
       const MIN_B = PAD;
       const MAX_B = SIZE - PAD;
       const MID = SIZE / 2;
@@ -731,6 +923,7 @@
         document.getElementById("coinsText").textContent = state.coins;
         document.getElementById("gemsText").textContent = state.gems;
         document.getElementById("hudCoins").textContent = state.coins;
+        document.getElementById("stageCoinsText").textContent = state.coins;
         document.getElementById("giftBadge").textContent = state.gifts;
         document.getElementById("p1Pts").textContent = state.p1;
         document.getElementById("p2Pts").textContent = state.p2;
@@ -761,6 +954,7 @@
         else CG.gameplayStop();
 
         if (id === "screen-arenas") renderArenasAndStrikers();
+        if (id === "screen-freestyle-stages") renderFreestyleStages();
       }
 
       function make19Discs(withQueen = true) {
@@ -852,10 +1046,11 @@
 
         const scoredOwn = state.mode.anyCoin ? (w + b) > 0 : (cur === "p1" ? w > 0 : b > 0);
 
+        // Rule: Striker pocketed ("guchi mein jana") = -10 fine
         if (strikerPotted) {
-          showToast("FOUL! Striker Potted");
-          if (cur === "p1" && state.p1 > 0) state.p1--;
-          if (cur === "p2" && state.p2 > 0) state.p2--;
+          showToast("FOUL! Striker Potted • -10 Fine", 1700);
+          if (cur === "p1") state.p1 = Math.max(0, state.p1 - 10);
+          else state.p2 = Math.max(0, state.p2 - 10);
           if (state.queen === "pending" && state.queenBy === cur) {
             state.queen = "board";
             state.queenBy = null;
@@ -870,7 +1065,7 @@
         } else if (state.queen === "pending" && state.queenBy === cur) {
           if (scoredOwn) {
             state.queen = "covered";
-            showToast("Queen Covered!");
+            showToast("Queen Covered! Chance Again");
             state.turn = cur;
           } else {
             state.queen = "board";
@@ -880,7 +1075,8 @@
             state.turn = nxt;
           }
         } else if (scoredOwn) {
-          showToast("Extra Turn!");
+          // Rule: Player who pots a coin gets their turn again
+          showToast("Coin Potted! Your Chance Again");
           state.turn = cur;
         } else {
           state.turn = nxt;
@@ -1028,28 +1224,50 @@
         const ar = ARENAS.find(a => a.id === state.arenaId) || ARENAS[0];
         ctx.clearRect(0, 0, SIZE, SIZE);
 
-        ctx.fillStyle = ar.frame;
+        // Rich wood frame + gold trim
+        const frameGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
+        frameGrad.addColorStop(0, ar.frame);
+        frameGrad.addColorStop(1, "#1e0b05");
+        ctx.fillStyle = frameGrad;
         ctx.beginPath();
-        ctx.roundRect(0, 0, SIZE, SIZE, 18);
+        ctx.roundRect(0, 0, SIZE, SIZE, 20);
         ctx.fill();
 
+        ctx.strokeStyle = ar.trim;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(7, 7, SIZE - 14, SIZE - 14, 16);
+        ctx.stroke();
+
+        // Playing surface
         ctx.fillStyle = ar.board;
         ctx.beginPath();
-        ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 10);
+        ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 11);
         ctx.fill();
 
         ctx.strokeStyle = ar.line;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(MID, MID, 64, 0, Math.PI * 2);
+        ctx.arc(MID, MID, 66, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(MID, MID, 16, 0, Math.PI * 2);
         ctx.stroke();
 
         [MIN_B + BASE_OFF, MAX_B - BASE_OFF].forEach(y => {
-          ctx.strokeStyle = "rgba(65,30,12,0.72)";
+          ctx.strokeStyle = "rgba(65,30,12,0.75)";
           ctx.beginPath();
           ctx.moveTo(MIN_B + 88, y - 5); ctx.lineTo(MAX_B - 88, y - 5);
           ctx.moveTo(MIN_B + 88, y + 5); ctx.lineTo(MAX_B - 88, y + 5);
           ctx.stroke();
+
+          [MIN_B + 88, MAX_B - 88].forEach(px => {
+            ctx.fillStyle = "#c1121f";
+            ctx.beginPath();
+            ctx.arc(px, y, 6, 0, Math.PI * 2);
+            ctx.fill();
+          });
         });
 
         for (const h of HOLES) {
@@ -1057,6 +1275,9 @@
           ctx.beginPath();
           ctx.arc(h.x, h.y, HOLE_R, 0, Math.PI * 2);
           ctx.fill();
+          ctx.strokeStyle = ar.trim;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
         }
 
         for (const d of discs) {
@@ -1187,13 +1408,27 @@
       window.addEventListener("touchmove", onMove, { passive: true });
       window.addEventListener("touchend", onEnd);
 
-      // Home 4 Mode Buttons & Widgets
-      document.getElementById("btnModeFreestyle").addEventListener("click", () => startMode(MODES.freestyle));
+      // Mode buttons
+      document.getElementById("btnModeFreestyle").addEventListener("click", () => openScreen("screen-freestyle-stages"));
+      document.getElementById("backFromStagesBtn").addEventListener("click", () => openScreen("screen-home"));
       document.getElementById("btnModeDiscPool").addEventListener("click", () => startMode(MODES.discpool));
       document.getElementById("btnModeCarrom").addEventListener("click", () => startMode(MODES.carrom));
-      document.getElementById("btnModeLocal").addEventListener("click", () => startMode(MODES.local));
+
+      // Play Local popup
+      const localModal = document.getElementById("localModeModal");
+      document.getElementById("btnModeLocal").addEventListener("click", () => localModal.classList.add("open"));
+      document.getElementById("closeLocalModalBtn").addEventListener("click", () => localModal.classList.remove("open"));
+      document.getElementById("vsPlayer2Btn").addEventListener("click", () => {
+        localModal.classList.remove("open");
+        startMode({ ...MODES.freestyle, name: "Play Freestyle • VS Player2", twoP: true });
+      });
+      document.getElementById("vsRobotBtn").addEventListener("click", () => {
+        localModal.classList.remove("open");
+        startMode({ ...MODES.freestyle, name: "Play Freestyle • VS Robot", twoP: false });
+      });
+
       document.getElementById("targetBtn").addEventListener("click", () => startMode(MODES.carrom));
-      document.getElementById("playFreeBtn").addEventListener("click", () => startMode(MODES.freestyle));
+      document.getElementById("playFreeBtn").addEventListener("click", () => openScreen("screen-freestyle-stages"));
 
       document.getElementById("giftBoxBtn").addEventListener("click", () => {
         if (state.gifts > 0) {
@@ -1267,6 +1502,31 @@
         syncUI();
         showToast("+15 Gems!");
       });
+
+      function renderFreestyleStages() {
+        const row = document.getElementById("freestyleStagesRow");
+        row.innerHTML = "";
+        FREESTYLE_STAGES.forEach(st => {
+          const card = document.createElement("div");
+          card.className = "monument-stage-card";
+          card.style.background = st.bg;
+          card.innerHTML = `
+            <div class="stage-top-art">${st.icon}</div>
+            <div class="stage-name-banner">${st.title}</div>
+            <div class="stage-body">
+              <div class="stage-meta">Rewards</div>
+              <div class="stage-reward-num">🪙 ${st.reward}</div>
+              <div class="stage-meta">Entry fee: ${st.entry}</div>
+              <div class="stage-meta">Rules: ${st.pieces} pieces Freestyle</div>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            if (ARENAS.some(a => a.id === st.id)) state.arenaId = st.id;
+            startMode({ ...MODES.freestyle, name: `Freestyle • ${st.title}` });
+          });
+          row.appendChild(card);
+        });
+      }
 
       function renderChests() {
         const grid = document.getElementById("chestGrid");
