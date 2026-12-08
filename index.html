@@ -118,7 +118,7 @@
       display: flex;
     }
 
-    /* HOME SCREEN (Exact layout preserved) */
+    /* HOME SCREEN */
     #screen-home {
       flex-direction: column;
       align-items: center;
@@ -273,7 +273,7 @@
       gap: 3px;
     }
 
-    /* FREESTYLE ARENA CARDS SCREEN */
+    /* FREESTYLE MONUMENT STAGES SCREEN */
     #screen-freestyle-stages {
       flex-direction: column;
       align-items: center;
@@ -319,18 +319,16 @@
     .monument-stage-card:hover { transform: translateY(-3px); }
     .monument-stage-card:active { transform: scale(0.97); }
 
-    .stage-top-art {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      background: linear-gradient(180deg, rgba(255, 224, 130, 0.35), rgba(0, 0, 0, 0.25));
+    .stage-art-box {
+      height: 84px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
       border-bottom: 1.5px solid rgba(255, 231, 156, 0.45);
     }
 
     .stage-name-banner {
-      margin: -10px auto 6px;
+      margin: -11px auto 6px;
       padding: 4px 10px;
       border-radius: 8px;
       background: linear-gradient(180deg, #2be4a7, #139a6d);
@@ -363,7 +361,7 @@
       opacity: 0.92;
     }
 
-    /* PLAY LOCAL SELECT MODE MODAL */
+    /* PLAY LOCAL MODAL */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -440,9 +438,76 @@
       padding: 4px 10px 6px;
     }
 
-    .hud-top, .hud-sub {
+    .players-strip {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .player-badge-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 11, 5, 0.92);
+      border: 1.5px solid rgba(245, 188, 69, 0.55);
+      border-radius: 12px;
+      padding: 4px 10px;
+      min-width: 128px;
+    }
+
+    .player-badge-card.active {
+      border-color: #64dfdf;
+      box-shadow: 0 0 10px rgba(100, 223, 223, 0.4);
+    }
+
+    .avatar-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+      background: #2c1408;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .player-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .player-name {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .player-score {
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .center-status-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-sub {
+      width: 100%;
+      max-width: 720px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -461,11 +526,6 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-    }
-
-    .hud-pill.active {
-      border-color: #64dfdf;
-      box-shadow: 0 0 8px rgba(100, 223, 223, 0.35);
     }
 
     .aim-row {
@@ -499,14 +559,14 @@
       max-width: 100%;
       max-height: 100%;
       border-radius: 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.85);
       touch-action: none;
     }
 
-    /* ARENAS, STRIKER & SHOP SCREENS */
+    /* ARENAS & STRIKER SCREEN */
     .panel-wrap {
       width: 100%;
-      max-width: 660px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 14px;
       display: flex;
@@ -534,20 +594,59 @@
       gap: 10px;
     }
 
-    .item-tile {
+    .arena-tile {
       background: rgba(255, 255, 255, 0.05);
-      border: 1.5px solid rgba(245, 188, 69, 0.3);
-      border-radius: 10px;
-      padding: 10px;
+      border: 1.5px solid rgba(245, 188, 69, 0.35);
+      border-radius: 12px;
+      overflow: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
     }
 
-    .item-tile.selected {
+    .arena-tile.selected {
+      border-color: #64dfdf;
+      box-shadow: 0 0 12px rgba(100, 223, 223, 0.35);
+    }
+
+    .arena-thumb {
+      height: 68px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid rgba(245, 188, 69, 0.3);
+    }
+
+    .arena-tile-info {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .striker-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(245, 188, 69, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .striker-tile.selected {
       border-color: #64dfdf;
       background: rgba(100, 223, 223, 0.14);
+    }
+
+    .striker-swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
     }
 
     .claim-btn {
@@ -635,7 +734,7 @@
       </div>
     </header>
 
-    <!-- HOME SCREEN (Preserved layout) -->
+    <!-- HOME SCREEN -->
     <section class="screen active" id="screen-home">
       <div class="home-left">
         <button class="home-icon-btn" id="giftBoxBtn" title="Gift Box">
@@ -701,15 +800,32 @@
 
     <!-- PLAY SCREEN -->
     <section class="screen" id="screen-play">
-      <div class="hud-top">
-        <div class="hud-pill active" id="p1Hud">● YOU: <strong id="p1Pts">0</strong>/9</div>
-        <div class="hud-pill" id="queenHud">● QUEEN: ON BOARD</div>
-        <div class="hud-pill" id="p2Hud">○ <span id="p2Name">CPU</span>: <strong id="p2Pts">0</strong>/9</div>
+      <div class="players-strip">
+        <div class="player-badge-card active" id="p1Card">
+          <div class="avatar-box"><img id="userAvatarImg" alt="User" /></div>
+          <div class="player-meta">
+            <span class="player-name">YOU</span>
+            <span class="player-score"><strong id="p1Pts">0</strong> / 9</span>
+          </div>
+        </div>
+
+        <div class="center-status-col">
+          <div class="hud-pill" id="queenHud">● QUEEN: ON BOARD</div>
+          <div class="hud-pill" id="arenaHud">IN DELHI • LAL QILA</div>
+        </div>
+
+        <div class="player-badge-card" id="p2Card">
+          <div class="player-meta" style="text-align:right;">
+            <span class="player-name" id="p2Name">AI BOT</span>
+            <span class="player-score"><strong id="p2Pts">0</strong> / 9</span>
+          </div>
+          <div class="avatar-box"><img id="aiAvatarImg" alt="AI" /></div>
+        </div>
       </div>
 
       <div class="hud-sub">
         <div class="hud-pill" id="turnHud">TURN: YOU</div>
-        <div class="hud-pill" id="arenaHud">IN DELHI • LAL QILA</div>
+        <div class="hud-pill" id="modeHud">MODE: CARROM</div>
         <div class="hud-pill">🪙 <span id="hudCoins">1500</span></div>
         <button class="round-btn" style="width:28px;height:28px;font-size:12px;" id="restartBtn" title="Restart">↻</button>
         <button class="round-btn" style="width:28px;height:28px;font-size:12px;" id="homeBackBtn" title="Home">🏠</button>
@@ -730,7 +846,7 @@
     <section class="screen" id="screen-arenas">
       <div class="panel-wrap">
         <div class="panel-card">
-          <div class="panel-title">Arenas</div>
+          <div class="panel-title">Arenas • Monuments</div>
           <div class="grid-2" id="arenasBox"></div>
         </div>
         <div class="panel-card">
@@ -833,6 +949,77 @@
         }
       };
 
+      // SVG Data-URI Helpers for User Photo, AI Avatar & Monument Banners
+      function svgData(svgText) {
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgText.trim())}`;
+      }
+
+      const USER_PHOTO_URI = svgData(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+          <defs><linearGradient id="u" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2b9348"/><stop offset="100%" stop-color="#1b4332"/></linearGradient></defs>
+          <rect width="80" height="80" fill="url(#u)"/>
+          <circle cx="40" cy="30" r="14" fill="#ffcdb2"/>
+          <path d="M16 72 C18 52, 62 52, 64 72 Z" fill="#f5bc45"/>
+        </svg>
+      `);
+
+      const AI_PHOTO_URI = svgData(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+          <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c1121f"/><stop offset="100%" stop-color="#590d22"/></linearGradient></defs>
+          <rect width="80" height="80" fill="url(#a)"/>
+          <rect x="23" y="20" width="34" height="28" rx="8" fill="#e2ece9" stroke="#ffd166" stroke-width="2.5"/>
+          <circle cx="33" cy="33" r="4" fill="#1d3557"/>
+          <circle cx="47" cy="33" r="4" fill="#1d3557"/>
+          <rect x="20" y="54" width="40" height="18" rx="6" fill="#ffd166"/>
+        </svg>
+      `);
+
+      function makeMonumentArt(kind, label) {
+        let shape = "";
+        if (kind === "lal_qila") {
+          // Red Fort (Lal Qila) silhouette
+          shape = `
+            <rect x="25" y="48" width="190" height="44" rx="3" fill="#b8291a"/>
+            <path d="M96 48 Q120 18 144 48 Z" fill="#d93829"/>
+            <rect x="52" y="34" width="16" height="14" fill="#b8291a"/>
+            <rect x="172" y="34" width="16" height="14" fill="#b8291a"/>
+            <rect x="108" y="62" width="24" height="30" rx="11" fill="#2a0c06"/>
+          `;
+        } else if (kind === "taj") {
+          shape = `
+            <rect x="55" y="54" width="130" height="38" fill="#f8f9fa"/>
+            <path d="M90 54 Q120 16 150 54 Z" fill="#ffffff"/>
+            <rect x="40" y="34" width="7" height="58" fill="#e9ecef"/>
+            <rect x="193" y="34" width="7" height="58" fill="#e9ecef"/>
+          `;
+        } else if (kind === "eiffel") {
+          shape = `
+            <polygon points="120,16 96,92 108,92 120,46 132,92 144,92" fill="#4a5568"/>
+            <line x1="106" y1="64" x2="134" y2="64" stroke="#4a5568" stroke-width="4"/>
+          `;
+        } else {
+          shape = `
+            <polygon points="120,12 112,92 128,92" fill="#ffd166"/>
+            <rect x="104" y="58" width="32" height="34" fill="#d48c2a"/>
+          `;
+        }
+
+        return svgData(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 105">
+            <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b160c"/><stop offset="100%" stop-color="#6e3516"/></linearGradient></defs>
+            <rect width="240" height="105" fill="url(#s)"/>
+            <circle cx="120" cy="40" r="28" fill="#ffe08a" opacity="0.22"/>
+            ${shape}
+            <rect x="0" y="90" width="240" height="15" fill="#2d6a4f"/>
+            <rect x="26" y="6" width="188" height="16" rx="5" fill="rgba(18,8,4,0.78)"/>
+            <text x="120" y="17" text-anchor="middle" fill="#ffe79c" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold">${label}</text>
+          </svg>
+        `);
+      }
+
+      document.getElementById("userAvatarImg").src = USER_PHOTO_URI;
+      document.getElementById("aiAvatarImg").src = AI_PHOTO_URI;
+
       const MODES = {
         freestyle: { name: "Play Freestyle", anyCoin: true,  needQueen: false, hasQueen: true,  twoP: false },
         discpool:  { name: "Disc Pool",      anyCoin: false, needQueen: false, hasQueen: false, twoP: false },
@@ -841,23 +1028,24 @@
       };
 
       const FREESTYLE_STAGES = [
-        { id: "lal_qila", title: "DELHI • LAL QILA", icon: "🏰", reward: 400, entry: 200, pieces: 4, bg: "linear-gradient(180deg, #5e248c, #3b135c)" },
-        { id: "taj",      title: "BARCELONA ART",    icon: "⛪", reward: 1000, entry: 550, pieces: 6, bg: "linear-gradient(180deg, #7d1538, #4e0a21)" },
-        { id: "eiffel",   title: "ISTANBUL",         icon: "🕌", reward: 3000, entry: 1700, pieces: 9, bg: "linear-gradient(180deg, #4b1d7a, #2c0d4d)" },
-        { id: "burj",     title: "SYDNEY OPERA",     icon: "🎭", reward: 10000, entry: 5000, pieces: 12, bg: "linear-gradient(180deg, #6e1a29, #420c16)" }
+        { id: "lal_qila", title: "DELHI • LAL QILA", reward: 400,   entry: 200,  pieces: 4, bg: "linear-gradient(180deg, #5e248c, #3b135c)" },
+        { id: "taj",      title: "BARCELONA ART",    reward: 1000,  entry: 550,  pieces: 6, bg: "linear-gradient(180deg, #7d1538, #4e0a21)" },
+        { id: "eiffel",   title: "ISTANBUL",         reward: 3000,  entry: 1700, pieces: 9, bg: "linear-gradient(180deg, #4b1d7a, #2c0d4d)" },
+        { id: "burj",     title: "SYDNEY OPERA",     reward: 10000, entry: 5000, pieces: 12, bg: "linear-gradient(180deg, #6e1a29, #420c16)" }
       ];
 
       const ARENAS = [
-        { id: "lal_qila", name: "IN DELHI • LAL QILA", frame: "#6b2112", trim: "#eab308", board: "#f4e1b9", line: "#8c2d19", cost: 0 },
+        { id: "lal_qila", name: "IN DELHI • LAL QILA", frame: "#6d2112", trim: "#eab308", board: "#f4e1b9", line: "#8c2d19", cost: 0 },
         { id: "taj",      name: "IN AGRA • TAJ",       frame: "#48352b", trim: "#f5bc45", board: "#f5ebd3", line: "#2b6cb0", cost: 400 },
         { id: "eiffel",   name: "IN PARIS • EIFFEL",   frame: "#3b261d", trim: "#f5bc45", board: "#efe0c2", line: "#4a5568", cost: 700 },
         { id: "burj",     name: "IN DUBAI • BURJ",     frame: "#543314", trim: "#ffd166", board: "#f4e3c0", line: "#b7791f", cost: 1000 }
       ];
 
       const STRIKERS = [
-        { id: "classic", name: "Classic Striker", power: 1.0,  r: 19, color: "#e09f3e", cost: 0 },
-        { id: "ruby",    name: "Ruby Striker",    power: 1.12, r: 20, color: "#c9184a", cost: 500 },
-        { id: "gold",    name: "Gold Striker",    power: 1.22, r: 20.5, color: "#ffd166", cost: 950 }
+        { id: "classic", name: "Classic Striker", power: 1.0,  r: 19, color: "#e09f3e", ring: "#fff8dc", cost: 0 },
+        { id: "ruby",    name: "Ruby Striker",    power: 1.12, r: 20, color: "#c9184a", ring: "#ffb3c1", cost: 500 },
+        { id: "gold",    name: "Royal Gold",      power: 1.22, r: 20.5, color: "#f5bc45", ring: "#fff3b0", cost: 950 },
+        { id: "emerald", name: "Emerald Striker", power: 1.18, r: 20, color: "#2b9348", ring: "#b7e4c7", cost: 750 }
       ];
 
       const state = {
@@ -888,7 +1076,7 @@
       };
 
       const SIZE = 600;
-      const PAD = 46;
+      const PAD = 48;
       const MIN_B = PAD;
       const MAX_B = SIZE - PAD;
       const MID = SIZE / 2;
@@ -927,8 +1115,9 @@
         document.getElementById("giftBadge").textContent = state.gifts;
         document.getElementById("p1Pts").textContent = state.p1;
         document.getElementById("p2Pts").textContent = state.p2;
-        document.getElementById("p2Name").textContent = state.mode.twoP ? "P2" : "CPU";
-        document.getElementById("turnHud").textContent = `TURN: ${state.turn === "p1" ? "YOU" : (state.mode.twoP ? "P2" : "CPU")}`;
+        document.getElementById("p2Name").textContent = state.mode.twoP ? "PLAYER 2" : "AI BOT";
+        document.getElementById("turnHud").textContent = `TURN: ${state.turn === "p1" ? "YOU" : (state.mode.twoP ? "P2" : "AI BOT")}`;
+        document.getElementById("modeHud").textContent = `MODE: ${state.mode.name.toUpperCase()}`;
         document.getElementById("arenaHud").textContent = ar.name;
 
         let qText = "● QUEEN: ON BOARD";
@@ -937,8 +1126,8 @@
         else if (state.queen === "covered") qText = `● QUEEN COVERED (${state.queenBy === "p1" ? "YOU" : "OPP"})`;
         document.getElementById("queenHud").textContent = qText;
 
-        document.getElementById("p1Hud").classList.toggle("active", state.turn === "p1");
-        document.getElementById("p2Hud").classList.toggle("active", state.turn === "p2");
+        document.getElementById("p1Card").classList.toggle("active", state.turn === "p1");
+        document.getElementById("p2Card").classList.toggle("active", state.turn === "p2");
       }
 
       function openScreen(id) {
@@ -1046,7 +1235,6 @@
 
         const scoredOwn = state.mode.anyCoin ? (w + b) > 0 : (cur === "p1" ? w > 0 : b > 0);
 
-        // Rule: Striker pocketed ("guchi mein jana") = -10 fine
         if (strikerPotted) {
           showToast("FOUL! Striker Potted • -10 Fine", 1700);
           if (cur === "p1") state.p1 = Math.max(0, state.p1 - 10);
@@ -1075,8 +1263,7 @@
             state.turn = nxt;
           }
         } else if (scoredOwn) {
-          // Rule: Player who pots a coin gets their turn again
-          showToast("Coin Potted! Your Chance Again");
+          showToast("Coin Potted! Chance Again");
           state.turn = cur;
         } else {
           state.turn = nxt;
@@ -1224,62 +1411,103 @@
         const ar = ARENAS.find(a => a.id === state.arenaId) || ARENAS[0];
         ctx.clearRect(0, 0, SIZE, SIZE);
 
-        // Rich wood frame + gold trim
+        // Outer carved wooden frame
         const frameGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
         frameGrad.addColorStop(0, ar.frame);
-        frameGrad.addColorStop(1, "#1e0b05");
+        frameGrad.addColorStop(0.5, "#3e140a");
+        frameGrad.addColorStop(1, "#1d0a04");
         ctx.fillStyle = frameGrad;
         ctx.beginPath();
-        ctx.roundRect(0, 0, SIZE, SIZE, 20);
+        ctx.roundRect(0, 0, SIZE, SIZE, 22);
         ctx.fill();
 
+        // Brass/gold inlay border
         ctx.strokeStyle = ar.trim;
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.roundRect(7, 7, SIZE - 14, SIZE - 14, 16);
+        ctx.roundRect(8, 8, SIZE - 16, SIZE - 16, 17);
         ctx.stroke();
 
-        // Playing surface
-        ctx.fillStyle = ar.board;
+        // Playing board surface with subtle radial sheen
+        const surfGrad = ctx.createRadialGradient(MID, MID, 40, MID, MID, 320);
+        surfGrad.addColorStop(0, "#fff2d6");
+        surfGrad.addColorStop(1, ar.board);
+        ctx.fillStyle = surfGrad;
         ctx.beginPath();
-        ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 11);
+        ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 12);
         ctx.fill();
 
-        ctx.strokeStyle = ar.line;
+        // Inner board rim
+        ctx.strokeStyle = "rgba(70, 32, 12, 0.45)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(MID, MID, 66, 0, Math.PI * 2);
+        ctx.roundRect(MIN_B + 3, MIN_B + 3, (MAX_B - MIN_B) - 6, (MAX_B - MIN_B) - 6, 10);
         ctx.stroke();
 
+        // Center mandala & rings
+        ctx.strokeStyle = ar.line;
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.arc(MID, MID, 16, 0, Math.PI * 2);
+        ctx.arc(MID, MID, 74, 0, Math.PI * 2);
         ctx.stroke();
 
-        [MIN_B + BASE_OFF, MAX_B - BASE_OFF].forEach(y => {
-          ctx.strokeStyle = "rgba(65,30,12,0.75)";
+        ctx.strokeStyle = "rgba(140, 45, 25, 0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(MID, MID, 20, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Four corner diagonal arrows/lines
+        const corners = [
+          [MIN_B + 52, MIN_B + 52, MIN_B + 115, MIN_B + 115],
+          [MAX_B - 52, MIN_B + 52, MAX_B - 115, MIN_B + 115],
+          [MIN_B + 52, MAX_B - 52, MIN_B + 115, MAX_B - 115],
+          [MAX_B - 52, MAX_B - 52, MAX_B - 115, MAX_B - 115]
+        ];
+        ctx.strokeStyle = "rgba(120, 45, 20, 0.45)";
+        ctx.lineWidth = 1.6;
+        for (const [x1, y1, x2, y2] of corners) {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+
+        // Top & bottom baselines with end circles
+        [MIN_B + BASE_OFF, MAX_B - BASE_OFF].forEach((y, idx) => {
+          ctx.strokeStyle = "rgba(65,30,12,0.78)";
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.moveTo(MIN_B + 88, y - 5); ctx.lineTo(MAX_B - 88, y - 5);
           ctx.moveTo(MIN_B + 88, y + 5); ctx.lineTo(MAX_B - 88, y + 5);
           ctx.stroke();
 
           [MIN_B + 88, MAX_B - 88].forEach(px => {
-            ctx.fillStyle = "#c1121f";
+            ctx.fillStyle = idx === 0 ? "#c1121f" : "#2b9348";
             ctx.beginPath();
-            ctx.arc(px, y, 6, 0, Math.PI * 2);
+            ctx.arc(px, y, 6.5, 0, Math.PI * 2);
             ctx.fill();
+            ctx.strokeStyle = "#fff";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
           });
         });
 
+        // 4 Pockets
         for (const h of HOLES) {
-          ctx.fillStyle = "#120905";
+          const pGrad = ctx.createRadialGradient(h.x - 4, h.y - 4, 3, h.x, h.y, HOLE_R);
+          pGrad.addColorStop(0, "#2d1a10");
+          pGrad.addColorStop(1, "#090402");
+          ctx.fillStyle = pGrad;
           ctx.beginPath();
           ctx.arc(h.x, h.y, HOLE_R, 0, Math.PI * 2);
           ctx.fill();
           ctx.strokeStyle = ar.trim;
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 1.8;
           ctx.stroke();
         }
 
+        // 19 Coins
         for (const d of discs) {
           if (d.out) continue;
           ctx.fillStyle = d.type === "white" ? "#fffdf7" : d.type === "black" ? "#23272e" : "#d62828";
@@ -1289,10 +1517,11 @@
           ctx.strokeStyle = d.type === "white" ? "#9c7a4c" : "#ffd166";
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r * 0.55, 0, Math.PI * 2);
+          ctx.arc(d.x, d.y, d.r * 0.58, 0, Math.PI * 2);
           ctx.stroke();
         }
 
+        // Aim guide & Striker
         if (striker.alive) {
           if (state.dragging && state.pStart && state.pNow && state.phase === "aim") {
             const dx = state.pStart.x - state.pNow.x;
@@ -1316,8 +1545,11 @@
           ctx.beginPath();
           ctx.arc(striker.x, striker.y, striker.r, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = "#fff";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = st.ring;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(striker.x, striker.y, striker.r * 0.45, 0, Math.PI * 2);
           ctx.stroke();
         }
       }
@@ -1408,13 +1640,11 @@
       window.addEventListener("touchmove", onMove, { passive: true });
       window.addEventListener("touchend", onEnd);
 
-      // Mode buttons
       document.getElementById("btnModeFreestyle").addEventListener("click", () => openScreen("screen-freestyle-stages"));
       document.getElementById("backFromStagesBtn").addEventListener("click", () => openScreen("screen-home"));
       document.getElementById("btnModeDiscPool").addEventListener("click", () => startMode(MODES.discpool));
       document.getElementById("btnModeCarrom").addEventListener("click", () => startMode(MODES.carrom));
 
-      // Play Local popup
       const localModal = document.getElementById("localModeModal");
       document.getElementById("btnModeLocal").addEventListener("click", () => localModal.classList.add("open"));
       document.getElementById("closeLocalModalBtn").addEventListener("click", () => localModal.classList.remove("open"));
@@ -1511,7 +1741,7 @@
           card.className = "monument-stage-card";
           card.style.background = st.bg;
           card.innerHTML = `
-            <div class="stage-top-art">${st.icon}</div>
+            <div class="stage-art-box" style="background-image:url('${makeMonumentArt(st.id, st.title)}')"></div>
             <div class="stage-name-banner">${st.title}</div>
             <div class="stage-body">
               <div class="stage-meta">Rewards</div>
@@ -1554,8 +1784,14 @@
           const own = state.ownedArenas.includes(a.id);
           const sel = state.arenaId === a.id;
           const tile = document.createElement("div");
-          tile.className = `item-tile ${sel ? "selected" : ""}`;
-          tile.innerHTML = `<strong>${a.name}</strong><span style="font-size:11px;color:var(--text-muted);">${own ? (sel ? "Equipped" : "Unlocked") : "🪙 " + a.cost}</span>`;
+          tile.className = `arena-tile ${sel ? "selected" : ""}`;
+          tile.innerHTML = `
+            <div class="arena-thumb" style="background-image:url('${makeMonumentArt(a.id, a.name)}')"></div>
+            <div class="arena-tile-info">
+              <strong style="font-size:12px;">${a.name}</strong>
+              <span style="font-size:11px;color:var(--text-muted);">${own ? (sel ? "Equipped" : "Unlocked") : "🪙 " + a.cost}</span>
+            </div>
+          `;
           tile.addEventListener("click", () => {
             if (own) state.arenaId = a.id;
             else if (state.coins >= a.cost) {
@@ -1577,8 +1813,14 @@
           const own = state.ownedStrikers.includes(s.id);
           const sel = state.strikerId === s.id;
           const tile = document.createElement("div");
-          tile.className = `item-tile ${sel ? "selected" : ""}`;
-          tile.innerHTML = `<strong>${s.name}</strong><span style="font-size:11px;color:var(--text-muted);">${own ? (sel ? "Equipped" : "Unlocked") : "🪙 " + s.cost}</span>`;
+          tile.className = `striker-tile ${sel ? "selected" : ""}`;
+          tile.innerHTML = `
+            <div class="striker-swatch" style="background:${s.color};border-color:${s.ring};"></div>
+            <div>
+              <strong style="font-size:12px;display:block;">${s.name}</strong>
+              <span style="font-size:11px;color:var(--text-muted);">Power ${Math.round(s.power * 100)}% • ${own ? (sel ? "Equipped" : "Unlocked") : "🪙 " + s.cost}</span>
+            </div>
+          `;
           tile.addEventListener("click", () => {
             if (own) { state.strikerId = s.id; resetStriker(); }
             else if (state.coins >= s.cost) {
