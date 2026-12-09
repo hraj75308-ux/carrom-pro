@@ -430,7 +430,7 @@
     .vs-p2 { background: linear-gradient(90deg, #2b9348, #1b6b32); }
     .vs-bot { background: linear-gradient(90deg, #c1121f, #780000); }
 
-    /* PLAY SCREEN WITH TOP & BOTTOM WOODEN STRIKER SLIDER BARS */
+    /* PLAY SCREEN */
     #screen-play {
       flex-direction: column;
       align-items: center;
@@ -441,7 +441,7 @@
 
     .players-strip {
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -456,7 +456,7 @@
       border: 1.5px solid rgba(245, 188, 69, 0.55);
       border-radius: 12px;
       padding: 3px 10px;
-      min-width: 120px;
+      min-width: 122px;
     }
 
     .player-badge-card.active {
@@ -494,7 +494,7 @@
     }
 
     .player-score {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       color: #fff;
     }
@@ -516,10 +516,19 @@
       color: var(--gold-light);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
-    /* Wooden Slider Pill Bars (Top & Bottom like screenshot) */
+    /* Monument preview image inside top arena badge */
+    .arena-mini-img {
+      width: 34px;
+      height: 18px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 231, 156, 0.7);
+      display: block;
+    }
+
     .wood-slider-bar {
       width: 240px;
       max-width: 68vw;
@@ -532,8 +541,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease;
     }
 
     .wood-slider-bar.inactive-bar {
@@ -594,7 +602,7 @@
 
     .play-footer-tools {
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -793,7 +801,7 @@
           <span class="hot-pill">HOT</span>
           <div>
             <div>Play Freestyle</div>
-            <span class="mode-desc">Any coin scores • Fast Arcade</span>
+            <span class="mode-desc">+20 per coin • Fast Arcade</span>
           </div>
           <span>🎱</span>
         </button>
@@ -801,7 +809,7 @@
         <button class="mode-card-btn m-discpool" id="btnModeDiscPool">
           <div>
             <div>Disc Pool</div>
-            <span class="mode-desc">Own color only • No Queen</span>
+            <span class="mode-desc">+20 per coin • No Queen</span>
           </div>
           <span>🟣</span>
         </button>
@@ -809,7 +817,7 @@
         <button class="mode-card-btn m-carrom" id="btnModeCarrom">
           <div>
             <div>Carrom</div>
-            <span class="mode-desc">19 Coins • Queen Cover Rule</span>
+            <span class="mode-desc">19 Coins • +20 Score & Queen</span>
           </div>
           <span>👑</span>
         </button>
@@ -843,25 +851,28 @@
           <div class="avatar-box"><img id="userAvatarImg" alt="User" /></div>
           <div class="player-meta">
             <span class="player-name">YOU</span>
-            <span class="player-score"><strong id="p1Pts">0</strong> / 9</span>
+            <span class="player-score"><strong id="p1Pts">0</strong> / 180</span>
           </div>
         </div>
 
         <div class="center-status-col">
           <div class="hud-pill" id="queenHud">● QUEEN: ON BOARD</div>
-          <div class="hud-pill" id="arenaHud">IN DELHI • LAL QILA</div>
+          <div class="hud-pill" id="arenaHud">
+            <img id="arenaBannerImg" class="arena-mini-img" alt="Monument" />
+            <span id="arenaBannerText">IN DELHI • LAL QILA</span>
+          </div>
         </div>
 
         <div class="player-badge-card" id="p2Card">
           <div class="player-meta" style="text-align:right;">
             <span class="player-name" id="p2Name">AI BOT</span>
-            <span class="player-score"><strong id="p2Pts">0</strong> / 9</span>
+            <span class="player-score"><strong id="p2Pts">0</strong> / 180</span>
           </div>
           <div class="avatar-box"><img id="aiAvatarImg" alt="AI" /></div>
         </div>
       </div>
 
-      <!-- Top Player 2 / AI Wooden Slider Bar -->
+      <!-- Top Wooden Slider Bar -->
       <div class="wood-slider-bar inactive-bar" id="topSliderBar">
         <input type="range" id="slideRangeTop" min="0" max="100" value="50" />
       </div>
@@ -871,14 +882,14 @@
         <canvas id="gameCanvas" width="600" height="600"></canvas>
       </div>
 
-      <!-- Bottom Player 1 Wooden Slider Bar -->
+      <!-- Bottom Wooden Slider Bar -->
       <div class="wood-slider-bar" id="bottomSliderBar">
         <input type="range" id="slideRangeBottom" min="0" max="100" value="50" />
       </div>
 
       <div class="play-footer-tools">
         <button class="round-btn" style="width:30px;height:30px;font-size:13px;" id="homeBackBtn" title="Back Home">←</button>
-        <div class="hud-pill" id="turnHud">You go first! Drag striker to aim & shoot.</div>
+        <div class="hud-pill" id="turnHud">Your turn! Slide & drag striker to aim.</div>
         <button class="round-btn" style="width:30px;height:30px;font-size:13px;" id="restartBtn" title="Restart">↻</button>
       </div>
     </section>
@@ -1059,6 +1070,9 @@
       document.getElementById("userAvatarImg").src = USER_PHOTO_URI;
       document.getElementById("aiAvatarImg").src = AI_PHOTO_URI;
 
+      const COIN_SCORE = 20;
+      const WIN_SCORE = 180;
+
       const MODES = {
         freestyle: { name: "Play Freestyle", anyCoin: true,  needQueen: false, hasQueen: true,  twoP: false },
         discpool:  { name: "Disc Pool",      anyCoin: false, needQueen: false, hasQueen: false, twoP: false },
@@ -1171,7 +1185,8 @@
         document.getElementById("p1Pts").textContent = state.p1;
         document.getElementById("p2Pts").textContent = state.p2;
         document.getElementById("p2Name").textContent = state.mode.twoP ? "PLAYER 2" : "AI BOT";
-        document.getElementById("arenaHud").textContent = ar.name;
+        document.getElementById("arenaBannerText").textContent = ar.name;
+        document.getElementById("arenaBannerImg").src = makeMonumentArt(ar.id, ar.name);
 
         if (state.phase === "aim") {
           document.getElementById("turnHud").textContent = state.turn === "p1"
@@ -1283,21 +1298,22 @@
         const queenPotted = state.potted.includes("queen");
         const w = state.potted.filter(x => x === "white").length;
         const b = state.potted.filter(x => x === "black").length;
+        const totalCoins = w + b;
 
         if (state.mode.anyCoin) {
-          if (cur === "p1") state.p1 = Math.min(9, state.p1 + w + b);
-          else state.p2 = Math.min(9, state.p2 + w + b);
+          if (cur === "p1") state.p1 += totalCoins * COIN_SCORE;
+          else state.p2 += totalCoins * COIN_SCORE;
         } else {
           if (cur === "p1") {
-            state.p1 = Math.min(9, state.p1 + w);
-            state.p2 = Math.min(9, state.p2 + b);
+            state.p1 += w * COIN_SCORE;
+            state.p2 += b * COIN_SCORE;
           } else {
-            state.p2 = Math.min(9, state.p2 + b);
-            state.p1 = Math.min(9, state.p1 + w);
+            state.p2 += b * COIN_SCORE;
+            state.p1 += w * COIN_SCORE;
           }
         }
 
-        const scoredOwn = state.mode.anyCoin ? (w + b) > 0 : (cur === "p1" ? w > 0 : b > 0);
+        const scoredOwn = state.mode.anyCoin ? totalCoins > 0 : (cur === "p1" ? w > 0 : b > 0);
 
         if (strikerPotted) {
           showToast("FOUL! Striker Potted • -10 Fine", 1700);
@@ -1317,7 +1333,7 @@
         } else if (state.queen === "pending" && state.queenBy === cur) {
           if (scoredOwn) {
             state.queen = "covered";
-            showToast("Queen Covered! Chance Again");
+            showToast("Queen Covered! +20 & Chance Again");
             state.turn = cur;
           } else {
             state.queen = "board";
@@ -1327,7 +1343,7 @@
             state.turn = nxt;
           }
         } else if (scoredOwn) {
-          showToast("Coin Potted! Chance Again");
+          showToast(`+${COIN_SCORE} Score! Chance Again`);
           state.turn = cur;
         } else {
           state.turn = nxt;
@@ -1335,8 +1351,8 @@
 
         syncUI();
 
-        const p1Win = state.p1 >= 9 && (!state.mode.needQueen || (state.queen === "covered" && state.queenBy === "p1"));
-        const p2Win = state.p2 >= 9 && (!state.mode.needQueen || (state.queen === "covered" && state.queenBy === "p2"));
+        const p1Win = state.p1 >= WIN_SCORE && (!state.mode.needQueen || (state.queen === "covered" && state.queenBy === "p1"));
+        const p2Win = state.p2 >= WIN_SCORE && (!state.mode.needQueen || (state.queen === "covered" && state.queenBy === "p2"));
 
         if (p1Win || p2Win) {
           state.phase = "over";
@@ -1476,7 +1492,6 @@
         const ar = ARENAS.find(a => a.id === state.arenaId) || ARENAS[0];
         ctx.clearRect(0, 0, SIZE, SIZE);
 
-        // Outer carved wooden frame
         const frameGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
         frameGrad.addColorStop(0, ar.frame);
         frameGrad.addColorStop(0.5, "#3a1b0b");
@@ -1486,7 +1501,6 @@
         ctx.roundRect(0, 0, SIZE, SIZE, 26);
         ctx.fill();
 
-        // Orange/Gold corner bumpers (matching reference screenshot)
         ctx.save();
         ctx.beginPath();
         ctx.roundRect(0, 0, SIZE, SIZE, 26);
@@ -1499,13 +1513,11 @@
         ctx.fillRect(SIZE - bSize, SIZE - bSize, bSize, bSize);
         ctx.restore();
 
-        // Inner dark wooden bevel around playing field
         ctx.fillStyle = "#2b1307";
         ctx.beginPath();
         ctx.roundRect(MIN_B - 6, MIN_B - 6, (MAX_B - MIN_B) + 12, (MAX_B - MIN_B) + 12, 16);
         ctx.fill();
 
-        // Warm wood playing surface
         const surfGrad = ctx.createRadialGradient(MID, MID, 30, MID, MID, 330);
         surfGrad.addColorStop(0, ar.boardLight);
         surfGrad.addColorStop(1, ar.boardDark);
@@ -1514,7 +1526,6 @@
         ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 13);
         ctx.fill();
 
-        // Subtle horizontal wood grain streaks
         ctx.save();
         ctx.beginPath();
         ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 13);
@@ -1525,7 +1536,6 @@
         }
         ctx.restore();
 
-        // Center mandala rings
         ctx.strokeStyle = "rgba(105, 52, 18, 0.58)";
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -1536,7 +1546,6 @@
         ctx.arc(MID, MID, 22, 0, Math.PI * 2);
         ctx.stroke();
 
-        // 4 Side Baselines (Top, Bottom, Left, Right like standard board)
         const bMin = MIN_B + 90;
         const bMax = MAX_B - 90;
         const bPositions = [
@@ -1559,7 +1568,6 @@
           }
           ctx.stroke();
 
-          // Orange end-circles
           [[b.x1, b.y1], [b.x2, b.y2]].forEach(([cx, cy]) => {
             ctx.fillStyle = "#e07a16";
             ctx.beginPath();
@@ -1571,7 +1579,6 @@
           });
         }
 
-        // Diagonal corner lines
         const diags = [
           [MIN_B + 48, MIN_B + 48, MIN_B + 114, MIN_B + 114],
           [MAX_B - 48, MIN_B + 48, MAX_B - 114, MIN_B + 114],
@@ -1587,7 +1594,6 @@
           ctx.stroke();
         }
 
-        // 4 Deep Pockets
         for (const h of HOLES) {
           const pGrad = ctx.createRadialGradient(h.x - 4, h.y - 4, 2, h.x, h.y, HOLE_R);
           pGrad.addColorStop(0, "#24130a");
@@ -1601,7 +1607,6 @@
           ctx.stroke();
         }
 
-        // 19 Coins with 3D rim shading
         for (const d of discs) {
           if (d.out) continue;
           ctx.save();
@@ -1621,7 +1626,6 @@
           ctx.stroke();
         }
 
-        // Nishana (Aiming & Power Ring + Dotted Line) & Striker
         if (striker.alive) {
           if (state.dragging && state.pStart && state.pNow && state.phase === "aim") {
             const dx = state.pStart.x - state.pNow.x;
@@ -1634,14 +1638,12 @@
               const endY = striker.y + Math.sin(ang) * aimLen;
 
               ctx.save();
-              // Power aura ring around striker
               ctx.strokeStyle = "rgba(255, 214, 102, 0.85)";
               ctx.lineWidth = 2.5;
               ctx.beginPath();
               ctx.arc(striker.x, striker.y, striker.r + 6 + (pull / 135) * 14, 0, Math.PI * 2);
               ctx.stroke();
 
-              // Aim line
               ctx.strokeStyle = "#fff3b0";
               ctx.lineWidth = 3;
               ctx.setLineDash([7, 6]);
@@ -1650,7 +1652,6 @@
               ctx.lineTo(endX, endY);
               ctx.stroke();
 
-              // Target crosshair dot
               ctx.setLineDash([]);
               ctx.fillStyle = "#ff5400";
               ctx.beginPath();
