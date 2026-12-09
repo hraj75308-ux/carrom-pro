@@ -519,7 +519,6 @@
       gap: 6px;
     }
 
-    /* Monument preview image inside top arena badge */
     .arena-mini-img {
       width: 34px;
       height: 18px;
@@ -801,7 +800,7 @@
           <span class="hot-pill">HOT</span>
           <div>
             <div>Play Freestyle</div>
-            <span class="mode-desc">+20 per coin • Fast Arcade</span>
+            <span class="mode-desc">+20 Coin • +50 Queen Cover</span>
           </div>
           <span>🎱</span>
         </button>
@@ -817,7 +816,7 @@
         <button class="mode-card-btn m-carrom" id="btnModeCarrom">
           <div>
             <div>Carrom</div>
-            <span class="mode-desc">19 Coins • +20 Score & Queen</span>
+            <span class="mode-desc">19 Coins • +20 & +50 Queen Cover</span>
           </div>
           <span>👑</span>
         </button>
@@ -851,12 +850,12 @@
           <div class="avatar-box"><img id="userAvatarImg" alt="User" /></div>
           <div class="player-meta">
             <span class="player-name">YOU</span>
-            <span class="player-score"><strong id="p1Pts">0</strong> / 180</span>
+            <span class="player-score"><strong id="p1Pts">0</strong> / 200</span>
           </div>
         </div>
 
         <div class="center-status-col">
-          <div class="hud-pill" id="queenHud">● QUEEN: ON BOARD</div>
+          <div class="hud-pill" id="queenHud">● QUEEN (50): ON BOARD</div>
           <div class="hud-pill" id="arenaHud">
             <img id="arenaBannerImg" class="arena-mini-img" alt="Monument" />
             <span id="arenaBannerText">IN DELHI • LAL QILA</span>
@@ -866,7 +865,7 @@
         <div class="player-badge-card" id="p2Card">
           <div class="player-meta" style="text-align:right;">
             <span class="player-name" id="p2Name">AI BOT</span>
-            <span class="player-score"><strong id="p2Pts">0</strong> / 180</span>
+            <span class="player-score"><strong id="p2Pts">0</strong> / 200</span>
           </div>
           <div class="avatar-box"><img id="aiAvatarImg" alt="AI" /></div>
         </div>
@@ -1071,13 +1070,14 @@
       document.getElementById("aiAvatarImg").src = AI_PHOTO_URI;
 
       const COIN_SCORE = 20;
-      const WIN_SCORE = 180;
+      const QUEEN_SCORE = 50;
+      const WIN_SCORE = 200;
 
       const MODES = {
-        freestyle: { name: "Play Freestyle", anyCoin: true,  needQueen: false, hasQueen: true,  twoP: false },
+        freestyle: { name: "Play Freestyle", anyCoin: true,  needQueen: true,  hasQueen: true,  twoP: false },
         discpool:  { name: "Disc Pool",      anyCoin: false, needQueen: false, hasQueen: false, twoP: false },
         carrom:    { name: "Carrom",         anyCoin: false, needQueen: true,  hasQueen: true,  twoP: false },
-        local:     { name: "Play Local",     anyCoin: true,  needQueen: false, hasQueen: true,  twoP: true  }
+        local:     { name: "Play Local",     anyCoin: true,  needQueen: true,  hasQueen: true,  twoP: true  }
       };
 
       const FREESTYLE_STAGES = [
@@ -1198,10 +1198,10 @@
           document.getElementById("turnHud").textContent = "Shot in progress...";
         }
 
-        let qText = "● QUEEN: ON BOARD";
+        let qText = "● QUEEN (50): ON BOARD";
         if (!state.mode.hasQueen) qText = "● NO QUEEN";
-        else if (state.queen === "pending") qText = `● COVER QUEEN (${state.queenBy === "p1" ? "YOU" : "OPP"})`;
-        else if (state.queen === "covered") qText = `● QUEEN COVERED (${state.queenBy === "p1" ? "YOU" : "OPP"})`;
+        else if (state.queen === "pending") qText = `● COVER QUEEN (+50): ${state.queenBy === "p1" ? "YOU" : "OPP"}`;
+        else if (state.queen === "covered") qText = `● QUEEN (+50) COVERED: ${state.queenBy === "p1" ? "YOU" : "OPP"}`;
         document.getElementById("queenHud").textContent = qText;
 
         document.getElementById("p1Card").classList.toggle("active", state.turn === "p1");
@@ -1291,6 +1291,11 @@
         }
       }
 
+      function addScore(player, pts) {
+        if (player === "p1") state.p1 = Math.max(0, state.p1 + pts);
+        else state.p2 = Math.max(0, state.p2 + pts);
+      }
+
       function finishShot() {
         const cur = state.turn;
         const nxt = cur === "p1" ? "p2" : "p1";
@@ -1301,49 +1306,50 @@
         const totalCoins = w + b;
 
         if (state.mode.anyCoin) {
-          if (cur === "p1") state.p1 += totalCoins * COIN_SCORE;
-          else state.p2 += totalCoins * COIN_SCORE;
+          addScore(cur, totalCoins * COIN_SCORE);
         } else {
           if (cur === "p1") {
-            state.p1 += w * COIN_SCORE;
-            state.p2 += b * COIN_SCORE;
+            addScore("p1", w * COIN_SCORE);
+            addScore("p2", b * COIN_SCORE);
           } else {
-            state.p2 += b * COIN_SCORE;
-            state.p1 += w * COIN_SCORE;
+            addScore("p2", b * COIN_SCORE);
+            addScore("p1", w * COIN_SCORE);
           }
         }
 
         const scoredOwn = state.mode.anyCoin ? totalCoins > 0 : (cur === "p1" ? w > 0 : b > 0);
 
+        // Rule: Striker pocketed = -10 fine
         if (strikerPotted) {
-          showToast("FOUL! Striker Potted • -10 Fine", 1700);
-          if (cur === "p1") state.p1 = Math.max(0, state.p1 - 10);
-          else state.p2 = Math.max(0, state.p2 - 10);
+          addScore(cur, -10);
           if (state.queen === "pending" && state.queenBy === cur) {
             state.queen = "board";
             state.queenBy = null;
             centerQueen();
           }
+          showToast("FOUL! Striker Potted • -10 Fine", 1700);
           state.turn = nxt;
         } else if (queenPotted && state.mode.needQueen) {
+          // Queen potted: wait for cover coin to award +50
           state.queen = "pending";
           state.queenBy = cur;
-          showToast("Queen Potted! Cover it");
+          showToast("Queen Potted! Pot 1 coin to cover (+50)", 1800);
           state.turn = cur;
         } else if (state.queen === "pending" && state.queenBy === cur) {
           if (scoredOwn) {
             state.queen = "covered";
-            showToast("Queen Covered! +20 & Chance Again");
+            addScore(cur, QUEEN_SCORE);
+            showToast("Queen Covered! +50 Score & Chance Again", 1900);
             state.turn = cur;
           } else {
             state.queen = "board";
             state.queenBy = null;
             centerQueen();
-            showToast("Queen Returned");
+            showToast("Queen Not Covered • Returned", 1700);
             state.turn = nxt;
           }
         } else if (scoredOwn) {
-          showToast(`+${COIN_SCORE} Score! Chance Again`);
+          showToast(`+${totalCoins * COIN_SCORE} Score! Chance Again`);
           state.turn = cur;
         } else {
           state.turn = nxt;
@@ -1351,8 +1357,8 @@
 
         syncUI();
 
-        const p1Win = state.p1 >= WIN_SCORE && (!state.mode.needQueen || (state.queen === "covered" && state.queenBy === "p1"));
-        const p2Win = state.p2 >= WIN_SCORE && (!state.mode.needQueen || (state.queen === "covered" && state.queenBy === "p2"));
+        const p1Win = state.p1 >= WIN_SCORE;
+        const p2Win = state.p2 >= WIN_SCORE;
 
         if (p1Win || p2Win) {
           state.phase = "over";
