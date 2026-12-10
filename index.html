@@ -436,7 +436,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 4px 10px 6px;
-      background: radial-gradient(circle at center, #7b431f 0%, #3d1d0b 75%, #1f0d04 100%);
+      background: radial-gradient(circle at center, #6e3b1b 0%, #341708 75%, #180903 100%);
     }
 
     .players-strip {
@@ -594,8 +594,8 @@
     canvas#gameCanvas {
       max-width: 100%;
       max-height: 100%;
-      border-radius: 20px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+      border-radius: 24px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.9), 0 0 24px rgba(100, 240, 255, 0.14);
       touch-action: none;
     }
 
@@ -1088,14 +1088,14 @@
       ];
 
       const ARENAS = [
-        { id: "lal_qila", name: "IN DELHI • LAL QILA", frame: "#7b431d", trim: "#ff8c1a", boardLight: "#edd0a6", boardDark: "#c79a63", line: "#78350f", cost: 0 },
-        { id: "taj",      name: "IN AGRA • TAJ",       frame: "#5c4333", trim: "#f5bc45", boardLight: "#f6ebd4", boardDark: "#d8be92", line: "#1e40af", cost: 400 },
-        { id: "eiffel",   name: "IN PARIS • EIFFEL",   frame: "#4a2c1d", trim: "#f5bc45", boardLight: "#efe0c2", boardDark: "#c9a87c", line: "#374151", cost: 700 },
-        { id: "burj",     name: "IN DUBAI • BURJ",     frame: "#633915", trim: "#ffd166", boardLight: "#f4e3c0", boardDark: "#cfa05c", line: "#92400e", cost: 1000 }
+        { id: "lal_qila", name: "IN DELHI • LAL QILA", frame: "#8d5224", trim: "#f5c451", boardLight: "#edd1a5", boardDark: "#c79960", line: "#8b2d22", cost: 0 },
+        { id: "taj",      name: "IN AGRA • TAJ",       frame: "#6a4c3b", trim: "#f5c451", boardLight: "#f6ebd4", boardDark: "#d8be92", line: "#8b2d22", cost: 400 },
+        { id: "eiffel",   name: "IN PARIS • EIFFEL",   frame: "#543222", trim: "#f5c451", boardLight: "#efe0c2", boardDark: "#c9a87c", line: "#7c2d12", cost: 700 },
+        { id: "burj",     name: "IN DUBAI • BURJ",     frame: "#744318", trim: "#ffd166", boardLight: "#f4e3c0", boardDark: "#cfa05c", line: "#8b2d22", cost: 1000 }
       ];
 
       const STRIKERS = [
-        { id: "classic", name: "Classic Striker", power: 1.0,  r: 19, color: "#fff5e4", ring: "#e09f3e", cost: 0 },
+        { id: "classic", name: "Classic Striker", power: 1.0,  r: 19, color: "#f6ead4", ring: "#b5651d", cost: 0 },
         { id: "ruby",    name: "Ruby Striker",    power: 1.12, r: 20, color: "#d90429", ring: "#ffd166", cost: 500 },
         { id: "gold",    name: "Royal Gold",      power: 1.22, r: 20.5, color: "#f5bc45", ring: "#ffffff", cost: 950 },
         { id: "emerald", name: "Emerald Striker", power: 1.18, r: 20, color: "#2b9348", ring: "#b7e4c7", cost: 750 }
@@ -1129,11 +1129,11 @@
       };
 
       const SIZE = 600;
-      const PAD = 42;
+      const PAD = 44;
       const MIN_B = PAD;
       const MAX_B = SIZE - PAD;
       const MID = SIZE / 2;
-      const HOLE_R = 25;
+      const HOLE_R = 26;
       const DISC_R = 13.5;
       const BASE_OFF = 94;
 
@@ -1492,55 +1492,118 @@
         if (!active) finishShot();
       }
 
-      function drawRoseStar(cx, cy, outerR, innerR, color) {
+      function drawMandalaRose(cx, cy, color) {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.strokeStyle = color;
-        ctx.fillStyle = "rgba(185, 65, 20, 0.14)";
-        ctx.lineWidth = 1.6;
+        ctx.fillStyle = "rgba(155, 58, 28, 0.16)";
+
+        // Outer floral ring
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        const points = 8;
-        for (let i = 0; i < points * 2; i++) {
-          const r = i % 2 === 0 ? outerR : innerR;
-          const ang = (i * Math.PI) / points;
-          const px = Math.cos(ang) * r;
-          const py = Math.sin(ang) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
+        ctx.arc(0, 0, 76, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Petals / inner spokes
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 68, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 8 rose petals + star points
         for (let i = 0; i < 8; i++) {
           const ang = (i * Math.PI) / 4;
+          ctx.save();
+          ctx.rotate(ang);
+
           ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(Math.cos(ang) * outerR * 0.88, Math.sin(ang) * outerR * 0.88);
+          ctx.moveTo(18, 0);
+          ctx.quadraticCurveTo(44, -18, 66, 0);
+          ctx.quadraticCurveTo(44, 18, 18, 0);
+          ctx.fill();
           ctx.stroke();
+
+          // Inner star tip
+          ctx.beginPath();
+          ctx.moveTo(22, 0);
+          ctx.lineTo(48, 0);
+          ctx.stroke();
+
+          ctx.restore();
         }
+
+        // Inner medallion rings
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 12, 0, Math.PI * 2);
+        ctx.stroke();
+
         ctx.restore();
       }
 
-      function drawCornerArrow(x1, y1, x2, y2, accentColor) {
-        const ang = Math.atan2(y2 - y1, x2 - x1);
+      function drawCurvedCornerArrow(cornerX, cornerY, outX, outY, color) {
+        const ang = Math.atan2(outY - cornerY, outX - cornerX);
         ctx.save();
-        ctx.strokeStyle = "rgba(92, 42, 14, 0.72)";
+        ctx.strokeStyle = color;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
+        ctx.moveTo(cornerX, cornerY);
+        ctx.lineTo(outX, outY);
         ctx.stroke();
 
-        const headLen = 11;
-        ctx.fillStyle = accentColor;
+        // Curved hook near end
         ctx.beginPath();
-        ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - headLen * Math.cos(ang - 0.45), y2 - headLen * Math.sin(ang - 0.45));
-        ctx.lineTo(x2 - headLen * Math.cos(ang + 0.45), y2 - headLen * Math.sin(ang + 0.45));
+        ctx.arc(outX, outY, 13, ang - 1.2, ang + 1.2);
+        ctx.stroke();
+
+        // Arrowhead
+        const headAng = ang + 1.2;
+        const tipX = outX + Math.cos(headAng) * 13;
+        const tipY = outY + Math.sin(headAng) * 13;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(tipX - 8 * Math.cos(headAng - 0.5), tipY - 8 * Math.sin(headAng - 0.5));
+        ctx.lineTo(tipX - 8 * Math.cos(headAng + 0.5), tipY - 8 * Math.sin(headAng + 0.5));
         ctx.closePath();
         ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGlowingCornerCap(x, y, cornerIdx) {
+        ctx.save();
+        ctx.shadowColor = "rgba(110, 245, 255, 0.75)";
+        ctx.shadowBlur = 14;
+
+        const capGrad = ctx.createLinearGradient(x - 36, y - 36, x + 36, y + 36);
+        capGrad.addColorStop(0, "#ffe58f");
+        capGrad.addColorStop(0.5, "#d49b35");
+        capGrad.addColorStop(1, "#7c5112");
+
+        ctx.fillStyle = capGrad;
+        ctx.strokeStyle = "rgba(155, 250, 255, 0.85)";
+        ctx.lineWidth = 2;
+
+        ctx.beginPath();
+        if (cornerIdx === 0) {
+          ctx.moveTo(0, 82); ctx.lineTo(0, 0); ctx.lineTo(82, 0);
+          ctx.quadraticCurveTo(54, 18, 46, 46); ctx.quadraticCurveTo(18, 54, 0, 82);
+        } else if (cornerIdx === 1) {
+          ctx.moveTo(SIZE - 82, 0); ctx.lineTo(SIZE, 0); ctx.lineTo(SIZE, 82);
+          ctx.quadraticCurveTo(SIZE - 18, 54, SIZE - 46, 46); ctx.quadraticCurveTo(SIZE - 54, 18, SIZE - 82, 0);
+        } else if (cornerIdx === 2) {
+          ctx.moveTo(0, SIZE - 82); ctx.lineTo(0, SIZE); ctx.lineTo(82, SIZE);
+          ctx.quadraticCurveTo(54, SIZE - 18, 46, SIZE - 46); ctx.quadraticCurveTo(18, SIZE - 54, 0, SIZE - 82);
+        } else {
+          ctx.moveTo(SIZE - 82, SIZE); ctx.lineTo(SIZE, SIZE); ctx.lineTo(SIZE, SIZE - 82);
+          ctx.quadraticCurveTo(SIZE - 18, SIZE - 54, SIZE - 46, SIZE - 46); ctx.quadraticCurveTo(SIZE - 54, SIZE - 18, SIZE - 82, SIZE);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -1548,92 +1611,75 @@
         const ar = ARENAS.find(a => a.id === state.arenaId) || ARENAS[0];
         ctx.clearRect(0, 0, SIZE, SIZE);
 
-        // Outer 3D Wooden Frame
+        // 3D Outer Wooden Frame
         const frameGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
-        frameGrad.addColorStop(0, ar.frame);
-        frameGrad.addColorStop(0.45, "#4a220e");
-        frameGrad.addColorStop(1, "#1a0b04");
+        frameGrad.addColorStop(0, "#9b5d2b");
+        frameGrad.addColorStop(0.5, "#5a2f12");
+        frameGrad.addColorStop(1, "#271206");
         ctx.fillStyle = frameGrad;
         ctx.beginPath();
         ctx.roundRect(0, 0, SIZE, SIZE, 26);
         ctx.fill();
 
-        // Subtle Frame Highlight & Corner Trim Blocks
+        // Wood grain on frame
         ctx.save();
         ctx.beginPath();
         ctx.roundRect(0, 0, SIZE, SIZE, 26);
         ctx.clip();
-
-        ctx.strokeStyle = "rgba(255, 225, 165, 0.24)";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(2, 2, SIZE - 4, SIZE - 4);
-
-        ctx.fillStyle = ar.trim;
-        const bSize = 70;
-        ctx.fillRect(0, 0, bSize, bSize);
-        ctx.fillRect(SIZE - bSize, 0, bSize, bSize);
-        ctx.fillRect(0, SIZE - bSize, bSize, bSize);
-        ctx.fillRect(SIZE - bSize, SIZE - bSize, bSize, bSize);
+        ctx.strokeStyle = "rgba(255, 224, 160, 0.08)";
+        ctx.lineWidth = 2;
+        for (let g = 8; g < SIZE; g += 14) {
+          ctx.beginPath();
+          ctx.moveTo(0, g);
+          ctx.quadraticCurveTo(MID, g + Math.sin(g) * 6, SIZE, g);
+          ctx.stroke();
+        }
         ctx.restore();
 
-        // Inner Rail Lip
-        ctx.fillStyle = "#241006";
+        // 4 Glowing Gold/Cyan Corner Caps
+        drawGlowingCornerCap(0, 0, 0);
+        drawGlowingCornerCap(SIZE, 0, 1);
+        drawGlowingCornerCap(0, SIZE, 2);
+        drawGlowingCornerCap(SIZE, SIZE, 3);
+
+        // Inner Beveled Lip
+        ctx.fillStyle = "#220f06";
         ctx.beginPath();
-        ctx.roundRect(MIN_B - 7, MIN_B - 7, (MAX_B - MIN_B) + 14, (MAX_B - MIN_B) + 14, 17);
+        ctx.roundRect(MIN_B - 6, MIN_B - 6, (MAX_B - MIN_B) + 12, (MAX_B - MIN_B) + 12, 16);
         ctx.fill();
 
-        // Warm Wood Playing Surface + Wood Grain
-        const surfGrad = ctx.createRadialGradient(MID, MID, 24, MID, MID, 340);
+        // Warm Wood Playing Surface
+        const surfGrad = ctx.createRadialGradient(MID, MID, 20, MID, MID, 340);
         surfGrad.addColorStop(0, ar.boardLight);
         surfGrad.addColorStop(0.75, ar.boardDark);
-        surfGrad.addColorStop(1, "#a87642");
+        surfGrad.addColorStop(1, "#a8753e");
         ctx.fillStyle = surfGrad;
         ctx.beginPath();
         ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 13);
         ctx.fill();
 
+        // Playing Surface Wood Grain + Cushion Shadow
         ctx.save();
         ctx.beginPath();
         ctx.roundRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B, 13);
         ctx.clip();
 
-        for (let gy = MIN_B + 6; gy < MAX_B; gy += 11) {
-          ctx.fillStyle = gy % 22 === 0 ? "rgba(105, 52, 18, 0.045)" : "rgba(255, 248, 225, 0.05)";
-          ctx.fillRect(MIN_B, gy, MAX_B - MIN_B, 3);
+        for (let gy = MIN_B + 5; gy < MAX_B; gy += 10) {
+          ctx.fillStyle = gy % 20 === 0 ? "rgba(115, 58, 18, 0.045)" : "rgba(255, 249, 230, 0.05)";
+          ctx.fillRect(MIN_B, gy, MAX_B - MIN_B, 2.5);
         }
 
-        // Inner cushion shadow along walls
-        const edgeShadow = ctx.createLinearGradient(0, MIN_B, 0, MIN_B + 14);
-        edgeShadow.addColorStop(0, "rgba(0, 0, 0, 0.24)");
-        edgeShadow.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = edgeShadow;
-        ctx.fillRect(MIN_B, MIN_B, MAX_B - MIN_B, 14);
+        ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+        ctx.shadowBlur = 14;
+        ctx.strokeStyle = "rgba(35, 15, 5, 0.55)";
+        ctx.lineWidth = 8;
+        ctx.strokeRect(MIN_B, MIN_B, MAX_B - MIN_B, MAX_B - MIN_B);
         ctx.restore();
 
-        // Center Circle & 8-Point Rose Star
-        ctx.strokeStyle = ar.line;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(MID, MID, 78, 0, Math.PI * 2);
-        ctx.stroke();
+        // Center Rose / Mandala Motif
+        drawMandalaRose(MID, MID, "rgba(158, 54, 28, 0.78)");
 
-        ctx.strokeStyle = "rgba(120, 53, 15, 0.45)";
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        ctx.arc(MID, MID, 72, 0, Math.PI * 2);
-        ctx.stroke();
-
-        drawRoseStar(MID, MID, 46, 18, "rgba(168, 42, 24, 0.72)");
-
-        ctx.fillStyle = ar.boardLight;
-        ctx.strokeStyle = ar.line;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(MID, MID, 15, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Double Baselines & End Circles
+        // Double Baselines & Double End Circles
         const bMin = MIN_B + 90;
         const bMax = MAX_B - 90;
         const bPositions = [
@@ -1644,8 +1690,8 @@
         ];
 
         for (const b of bPositions) {
-          ctx.strokeStyle = "rgba(88, 42, 14, 0.72)";
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "rgba(148, 48, 26, 0.82)";
+          ctx.lineWidth = 1.7;
           ctx.beginPath();
           if (b.horizontal) {
             ctx.moveTo(b.x1, b.y1 - 6); ctx.lineTo(b.x2, b.y2 - 6);
@@ -1657,26 +1703,30 @@
           ctx.stroke();
 
           [[b.x1, b.y1], [b.x2, b.y2]].forEach(([cx, cy]) => {
-            ctx.fillStyle = "#e07a16";
+            ctx.fillStyle = "#b53724";
             ctx.beginPath();
-            ctx.arc(cx, cy, 8.2, 0, Math.PI * 2);
+            ctx.arc(cx, cy, 9.5, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = "#5c2d0c";
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
 
-            ctx.fillStyle = "#fff5dc";
+            ctx.fillStyle = ar.boardLight;
             ctx.beginPath();
-            ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+            ctx.arc(cx, cy, 5.2, 0, Math.PI * 2);
             ctx.fill();
+
+            ctx.strokeStyle = "#8a2517";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 2.2, 0, Math.PI * 2);
+            ctx.stroke();
           });
         }
 
-        // Diagonal Corner Arrows
-        drawCornerArrow(MIN_B + 118, MIN_B + 118, MIN_B + 50, MIN_B + 50, "#c1121f");
-        drawCornerArrow(MAX_B - 118, MIN_B + 118, MAX_B - 50, MIN_B + 50, "#c1121f");
-        drawCornerArrow(MIN_B + 118, MAX_B - 118, MIN_B + 50, MAX_B - 50, "#c1121f");
-        drawCornerArrow(MAX_B - 118, MAX_B - 118, MAX_B - 50, MAX_B - 50, "#c1121f");
+        // Diagonal Corner Arrows with Curved Hooks
+        const arrowColor = "rgba(155, 50, 26, 0.78)";
+        drawCurvedCornerArrow(MIN_B + 58, MIN_B + 58, MIN_B + 114, MIN_B + 114, arrowColor);
+        drawCurvedCornerArrow(MAX_B - 58, MIN_B + 58, MAX_B - 114, MIN_B + 114, arrowColor);
+        drawCurvedCornerArrow(MIN_B + 58, MAX_B - 58, MIN_B + 114, MAX_B - 114, arrowColor);
+        drawCurvedCornerArrow(MAX_B - 58, MAX_B - 58, MAX_B - 114, MAX_B - 114, arrowColor);
 
         // 3D Net-Mesh Pockets
         for (const h of HOLES) {
@@ -1685,16 +1735,17 @@
           ctx.arc(h.x, h.y, HOLE_R, 0, Math.PI * 2);
           ctx.clip();
 
-          const pGrad = ctx.createRadialGradient(h.x - 3, h.y - 3, 2, h.x, h.y, HOLE_R);
-          pGrad.addColorStop(0, "#1c0e07");
-          pGrad.addColorStop(1, "#050201");
+          const pGrad = ctx.createRadialGradient(h.x, h.y, 2, h.x, h.y, HOLE_R);
+          pGrad.addColorStop(0, "#120905");
+          pGrad.addColorStop(0.7, "#24130a");
+          pGrad.addColorStop(1, "#080402");
           ctx.fillStyle = pGrad;
           ctx.fillRect(h.x - HOLE_R, h.y - HOLE_R, HOLE_R * 2, HOLE_R * 2);
 
-          // Net mesh lines inside pocket
-          ctx.strokeStyle = "rgba(215, 185, 130, 0.24)";
-          ctx.lineWidth = 1.1;
-          for (let m = -HOLE_R; m <= HOLE_R; m += 7) {
+          // Woven net mesh
+          ctx.strokeStyle = "rgba(225, 198, 150, 0.34)";
+          ctx.lineWidth = 1.2;
+          for (let m = -HOLE_R; m <= HOLE_R; m += 6.5) {
             ctx.beginPath();
             ctx.moveTo(h.x - HOLE_R, h.y + m);
             ctx.lineTo(h.x + HOLE_R, h.y + m);
@@ -1707,34 +1758,52 @@
           }
           ctx.restore();
 
-          ctx.strokeStyle = "#4d250e";
-          ctx.lineWidth = 2.4;
+          // Rim shadow
+          ctx.strokeStyle = "#3b1d0c";
+          ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.arc(h.x, h.y, HOLE_R, 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        // Carrom Men / Coins
+        // Carrom Men / Coins (3D beveled look)
         for (const d of discs) {
           if (d.out) continue;
           ctx.save();
-          ctx.shadowColor = "rgba(0, 0, 0, 0.38)";
-          ctx.shadowBlur = 4;
-          ctx.shadowOffsetY = 2;
-          ctx.fillStyle = d.type === "white" ? "#fffcf5" : d.type === "black" ? "#212529" : "#d90429";
+          ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+          ctx.shadowBlur = 5;
+          ctx.shadowOffsetY = 2.5;
+
+          const cGrad = ctx.createRadialGradient(d.x - 3, d.y - 3, 2, d.x, d.y, d.r);
+          if (d.type === "white") {
+            cGrad.addColorStop(0, "#ffffff");
+            cGrad.addColorStop(1, "#e2d4b7");
+          } else if (d.type === "black") {
+            cGrad.addColorStop(0, "#495057");
+            cGrad.addColorStop(1, "#14171a");
+          } else {
+            cGrad.addColorStop(0, "#ff4d6d");
+            cGrad.addColorStop(1, "#9e001c");
+          }
+
+          ctx.fillStyle = cGrad;
           ctx.beginPath();
           ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
-          ctx.strokeStyle = d.type === "white" ? "#b08968" : "#ffd166";
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = d.type === "white" ? "#9c7a54" : "#ffd166";
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r * 0.62, 0, Math.PI * 2);
+          ctx.arc(d.x, d.y, d.r * 0.66, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r * 0.34, 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        // Striker & Aiming Line
+        // Striker & Aiming Arrow
         if (striker.alive) {
           if (state.dragging && state.pStart && state.pNow && state.phase === "aim") {
             const dx = state.pStart.x - state.pNow.x;
@@ -1747,14 +1816,14 @@
               const endY = striker.y + Math.sin(ang) * aimLen;
 
               ctx.save();
-              ctx.strokeStyle = "rgba(255, 214, 102, 0.85)";
-              ctx.lineWidth = 2.5;
+              ctx.strokeStyle = "rgba(130, 248, 255, 0.9)";
+              ctx.lineWidth = 2.6;
               ctx.beginPath();
               ctx.arc(striker.x, striker.y, striker.r + 6 + (pull / 135) * 14, 0, Math.PI * 2);
               ctx.stroke();
 
-              ctx.strokeStyle = "#fff3b0";
-              ctx.lineWidth = 3;
+              ctx.strokeStyle = "#fff8dc";
+              ctx.lineWidth = 3.2;
               ctx.setLineDash([7, 6]);
               ctx.beginPath();
               ctx.moveTo(striker.x, striker.y);
@@ -1764,31 +1833,54 @@
               ctx.setLineDash([]);
               ctx.fillStyle = "#ff5400";
               ctx.beginPath();
-              ctx.arc(endX, endY, 5.5, 0, Math.PI * 2);
+              ctx.arc(endX, endY, 6, 0, Math.PI * 2);
               ctx.fill();
               ctx.restore();
             }
+          } else if (state.phase === "aim" && state.turn === "p1") {
+            // Subtle upward aim indicator arrow above striker
+            ctx.save();
+            ctx.strokeStyle = "rgba(255, 248, 220, 0.65)";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(striker.x, striker.y - striker.r - 4);
+            ctx.lineTo(striker.x, striker.y - striker.r - 36);
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(255, 248, 220, 0.85)";
+            ctx.beginPath();
+            ctx.moveTo(striker.x, striker.y - striker.r - 46);
+            ctx.lineTo(striker.x - 9, striker.y - striker.r - 31);
+            ctx.lineTo(striker.x + 9, striker.y - striker.r - 31);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
           }
 
           const st = STRIKERS.find(s => s.id === state.strikerId) || STRIKERS[0];
           ctx.save();
-          ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-          ctx.shadowBlur = 6;
-          ctx.shadowOffsetY = 2;
-          ctx.fillStyle = st.color;
+          ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetY = 3;
+
+          const sGrad = ctx.createRadialGradient(striker.x - 4, striker.y - 4, 3, striker.x, striker.y, striker.r);
+          sGrad.addColorStop(0, "#ffffff");
+          sGrad.addColorStop(0.65, st.color);
+          sGrad.addColorStop(1, "#b89365");
+          ctx.fillStyle = sGrad;
           ctx.beginPath();
           ctx.arc(striker.x, striker.y, striker.r, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
           ctx.strokeStyle = st.ring;
-          ctx.lineWidth = 2.6;
+          ctx.lineWidth = 2.4;
           ctx.beginPath();
-          ctx.arc(striker.x, striker.y, striker.r - 1.5, 0, Math.PI * 2);
+          ctx.arc(striker.x, striker.y, striker.r * 0.68, 0, Math.PI * 2);
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.arc(striker.x, striker.y, striker.r * 0.48, 0, Math.PI * 2);
+          ctx.arc(striker.x, striker.y, striker.r * 0.34, 0, Math.PI * 2);
           ctx.stroke();
         }
       }
